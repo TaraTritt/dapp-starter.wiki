@@ -10,7 +10,7 @@
 [Interactive Blockchain overview](https://anders.com/blockchain/)  
 [Decentralization and the Architecture of Trust by Andreas M. Antonopoulos](https://www.youtube.com/watch?v=wSRN8PUhHX0)
 
-![How the blockchain works](http://usblogs.pwc.com/emerging-technology/wp-content/uploads/2017/09/PwC_Next-in-Tech_Infographic_Blockchain-2016.pdf)
+![How the blockchain works](http://usblogs.pwc.com/emerging-technology/wp-content/uploads/2016/11/blockchain-infographic.0.png)
 
 # Bitcoin
 
