@@ -1,5 +1,5 @@
-#Blockchain
-##Links
+# Blockchain
+## Links
 https://anders.com/blockchain/
 https://www.youtube.com/watch?v=wSRN8PUhHX0
 https://www.youtube.com/watch?v=Lx9zgZCMqXE
@@ -7,7 +7,7 @@ https://www.youtube.com/watch?v=Lx9zgZCMqXE
 > New transactions are registered and compiled in batches called "blocks" at regular time intervals; the blocks are created via the process called [mining] and added to the end of the "chain" of all the existing blocks, hence the name for the system. Blockchain's existence allows every user to verify the fact that every specific transaction has indeed taken place at a specific moment in time.
 via [CoinTelegraph](https://cointelegraph.com/tags/blockchain)
 
-#Bitcoin
+# Bitcoin
 The concept of the blockchain was introduced in the [Bitcoin Whitepaper](https://bitcoin.org/bitcoin.pdf) by Satoshi Nakamoto in 2008. In the whitepaper, Nakamoto discusses how this decentralized & immutable public ledger, or blockchain, could be used to create a decentralized digital currency. Bitcoin's primary purpose is to enable financial transactions, but the blockchain technology has been extended to other [use cases](https://hackernoon.com/popular-use-cases-of-blockchain-technology-you-need-to-know-df4e1905d373):
 * [Identity](https://selfkey.org/)
 * [Digital Assets](https://www.iconomi.net/)
@@ -16,11 +16,11 @@ The concept of the blockchain was introduced in the [Bitcoin Whitepaper](https:/
 And finally, perhaps the most well known: 
 * [Smart Contracts](https://www.ethereum.org/)
 
-#Ethereum 
+# Ethereum 
 > Ethereum is an open-source, public, blockchain-based distributed computing platform and operating system featuring smart contract functionality.
 via [Wikipedia](https://en.wikipedia.org/wiki/Ethereum)
 
-##Breakdown
+## Breakdown
 * **open-source** - The entirety of the Ethereum codebase can be [found online](https://github.com/ethereum)
 * **public** - The Ethereum Platform is a public network where all participants can view any transaction that has ever been confirmed on the network and anyone can connect to and execute transactions on the network
 * **blockchain-based** - The Ethereum Platform is secured by blockchain technology
