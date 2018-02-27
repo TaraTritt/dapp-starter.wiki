@@ -10,6 +10,8 @@
 [Interactive Blockchain overview](https://anders.com/blockchain/)  
 [Decentralization and the Architecture of Trust by Andreas M. Antonopoulos](https://www.youtube.com/watch?v=wSRN8PUhHX0)
 
+![How the blockchain works](http://usblogs.pwc.com/emerging-technology/wp-content/uploads/2017/09/PwC_Next-in-Tech_Infographic_Blockchain-2016.pdf)
+
 # Bitcoin
 
 The concept of the blockchain was introduced in the [Bitcoin Whitepaper](https://bitcoin.org/bitcoin.pdf) by Satoshi Nakamoto in 2008. In the whitepaper, Nakamoto discusses how this decentralized & immutable public ledger, or blockchain, could be used to create a decentralized digital currency. Bitcoin's primary purpose is to enable financial transactions, but the blockchain technology has been extended to other [use cases](https://hackernoon.com/popular-use-cases-of-blockchain-technology-you-need-to-know-df4e1905d373):
