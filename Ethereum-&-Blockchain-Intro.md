@@ -3,8 +3,8 @@
 > New transactions are registered and compiled in batches called "blocks" at regular time intervals; the blocks are created via the process called [mining] and added to the end of the "chain" of all the existing blocks, hence the name for the system. Blockchain's existence allows every user to verify the fact that every specific transaction has indeed taken place at a specific moment in time.
 via [CoinTelegraph](https://cointelegraph.com/tags/blockchain)
 ### Overview Links
-https://anders.com/blockchain/
-https://www.youtube.com/watch?v=wSRN8PUhHX0
+https://anders.com/blockchain/  
+https://www.youtube.com/watch?v=wSRN8PUhHX0  
 https://www.youtube.com/watch?v=Lx9zgZCMqXE
 
 # Bitcoin
