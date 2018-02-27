@@ -10,8 +10,6 @@
 [Interactive Blockchain overview](https://anders.com/blockchain/)  
 [Decentralization and the Architecture of Trust by Andreas M. Antonopoulos](https://www.youtube.com/watch?v=wSRN8PUhHX0)
 
-![How the blockchain works](http://usblogs.pwc.com/emerging-technology/wp-content/uploads/2016/11/blockchain-infographic.0.png)
-
 Source: [pwc](http://usblogs.pwc.com/emerging-technology/a-primer-on-blockchain-infographic/)
 
 # Bitcoin
@@ -71,6 +69,8 @@ There are many Ethereum networks. Most people are familiar with the public Ether
 
 ## Other Terms
 
+### Blockchain
+
 Account
 
 > A public & private keypair that "holds" your funds.
@@ -107,4 +107,18 @@ Transaction
 
 > Transaction: a transaction is a digitally signed message authorizing some particular action associated with the blockchain. In a currency, the dominant transaction type is sending currency units or tokens to someone else; in other systems actions like registering domain names, making and fulfilling trade offers and entering into contracts are also valid transaction types.
 
-Term definition above via [Ethereum Github Wiki](https://github.com/ethereum/wiki/wiki/Glossary)
+### Ethereum Blockchain
+
+Contract
+
+> An account which contains, and is controlled by, EVM code. Contracts cannot be controlled by private keys directly; unless built into the EVM code, a contract has no owner once released.
+
+Ether
+
+> The primary internal cryptographic token of the Ethereum network. Ether is used to pay transaction and computation fees for Ethereum transactions.
+
+Gas
+
+> A measurement roughly equivalent to computational steps. Every transaction is required to include a gas limit and a fee that it is willing to pay per gas; miners have the choice of including the transaction and collecting the fee or not. If the total number of gas used by the computation spawned by the transaction, including the original message and any sub-messages that may be triggered, is less than or equal to the gas limit, then the transaction processes. If the total gas exceeds the gas limit, then all changes are reverted, except that the transaction is still valid and the fee can still be collected by the miner. Every operation has a gas expenditure; for most operations it is ~3-10, although some expensive operations have expenditures up to 700 and a transaction itself has an expenditure of 21000.
+
+Term definitions above via [Ethereum Github Wiki](https://github.com/ethereum/wiki/wiki/Glossary)
