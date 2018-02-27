@@ -12,7 +12,7 @@ The concept of the blockchain was introduced in the [Bitcoin Whitepaper](https:/
 * [Identity](https://selfkey.org/)
 * [Digital Assets](https://www.iconomi.net/)
 * [Voting](https://horizonstate.com/)
-* [Distributed Storage](https://sia.tech/)
+* [Distributed Storage](https://sia.tech/)  
 And finally, perhaps the most well known: 
 * [Smart Contracts](https://www.ethereum.org/)
 
