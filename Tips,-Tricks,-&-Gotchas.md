@@ -2,7 +2,8 @@
 > Mining is a process of validating a transaction or block in a network by the process of complex algorithms to prove and validate the correctness of the transaction and thereby add the new block to the chain 
 via [Medium](https://medium.com/@karthik.seshu/cryptocurrency-proof-of-work-vs-proof-of-stake-e1eee1420b10)
 **What does this mean?**
-    * Transactions take time to be processed. On average, you will wait 15-30 seconds waiting for a transaction to be validated on an Ethereum public network, like Rinkeby. [Click here for current stats on the Rinkeby network](https://www.rinkeby.io/#stats)
+
+* Transactions take time to be processed. On average, you will wait 15-30 seconds waiting for a transaction to be validated on an Ethereum public network, like Rinkeby. [Click here for current stats on the Rinkeby network](https://www.rinkeby.io/#stats)
 * Every transaction on the Ethereum network costs a certain number of gas
 >Every operation that can be performed by a transaction or contract on the Ethereum platform costs a certain number of gas
 >When it comes to actually paying for the gas, the transaction fee is charged as a certain number of ether
