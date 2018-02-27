@@ -1,11 +1,11 @@
 # Blockchain
-## Links
-https://anders.com/blockchain/
-https://www.youtube.com/watch?v=wSRN8PUhHX0
-https://www.youtube.com/watch?v=Lx9zgZCMqXE
 > It is an immortal, immutable, openly accessible ledger of all transactions which have happened in the network since its inception. 
 > New transactions are registered and compiled in batches called "blocks" at regular time intervals; the blocks are created via the process called [mining] and added to the end of the "chain" of all the existing blocks, hence the name for the system. Blockchain's existence allows every user to verify the fact that every specific transaction has indeed taken place at a specific moment in time.
 via [CoinTelegraph](https://cointelegraph.com/tags/blockchain)
+### Overview Links
+https://anders.com/blockchain/
+https://www.youtube.com/watch?v=wSRN8PUhHX0
+https://www.youtube.com/watch?v=Lx9zgZCMqXE
 
 # Bitcoin
 The concept of the blockchain was introduced in the [Bitcoin Whitepaper](https://bitcoin.org/bitcoin.pdf) by Satoshi Nakamoto in 2008. In the whitepaper, Nakamoto discusses how this decentralized & immutable public ledger, or blockchain, could be used to create a decentralized digital currency. Bitcoin's primary purpose is to enable financial transactions, but the blockchain technology has been extended to other [use cases](https://hackernoon.com/popular-use-cases-of-blockchain-technology-you-need-to-know-df4e1905d373):
