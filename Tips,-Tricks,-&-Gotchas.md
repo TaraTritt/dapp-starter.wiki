@@ -1,4 +1,4 @@
-All transactions on the blockchain must be validated through mining in the case of a PoW consensus system, of which Ethereum and Bitcoin are currently using  
+All transactions on the blockchain must be validated through mining in the case of a PoW consensus algorithm, of which Ethereum and Bitcoin are currently using  
 > Mining is a process of validating a transaction or block in a network by the process of complex algorithms to prove and validate the correctness of the transaction and thereby add the new block to the chain 
 via [Medium](https://medium.com/@karthik.seshu/cryptocurrency-proof-of-work-vs-proof-of-stake-e1eee1420b10)
 
