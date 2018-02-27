@@ -27,8 +27,8 @@ via [Wikipedia](https://en.wikipedia.org/wiki/Ethereum)
 * **operating system** - Each public node in the Ethereum network has a Turing-complete virtual machine, called the EVM (Ethereum Virtual Machine), that allows nodes to execute code
 * **smart contract** - Code can live and be executed on the Ethereum network through the deployment of smart contracts, or pieces of code that live on the blockchain
 
-* Ethereum Network
-    * Many Ethereum networks - most familiar with public Ethereum network that production code is deployed
+## Ethereum Network
+There are many Ethereum networks. Most people are familiar with the public Ethereum network where production code is deployed.
     * Localhost 8545 - local ethereum node
     * Public Test Networks
         * Development environment which you can create free ethereum 
