@@ -9,6 +9,7 @@ via [Medium](https://medium.com/@karthik.seshu/cryptocurrency-proof-of-work-vs-p
 via [Ethereum Stack Exchange](https://ethereum.stackexchange.com/questions/3/what-is-meant-by-the-term-gas) 
  
 **What does this mean?**
+
     * You have to have an account, funded with ether, the cryptocurrency used on the Ethereum Platform, to transact on any public Ethereum Network. On public test networks you can use faucets, like [this one](https://faucet.rinkeby.io/) to get ether transferred for free to your account for development purposes
     * Because every line of code executed in a transaction costs some number of ether, contracts should be used to store raw data and simple business logic. You should avoid placing complex math or complex business logic, else you could easily run up costly transactions
 
