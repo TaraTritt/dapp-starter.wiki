@@ -123,3 +123,6 @@ Gas
 > A measurement roughly equivalent to computational steps. Every transaction is required to include a gas limit and a fee that it is willing to pay per gas; miners have the choice of including the transaction and collecting the fee or not. If the total number of gas used by the computation spawned by the transaction, including the original message and any sub-messages that may be triggered, is less than or equal to the gas limit, then the transaction processes. If the total gas exceeds the gas limit, then all changes are reverted, except that the transaction is still valid and the fee can still be collected by the miner. Every operation has a gas expenditure; for most operations it is ~3-10, although some expensive operations have expenditures up to 700 and a transaction itself has an expenditure of 21000.
 
 Term definitions above via [Ethereum Github Wiki](https://github.com/ethereum/wiki/wiki/Glossary)
+
+DApp
+> DApp, or decentralized application, is an application that leverages blockchain technology. For this application we are using a Solidity smart contract in the backend and React for the frontend
