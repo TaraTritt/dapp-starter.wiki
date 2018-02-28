@@ -10,5 +10,6 @@ Solidity - the programming language used to write Ethereum smart contracts:
 * [Condensed Solidity Overview](https://learnxinyminutes.com/docs/solidity/)
 
 DApp Development:
+* [DApp Development Intro](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Development-Intro)
 * [Tips, Tricks, & Gotchas for Solidity DApp development](https://github.com/TaraTritt/dapp-starter/wiki/Tips,-Tricks,-&-Gotchas)
 * [Common errors you may find while developing Solidity DApps](https://github.com/TaraTritt/dapp-starter/wiki/Error-Index)
