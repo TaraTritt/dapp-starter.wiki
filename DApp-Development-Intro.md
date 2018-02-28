@@ -1,12 +1,11 @@
 # Intro
+>DApp, or decentralized application, is an application that leverages blockchain technology. For this application we are using a Solidity smart contract in the backend and React for the frontend
 
 This is intended as an overview of DApp development and avoids giving specific implementation details. 
 
 See the instructions on the homepage of this [repo](https://github.com/TaraTritt/dapp-starter#getting-started) for specific commands and code samples. 
 
 *This repo only details one way of building a DApp, but it is definitely not the only way, nor are we prescribing this to be the best way. The Ethereum Development world is in a constant state of change and these steps could very well change*
-
->DApp, or decentralized application, is an application that leverages blockchain technology. For this application we are using a Solidity smart contract in the backend and React for the frontend
 
 ## Prerequisites
 * You have a working Solidity smart contract (.sol) ready to be deployed
