@@ -39,3 +39,14 @@ You cannot return dynamic 2D arrays in your solidity smart contract (`bytes[]`)
 
 * You cannot return an array of strings (`string[]`) or any arrays containing dynamically sized types (`bytes[]`)
 * Possible workaround in certain scenarios replace the dynamic sized type with a static sized type, like bytes with bytes32 for example. 
+
+___
+
+Try to avoid looping through large arrays. They will cost more in gas as the array grows. 
+
+**What does this mean?**
+
+* It is better to use the `mapping(address => uint)` type if constantly searching for values
+* Search times
+  * Array => linear time - x
+  * Mapping => constant search time - 1
