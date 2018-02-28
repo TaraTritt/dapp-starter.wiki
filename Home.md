@@ -4,7 +4,7 @@ Below are links to get a brief overview of everything you need to get started wi
 Blockchain and Ethereum:
 * [Ethereum & Blockchain Intro](https://github.com/TaraTritt/dapp-starter/wiki/Ethereum-&-Blockchain-Intro)
 
-Solidity - the programming language used to write Ethereum smart contracts:
+Solidity:
 * [Solidity Smart Contracts Overview](https://solidity.readthedocs.io/en/develop/introduction-to-smart-contracts.html)
 * [Solidity Syntax](https://solidity.readthedocs.io/en/develop/solidity-in-depth.html)
 * [Condensed Solidity Overview](https://learnxinyminutes.com/docs/solidity/)
