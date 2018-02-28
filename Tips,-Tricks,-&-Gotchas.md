@@ -1,5 +1,7 @@
 Below is a list of common issues or tips that you will probably run into while developing DApps for the Ethereum using Solidity
 ___
+
+## Ethereum General 
 All transactions on the blockchain must be validated through mining in the case of a PoW consensus algorithm, of which Ethereum and Bitcoin are currently using
 
 > Mining is a process of validating a transaction or block in a network by the process of complex algorithms to prove and validate the correctness of the transaction and thereby add the new block to the chain
@@ -34,6 +36,8 @@ In documentation you will see references to TestRPC, this has been renamed to Ga
 
 ___
 
+## Solidity
+
 You cannot return dynamic 2D arrays in your solidity smart contract (`bytes[]`)
 `UnimplementedFeatureError: Nested dynamic arrays not implemented here.`
 
@@ -52,3 +56,11 @@ Try to avoid looping through large arrays. They will cost more in gas as the arr
 * Search times
   * Array => linear time - x
   * Mapping => constant search time - 1
+
+___
+
+Whenever you deploy your contract a new instance will be created at a new address. These instances have no connection to one another aside from containing the same deployed bytecode.
+
+**What does this mean?**
+* You must save the address everytime you deploy your contract.
+* A common pattern to deal with this issue is to use the [Factory Pattern](https://ethereum.stackexchange.com/questions/13415/is-there-a-simple-contract-factory-pattern?rq=1)
