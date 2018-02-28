@@ -7,6 +7,7 @@ Blockchain and Ethereum:
 Solidity - the programming language used to write Ethereum smart contracts:
 * [Solidity Smart Contracts Overview](https://solidity.readthedocs.io/en/develop/introduction-to-smart-contracts.html)
 * [Solidity Syntax](https://solidity.readthedocs.io/en/develop/solidity-in-depth.html)
+* [Condensed Solidity Overview](https://learnxinyminutes.com/docs/solidity/)
 
 DApp Development:
 * [Tips, Tricks, & Gotchas for Solidity DApp development](https://github.com/TaraTritt/dapp-starter/wiki/Tips,-Tricks,-&-Gotchas)
