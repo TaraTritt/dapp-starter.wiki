@@ -2,7 +2,7 @@
 
 This is intended as an overview of DApp development and avoids giving specific implementation details. 
 
-See the instructions on the homepage of this [repo](https://github.com/TaraTritt/dapp-starter) for specific commands and code samples. 
+See the instructions on the homepage of this [repo](https://github.com/TaraTritt/dapp-starter#getting-started) for specific commands and code samples. 
 
 *This repo only details one way of building a DApp, but it is definitely not the only way, nor are we prescribing this to be the best way. The Ethereum Development world is in a constant state of change and these steps could very well change*
 
