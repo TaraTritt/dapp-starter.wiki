@@ -29,3 +29,13 @@ To participate in a public Ethereum network, like calling methods on a solidity 
 * You have to either run a full Ethereum node locally while developing using a CLI, like [geth](https://github.com/ethereum/go-ethereum/wiki/geth) or use a service like [Infura](https://infura.io/) to act as your portal into a network
 
 In documentation you will see references to TestRPC, this has been renamed to Ganaches, which is a command-line tool that allows you to create a local test ethereum network
+
+___
+
+You cannot return dynamic 2D arrays in your solidity smart contract (`bytes[]`)
+`UnimplementedFeatureError: Nested dynamic arrays not implemented here.`
+
+**What does this mean?**
+
+* You cannot return an array of strings (`string[]`) or any arrays containing dynamically sized types (`bytes[]`)
+* Possible workaround in certain scenarios replace the dynamic sized type with a static sized type, like bytes with bytes32 for example. 
