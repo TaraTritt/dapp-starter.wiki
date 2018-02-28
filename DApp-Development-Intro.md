@@ -16,8 +16,8 @@ Compile your solidity contract (.sol). This generates several outputs, but the p
 
 ## Deployment
 
-## Web3 Provider
+## Define Web3 Provider
 
-## Web3 Contract Instance
+## Define Web3 Contract Instance
 
-## Web3 Call Contract
+## Call Contract via Web3
