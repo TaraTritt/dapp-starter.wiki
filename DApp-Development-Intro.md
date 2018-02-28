@@ -1,6 +1,6 @@
 # Intro
 
-This is intended as an overview of DApp development and does not mention implementation specifics. 
+This is intended as an overview of DApp development and avoids giving specific implementation details. 
 
 See the instructions on the homepage of this [repo](https://github.com/TaraTritt/dapp-starter) for specific commands and code samples. 
 
@@ -24,14 +24,18 @@ Once this is done, you will receive an address where an instance of your contrac
 Whenever you deploy your contract a new instance will be created at a new address. These instances have no connection to one another aside from containing the same deployed bytecode, therefore you must save the address where your contract is deployed.
 * A common pattern to deal with this issue is to use the [Factory Pattern](https://ethereum.stackexchange.com/questions/13415/is-there-a-simple-contract-factory-pattern?rq=1)
 
-## Define Web3 Provider
+## Define Web3 Provider for App
 Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
 All Web3 instances need a provider in order to connect to a specific Ethereum network and allow it to send messages to network. 
 * If you want to connect to a virtual network, you can use tools like [Ganache CLI](https://github.com/trufflesuite/ganache-cli)
 * If you want to connect to a public network, you have to connect to an actual node in the network using a tool like [Infura](https://infura.io/) or running your own full ethereum node with a tool like [geth](https://github.com/ethereum/go-ethereum)
+* MetaMask also injects a web3 instance with a provider into your browser, which can also be leveraged in your app code
 
-## Define Web3 Contract Instance
+*During the deployment phase you probably used a web3 instance with some provider as well in order to deploy your contract, but in this step we are referring to the provider for your application*
 
+## Define Web3 Contract Instance for App
+Once an instance for your contract has been succesfully deployed, you have to let Web3 know which instance of your contract it should call. 
 
-## Call Contract via Web3
+## Call Contract via Web3 in App 
+Using Web3, write code that allows your users to interact with your contract and display your contract's storage data in your app. 
