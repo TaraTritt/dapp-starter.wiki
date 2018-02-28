@@ -1,3 +1,5 @@
+Below is a list of common issues or tips that you will probably run into while developing DApps for the Ethereum using Solidity
+___
 All transactions on the blockchain must be validated through mining in the case of a PoW consensus algorithm, of which Ethereum and Bitcoin are currently using
 
 > Mining is a process of validating a transaction or block in a network by the process of complex algorithms to prove and validate the correctness of the transaction and thereby add the new block to the chain
