@@ -11,6 +11,7 @@ Increase the `<gasLimit>` in ethereum/deploy.js, but stop to consider why your c
   .deploy({ data: compiledContract.bytecode })
     .send({ gas: "<gasLimit>", from: accounts[0] });
 ```
+___
 >UnhandledPromiseRejectionWarning: Unhandled promise rejection (rejection id: 1): Error: Transaction was not mined within 50 blocks, please make sure your transaction was properly sent. Be aware that it might still be mined!
 
 Try running the deploy.js again, the network may be congested. This is known to be an intermittent issue with [web3.js](https://github.com/ethereum/web3.js/issues/1102)
