@@ -35,7 +35,42 @@ To participate in a public Ethereum network, like calling methods on a solidity 
 In documentation you will see references to TestRPC, this has been renamed to Ganaches, which is a command-line tool that allows you to create a local test ethereum network
 
 ___
+Any updates to the blockchain, like the storage variables in a contract needs a transaction that must be confirmed through mining. However, if you are only reading data, you only need to invoke a function call, which is instantaneous and does not need a transaction.
 
+**What does this mean?**
+
+When you need to send transaction to a function:
+* Takes time to be processed because it needs to be mined    
+* Returns a transaction id - hash string
+* Costs gas to execute
+* Use `send` on a function in for web3 instead of `call`
+```javascript
+await inbox.methods.setMessage(newString).send({ gas: "5000000", from: accounts[0] });
+```
+
+```javascript
+await auctionFactory.methods.getDeployedAuctions().call();
+```
+When you call a function:
+    * Can return data
+    * instantaneous
+    * free
+___
+
+Every function execution in web3 are asynchronous
+
+**What does this mean?**
+
+* All functions return a promise
+* Need to assign callbacks, else use cleaner async / await syntax
+
+```javascript
+ static **async** getInitialProps() {
+    const auctions = **await** auctionFactory.methods.getDeployedAuctions().call(); 
+    return { auctions };
+  }
+```
+___
 ## Solidity
 
 You cannot return dynamic 2D arrays in your solidity smart contract (`bytes[]`)
