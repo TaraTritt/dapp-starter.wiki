@@ -99,3 +99,8 @@ Whenever you deploy your contract a new instance will be created at a new addres
 **What does this mean?**
 * You must save the address everytime you deploy your contract.
 * A common pattern to deal with this issue is to use the [Factory Pattern](https://ethereum.stackexchange.com/questions/13415/is-there-a-simple-contract-factory-pattern?rq=1)
+
+---
+
+Functions that modify data cannot return any values
+
