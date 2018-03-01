@@ -2,14 +2,14 @@ Below is a list of common issues or tips that you will probably run into while d
 ___
 
 ## Ethereum General 
-All transactions on the blockchain must be validated through mining in the case of a PoW consensus algorithm, of which Ethereum and Bitcoin are currently using
+All transactions on the blockchain must be confirmed through mining in the case of a PoW consensus algorithm, of which Ethereum and Bitcoin are currently using
 
-> Mining is a process of validating a transaction or block in a network by the process of complex algorithms to prove and validate the correctness of the transaction and thereby add the new block to the chain
-> via [Medium](https://medium.com/@karthik.seshu/cryptocurrency-proof-of-work-vs-proof-of-stake-e1eee1420b10)
+> [Miners try to find] A hash below a target value which can only be obtained, on average, by performing a certain amount of brute force work—therefore demonstrating proof of work.
+> via [bitcoin.org](https://bitcoin.org/en/glossary/proof-of-work)
 
 **What does this mean?**
 
-* Transactions take time to be processed. On average, you will wait 15-30 seconds waiting for a transaction to be validated on an Ethereum public network, like Rinkeby. [Click here for current stats on the Rinkeby network](https://www.rinkeby.io/#stats)
+* Transactions take time to be processed. On average, you will wait 15-30 seconds waiting for a transaction to be confirmed on an Ethereum public network, like Rinkeby. [Click here for current stats on the Rinkeby network](https://www.rinkeby.io/#stats)
 
 ---
 
