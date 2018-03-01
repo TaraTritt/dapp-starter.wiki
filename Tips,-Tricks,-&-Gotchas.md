@@ -9,7 +9,7 @@ All transactions on the blockchain must be confirmed through mining in the case 
 
 **What does this mean?**
 
-* Transactions take time to be processed. On average, you will wait 15-30 seconds waiting for a transaction to be confirmed on an Ethereum public network, like Rinkeby. [Click here for current stats on the Rinkeby network](https://www.rinkeby.io/#stats)
+* Transactions take time to be processed. On average, you will wait 15-30 seconds waiting for a transaction to be confirmed on an public Ethereum network, like Rinkeby. [Click here for current stats on the Rinkeby network](https://www.rinkeby.io/#stats)
 
 ---
 
