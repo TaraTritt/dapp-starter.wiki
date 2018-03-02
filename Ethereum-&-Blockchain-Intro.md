@@ -39,7 +39,7 @@ The concept of the blockchain was introduced in the [Bitcoin Whitepaper](https:/
 
 ## Smart Contracts
 Ethereum is the most well known blockchain platform that allows for the execution of code. 
-Smart contracts for Ethereum are written in [Solidity](https://solidity.readthedocs.io/en/develop/introduction-to-smart-contracts.html)
+Smart contracts for Ethereum are written in the contract-oriented, high-level language called [Solidity](https://solidity.readthedocs.io/en/develop/introduction-to-smart-contracts.html)
 
 ## Ethereum Network
 
