@@ -51,7 +51,7 @@ await inbox.methods.setMessage(newString).send({ gas: "5000000", from: accounts[
 ```javascript
 await auctionFactory.methods.getDeployedAuctions().call();
 ```
-When you call a function:
+When you call a read only function:
 * It can return data
 * It's instantaneous
 * It's free
