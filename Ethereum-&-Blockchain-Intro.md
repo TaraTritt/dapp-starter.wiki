@@ -72,7 +72,7 @@ There are many Ethereum networks. Most people are familiar with the public Ether
   * [Brave Browser](https://www.brave.com/) - has MetaMask installed by default
   * [Mist Browser](https://github.com/ethereum/mist)
 
-## Other Terms
+# Other Terms
 
 ### Blockchain
 
