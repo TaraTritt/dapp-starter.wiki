@@ -62,11 +62,11 @@ Every function execution in web3 are asynchronous
 **What does this mean?**
 
 * All functions return a promise
-* Need to assign callbacks, else use cleaner async / await syntax
+* Need to assign callbacks, else use cleaner [async / await](https://javascript.info/async-await) syntax
 
 ```javascript
- static **async** getInitialProps() {
-    const auctions = **await** auctionFactory.methods.getDeployedAuctions().call(); 
+ static async getInitialProps() {
+    const auctions = await auctionFactory.methods.getDeployedAuctions().call(); 
     return { auctions };
   }
 ```
