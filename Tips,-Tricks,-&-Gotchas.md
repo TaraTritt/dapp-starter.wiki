@@ -52,9 +52,9 @@ await inbox.methods.setMessage(newString).send({ gas: "5000000", from: accounts[
 await auctionFactory.methods.getDeployedAuctions().call();
 ```
 When you call a function:
-    * Can return data
-    * instantaneous
-    * free
+* It can return data
+* It's instantaneous
+* It's free
 ___
 
 Every function execution in web3 are asynchronous
