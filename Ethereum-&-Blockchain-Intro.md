@@ -33,7 +33,7 @@ The concept of the blockchain was introduced in the [Bitcoin Whitepaper](https:/
 
 * **open-source** - The entirety of the Ethereum codebase can be [found online](https://github.com/ethereum)
 * **public** - The Ethereum Platform is a public network where all participants can view any transaction that has ever been confirmed on the network and anyone can connect to and execute transactions on the network
-* **blockchain-based** - The Ethereum Platform is secured by blockchain technology
+* **blockchain-based** - The Ethereum Platform is secured by blockchain technology, which was first introduced in the [Bitcoin Whitepaper](https://bitcoin.org/bitcoin.pdf)
 * **operating system** - Each public node in the Ethereum network has a Turing-complete virtual machine, called the EVM (Ethereum Virtual Machine), that allows nodes to execute code
 * **smart contract** - Code can live and be executed on the Ethereum network through the deployment of smart contracts, or pieces of code that live on the blockchain
 
