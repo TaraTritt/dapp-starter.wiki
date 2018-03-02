@@ -37,6 +37,10 @@ The concept of the blockchain was introduced in the [Bitcoin Whitepaper](https:/
 * **operating system** - Each public node in the Ethereum network has a Turing-complete virtual machine, called the EVM (Ethereum Virtual Machine), that allows nodes to execute code
 * **smart contract** - Code can live and be executed on the Ethereum network through the deployment of smart contracts, or pieces of code that live on the blockchain
 
+## Smart Contracts
+Ethereum is the most well known blockchain platform that allows for the execution of code. 
+Smart contracts for Ethereum are written in [Solidity](https://solidity.readthedocs.io/en/develop/introduction-to-smart-contracts.html)
+
 ## Ethereum Network
 
 An Ethereum Network refers to a network of nodes all of which are running either the EVM (Ethereum Virtual Machine) or some emulated version of it. Each node contains a copy of every transaction that has ever been confirmed on the network.
