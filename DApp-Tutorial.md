@@ -1,7 +1,9 @@
 This tutorial is broken down into the following sections:
 
 * [Ethereum & the Blockchain Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#ethereum--blockchain-overview)
-*
+* [DApp Tech Stack](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#built-with)
+* [Solidity Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#develop-the-smart-contract)
+* [Developing DApps](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#compile-our-contract)
 
 # Ethereum & Blockchain Overview
 
