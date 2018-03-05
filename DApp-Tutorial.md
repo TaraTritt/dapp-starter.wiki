@@ -80,10 +80,10 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
         <summary>
             <b>Other Terms</b>
         </summary>
-        <h4>Blockchain</h4>
+        <h3>Blockchain</h3>
         <ul>
             <li>
-                <h5>Account</h5>
+                <h4>Account</h4>
                 <blockquote>
                     <p> A public & private keypair that "holds" your funds. Your funds are actually stored on the blockchain,
                         not in the wallet or account.
@@ -95,7 +95,7 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                 </ul>
             </li>
             <li>
-                <h5>Public Key</h5>
+                <h4>Public Key</h4>
                 <blockquote>
                     <p>In cryptography, you have a keypair: the public and private key. You can derive a public key from a private
                         key, but cannot derive a private key from a public key.
@@ -110,7 +110,7 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                 </ul>
             </li>
             <li>
-                <h5>Private key</h5>
+                <h4>Private key</h4>
                 <blockquote>
                     <p> You use this to send funds from an account.
                     </p>
@@ -122,14 +122,14 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                 </ul>
             </li>
             <li>
-                <h5>Mneumonic</h5>
+                <h4>Mneumonic</h4>
                 <blockquote>
                     <p> Another fancy version of your private key, that is actually used to derive multiple private keys.
                     </p>
                 </blockquote>
             </li>
             <li>
-                <h5>Transaction</h5>
+                <h4>Transaction</h4>
                 <blockquote>
                     <p> Transaction: a transaction is a digitally signed message authorizing some particular action associated
                         with the blockchain. In a currency, the dominant transaction type is sending currency units or tokens
@@ -140,7 +140,7 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
             </li>
             <h4>Ethereum</h4>
             <li>
-                <h5>Contract</h5>
+                <h4>Contract</h4>
                 <blockquote>
                     <p> An account which contains, and is controlled by, EVM code. Contracts cannot be controlled by private
                         keys directly; unless built into the EVM code, a contract has no owner once released.
@@ -148,7 +148,7 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                 </blockquote>
             </li>
             <li>
-                <h5>Ether</h5>
+                <h4>Ether</h4>
                 <blockquote>
                     <p> The primary internal cryptographic token of the Ethereum network. Ether is used to pay transaction and
                         computation fees for Ethereum transactions.
@@ -156,7 +156,7 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                 </blockquote>
             </li>
             <li>
-                <h5>Gas</h5>
+                <h4>Gas</h4>
                 <blockquote>
                     <p> A measurement roughly equivalent to computational steps. Every transaction is required to include a gas
                         limit and a fee that it is willing to pay per gas; miners have the choice of including the transaction
