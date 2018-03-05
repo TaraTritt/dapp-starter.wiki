@@ -128,6 +128,9 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                     </p>
                 </blockquote>
             </li>
+            <li>Term definitions above via 
+                <a href="https://myetherwallet.github.io/knowledge-base/getting-started/ethereum-glossary.html">MyEtherWallet</a>
+            </li>
             <li>
                 <h4>Transaction</h4>
                 <blockquote>
@@ -174,6 +177,9 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                     <li>This should never be shared with others, otherwise they could steal funds from your account</li>
                     <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
                 </ul>
+            </li>
+            <li>
+                <a href="https://github.com/ethereum/wiki/wiki/Glossary">Ethereum Github Wiki</a>
             </li>
         </ul>
     </details>
