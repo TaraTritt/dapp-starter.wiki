@@ -127,11 +127,6 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                     <p> Another fancy version of your private key, that is actually used to derive multiple private keys.
                     </p>
                 </blockquote>
-                <ul>
-                    <li>Used to sign your transactions, which can then be verified by others by your public key</li>
-                    <li>This should never be shared with others, otherwise they could steal funds from your account</li>
-                    <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
-                </ul>
             </li>
             <li>
                 <h5>Transaction</h5>
@@ -142,11 +137,6 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                         offers and entering into contracts are also valid transaction types.
                     </p>
                 </blockquote>
-                <ul>
-                    <li>Used to sign your transactions, which can then be verified by others by your public key</li>
-                    <li>This should never be shared with others, otherwise they could steal funds from your account</li>
-                    <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
-                </ul>
             </li>
             <h4>Ethereum</h4>
             <li>
@@ -156,11 +146,6 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                         keys directly; unless built into the EVM code, a contract has no owner once released.
                     </p>
                 </blockquote>
-                <ul>
-                    <li>Used to sign your transactions, which can then be verified by others by your public key</li>
-                    <li>This should never be shared with others, otherwise they could steal funds from your account</li>
-                    <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
-                </ul>
             </li>
             <li>
                 <h5>Ether</h5>
@@ -169,11 +154,6 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                         computation fees for Ethereum transactions.
                     </p>
                 </blockquote>
-                <ul>
-                    <li>Used to sign your transactions, which can then be verified by others by your public key</li>
-                    <li>This should never be shared with others, otherwise they could steal funds from your account</li>
-                    <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
-                </ul>
             </li>
             <li>
                 <h5>Gas</h5>
