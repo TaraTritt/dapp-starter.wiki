@@ -458,7 +458,7 @@ Similar to constructor in an object oriented language. This is called when you d
 
 #### Public
 
-* `function bid() public payable auctionIsOpen`: Function to place a bid that requires ether to be sent with the transaction. The ether sent is stored with the contract at its address
+* `function bid() public payable auctionIsOpen`: Function to place a bid that requires ether to be sent with the transaction. The ether sent is added to the contract's ether balance
 * `function withdraw() public returns (bool)`: Function that allows bidders to withdraw the ether of any bids that were not the winning bid
 * `function endAuction() public`: Function that ends the auction if we are past the time of `auctionEnd`
 
@@ -486,9 +486,11 @@ TODO Remix solidity iamge
     }
 ```
 
-5.  Let's have an hour long auction, so a `_biddingTime` of `3600` (`_biddingTime` is in seconds so 60 \* 1 hour = 3600 seconds) and our `_beneficiary` can be our account's address, so we will be recieving the funds from this auction. Copy your address from MetaMask by opening up the extension and clicking the `...` and then selecting the option "Copy Address to clipboard". **Make sure when interacting with your contract to pass in your addresses as strings**
+5.  Let's have short 10 minute auction, so a `_biddingTime` of `600` (`_biddingTime` is in seconds so 60 \* 10 minutes = 600 seconds) and our `_beneficiary` can be our account's address, so we will be recieving the funds from this auction. Copy the **second address** from the `Account` dropdown that Remix provides by selecting it then clicking on the copy icon to the left. Then switch back to the first account. These accounts are already funded with test ether as well, which we will need to pay for any transactions.
 
-* Sample SimpleAuction constructor parameters: `3600, "0x9f89f7a1463e1516FA1bADe2e29831e3C874AD41"`
+TODO picture of copy
+
+* Sample SimpleAuction constructor parameters: `600, "0x9f89f7a1463e1516FA1bADe2e29831e3C874AD41"`
 
 6.  Click the `Create` button. This will deploy an instance of our contract. You should see ouput in the grey bottom left console similar to:
 
@@ -513,25 +515,55 @@ withdraw
 
 * You should also notice that some of the options are in purple and some are in pink. The purple represent the public storage variables declared in the contract.
 
-Navigate to and follow the directions below for the following:
+8.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around from our test accounts. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted.
 
-* [Rinkeby Ethereum Faucet](https://faucet.rinkeby.io/)
-  * Copy your address from MetaMask by opening up the extension and clicking the ... and then selecting the option "Copy Address to clipboard"
-  * Follow the instructions on the Faucet webpage to get your Ether and choose the 18.75 ethers option
-  * This faucet will give you Ether for free on the Rinkeby Test Network. This will come in handy later when deploying and interacting with your contracts
+* If you got this error:
+  > transact to SimpleAuction.bid errored: VM error: revert.
+  > revert The transaction has been reverted to the initial state.
+  > Note: The constructor should be payable if you send value. Debug the transaction to get more information.
+* This may have been caused by any of the following:
+  * You forgot to send an amount in the `Value` input as it says in the error: `The constructor should be payable if you send value`
+  * The auction has ended, so this condition in our `auctionIsOpen` function modifier did not evaluate to true: `require(now <= auctionEnd);`
+  * If you ever get an errors and are unsure of the root cause you can also select the `Debug` button from the grey console to run through the code execution
 
-- [Infura](https://infura.io/)
-  * Sign up for Infura at https://infura.io/, you should recieve an email will all the public ethereum networks - save the Rinkeby Test Provider URL for later
-  * This url will allow you to connect to a node provided by Infura, which is required to interact with any Ethereum Network
+9.  Continue playing with the contract in Remix until you have a good understanding of all the functions
 
-## Compile Contract
+## Compile Our Contract
 
-Compile your solidity contract (.sol). This generates several outputs, but the primary ones we are concerned with are:
+Up until this point Remix was compiling our contract for us. We are now going to compile our local copy of the contract.
+
+Deploying our contract to the public blockchain creates a transaction and as we know every transaction requires ether to pay for the transaction mining fee.
+
+There are several public networks that we could deploy our contract to, but we will be deploying our contract to the Public Rinkeby Test Network.
+
+To fund our accounts with ether, navigate to and follow the directions below:
+
+[Rinkeby Ethereum Faucet](https://faucet.rinkeby.io/) - This faucet will give you ether for free on the Rinkeby Test Network. This will come in handy later when deploying and interacting with your contracts
+
+1.  Copy your address from MetaMask by opening up the extension and clicking the ... and then selecting the option "Copy Address to clipboard".
+2.  Follow the instructions on the Faucet webpage to get your ether and choose the 18.75 ethers option
+3.  You can verify the ether has been transferred by opening MetaMask and looking to the left under your account to see your ether balance
+
+Then modify ethereum/compile.js to read and compile your contract. This file just reads in our contract (.sol) then compiles it using the solc compiler
+
+* Replace the `<Your Contract>` with your SampleContract.sol
+
+```javascript
+const contractPath = path.resolve(__dirname, "contracts", "SampleContract.sol");
+```
+
+Compile the contract by executing ethereum/compile.js. **Make sure to execute this command inside the ethereum directory**
+
+```shell
+node compile.js
+```
+
+This generates several outputs into a SimpleAuction.json file under the ethereum/build directory, but the primary ones we are concerned with are:
 
 * ABI - Application Binary Interface. It details all the contract's function and arguments, so that the JavaScript code can make calls to your contract
 * Bytecode - the acual bytecode of the contract that will be deployed to the blockchain and run on the EVM (Ethereum Virtual Machine)
 
-## Deploy Contract
+## Deploy Our Contract
 
 In order to interact with your contract code on any Ethereum network you must deploy it.
 
@@ -543,7 +575,50 @@ Whenever you deploy your contract a new instance will be created at a new addres
 
 * A common pattern to deal with this issue is to use the [Factory Pattern](https://ethereum.stackexchange.com/questions/13415/is-there-a-simple-contract-factory-pattern?rq=1)
 
-## Define Web3 Provider for App
+To participate in a public Ethereum network, like calling methods on a solidity smart contract or in our case deploy our contract, you must be connected to an active node, which is passed in as a provider to web3.js, which will be the library actually deploying our contract.
+
+To get a provider we could either run a full Ethereum node locally while developing using a CLI, like [geth](https://geth.ethereum.org/install/) or use a service like [Infura](https://infura.io/) to act as your portal into a network.
+
+We will be using Infura, setup Infura as our provider by following the steps below:
+
+1.  Sign up for [Infura](https://infura.io/) at https://infura.io/
+2.  You should recieve an email will all the public ethereum networks. Save the Rinkeby Test Provider URL, since we are deploying to Rinkeby. For example:
+
+```
+Test Ethereum Network (Rinkeby)
+https://rinkeby.infura.io/<access_code>
+```
+
+Then modify ethereum/deploy.js to deploy your desired contract. This file takes your Infura provider and your MetaMask mnemonic, which can be used to access all your MetaMask accounts, and deploys your contract using web3
+
+* Replace the `<Your Contract>` with the SimpleAuction.json
+
+```javascript
+const compiledContract = require("./build/SimpleAuction.json.json");
+```
+
+Modify ethereum/deploy.js to use your MetaMask mnemonic & use the Infura provider you registered
+
+* Replace the `<MetaMask Mnemonic phrase>` with the MetaMask mnemonic phrase that you saved earlier
+* Replace the `<Infura Provider URL with Access Key>` with the Rinkeby Test Provider URL that you saved earlier
+
+```javascript
+const provider = new HDWalletProvider(
+  "<MetaMask Mnemonic phrase>", //mnemonic generates many accounts
+  "<Infura Provider URL with Access Key>" //access key
+);
+```
+
+Deploy the contract to the Rinkeby Network by running deploy.js. **Make sure to execute this command inside the ethereum directory.** This may take a 15-30 seconds to finish executing, since the transaction needs to be mined.
+
+```shell
+node deploy.js
+```
+
+* Make sure to save the address where contract the contract is deployed. This should be logged to the console as "Contract deployed to `<Contract Address>`". This message is also automatically written to the [ADDRESS](https://github.com/TaraTritt/dapp-starter/blob/master/ADDRESS) file under the root directory
+* You can view your deployed contract using [Rinkeby - Etherscan for Rinkeby](https://rinkeby.etherscan.io/), a website that allows you to explore the entire Rinkeby blockchain by transaction, address or block number. Just paste your contract's address into the search. There should be one transaction present for the contract creation
+
+## Develop Web App
 
 Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
