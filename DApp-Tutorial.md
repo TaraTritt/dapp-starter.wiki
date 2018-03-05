@@ -19,12 +19,16 @@ This is a tutorial that uses the [Sample Simple Auction Contract](https://github
 
 > Public-private key cryptography is a class of encryption methods that require the creation of two separate keys; the “private key” known only to the owner, and the “public key” which is known to anyone. It has several useful attributes, the first is the ability of anyone to encrypt data with a public key that can only be decrypted by the private key. The second is the ability of the private key holder to sign a piece of information using their private key in such a way that it can be verified by anyone holding the public key, without giving any information away about the private key. This second attribute is used for the accounts system in a DCN, and forms the basis of sending transactions.
 
+#### Further Reading
+
 [Six Things Bitcoin Users Should Know about Private Keys](https://bitzuma.com/posts/six-things-bitcoin-users-should-know-about-private-keys/)
 [Bitcoin Mining -Cryptography](https://chrispacia.wordpress.com/2013/09/07/bitcoin-cryptography-digital-signatures-explained/)
 
 ### Cryptographic Hash Function
 
 > A hash function is a function that takes one piece of information of any size and maps it to another piece of data of a fixed size i.e. a 1MB file or a 500KB file when run through a hash function would produce two separate ‘hashes’ 128 bits in length. A Cryptographic Hash Function is one that performs this function but also fulfils three important requirements: it does so in a way that no information is given on what input data produced the hash (non reversible), it does so in a way that a minor change in the input change gives a very different output hash, that the hash cannot be calculated except using the hash function (no shortcuts), that there is an extremely low probability that two different inputs will produce the same hash.
+
+#### Further Reading
 
 [Bitcoin Mining – Mechanics](https://chrispacia.wordpress.com/2013/09/02/bitcoin-mining-explained-like-youre-five-part-2-mechanics/)
 
@@ -69,8 +73,6 @@ Source: [pwc](http://usblogs.pwc.com/emerging-technology/a-primer-on-blockchain-
 
 > Because of its distributed nature and built in cryptographic security it can act as a third party, capable of arbitrating trustlessly, and without interference from outside parties. Through the use of cryptocurrencies decisions made by software can have financial consequences for people, organisations or even other software.
 
-> This provides developers with new ways to enable interactions between parties across the Internet. While I explain the subtleties of the development of decentralized-apps I will give use cases and try my best to explain the importance of each one.
-
 Term definitions above via the [Ethereum DApps For Beginners Blog](https://dappsforbeginners.wordpress.com/tutorials/introduction-to-development-on-ethereum/):
 
 <p>
@@ -78,9 +80,10 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
         <summary>
             <b>Other Terms</b>
         </summary>
+        <h4>Blockchain</h4>
         <ul>
             <li>
-                <a href="./examples/with-styled-components">Account</a>
+                <h5>Account</h5>
                 <blockquote>
                     <p> A public & private keypair that "holds" your funds. Your funds are actually stored on the blockchain,
                         not in the wallet or account.
@@ -92,22 +95,105 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                 </ul>
             </li>
             <li>
-                <a href="./examples/with-styletron">Styletron</a>
+                <h5>Public Key</h5>
+                <blockquote>
+                    <p>In cryptography, you have a keypair: the public and private key. You can derive a public key from a private
+                        key, but cannot derive a private key from a public key.
+                    </p>
+                </blockquote>
+                <ul>
+                    <li>Shared with other nodes in the network when trying to have your transactions confirmed to verify that
+                        the transaction has been signed by you and is authorized</li>
+                    <li>Hexidecimal format</li>
+                    <li>Example: `0xC2D7CF95645D33006175B78989035C7c9061d3F9`</li>
+                    <li>[See here for more details on public key encryption](https://bitzuma.com/posts/six-things-bitcoin-users-should-know-about-private-keys/)</li>
+                </ul>
             </li>
             <li>
-                <a href="./examples/with-glamor">Glamor</a>
+                <h5>Private key</h5>
+                <blockquote>
+                    <p> You use this to send funds from an account.
+                    </p>
+                </blockquote>
+                <ul>
+                    <li>Used to sign your transactions, which can then be verified by others by your public key</li>
+                    <li>This should never be shared with others, otherwise they could steal funds from your account</li>
+                    <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
+                </ul>
             </li>
             <li>
-                <a href="./examples/with-glamorous">Glamorous</a>
+                <h5>Mneumonic</h5>
+                <blockquote>
+                    <p> Another fancy version of your private key, that is actually used to derive multiple private keys.
+                    </p>
+                </blockquote>
+                <ul>
+                    <li>Used to sign your transactions, which can then be verified by others by your public key</li>
+                    <li>This should never be shared with others, otherwise they could steal funds from your account</li>
+                    <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
+                </ul>
             </li>
             <li>
-                <a href="./examples/with-cxs">Cxs</a>
+                <h5>Transaction</h5>
+                <blockquote>
+                    <p> Transaction: a transaction is a digitally signed message authorizing some particular action associated
+                        with the blockchain. In a currency, the dominant transaction type is sending currency units or tokens
+                        to someone else; in other systems actions like registering domain names, making and fulfilling trade
+                        offers and entering into contracts are also valid transaction types.
+                    </p>
+                </blockquote>
+                <ul>
+                    <li>Used to sign your transactions, which can then be verified by others by your public key</li>
+                    <li>This should never be shared with others, otherwise they could steal funds from your account</li>
+                    <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
+                </ul>
+            </li>
+            <h4>Ethereum</h4>
+            <li>
+                <h5>Contract</h5>
+                <blockquote>
+                    <p> An account which contains, and is controlled by, EVM code. Contracts cannot be controlled by private
+                        keys directly; unless built into the EVM code, a contract has no owner once released.
+                    </p>
+                </blockquote>
+                <ul>
+                    <li>Used to sign your transactions, which can then be verified by others by your public key</li>
+                    <li>This should never be shared with others, otherwise they could steal funds from your account</li>
+                    <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
+                </ul>
             </li>
             <li>
-                <a href="./examples/with-aphrodite">Aphrodite</a>
+                <h5>Ether</h5>
+                <blockquote>
+                    <p> The primary internal cryptographic token of the Ethereum network. Ether is used to pay transaction and
+                        computation fees for Ethereum transactions.
+                    </p>
+                </blockquote>
+                <ul>
+                    <li>Used to sign your transactions, which can then be verified by others by your public key</li>
+                    <li>This should never be shared with others, otherwise they could steal funds from your account</li>
+                    <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
+                </ul>
             </li>
             <li>
-                <a href="./examples/with-fela">Fela</a>
+                <h5>Gas</h5>
+                <blockquote>
+                    <p> A measurement roughly equivalent to computational steps. Every transaction is required to include a gas
+                        limit and a fee that it is willing to pay per gas; miners have the choice of including the transaction
+                        and collecting the fee or not. If the total number of gas used by the computation spawned by the
+                        transaction, including the original message and any sub-messages that may be triggered, is less than
+                        or equal to the gas limit, then the transaction processes. If the total gas exceeds the gas limit,
+                        then all changes are reverted, except that the transaction is still valid and the fee can still be
+                        collected by the miner. Every operation has a gas expenditure; for most operations it is ~3-10, although
+                        some expensive operations have expenditures up to 700 and a transaction itself has an expenditure
+                        of 21000.
+                    </p>
+                </blockquote>
+                <ul>
+                    <li>Used to sign your transactions, which can then be verified by others by your public key</li>
+                    <li>This should never be shared with others, otherwise they could steal funds from your account</li>
+                    <li>A private key is sufficiently long enough that it is impossible to guess with modern computing power</li>
+                </ul>
             </li>
         </ul>
     </details>
