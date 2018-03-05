@@ -84,12 +84,12 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                 <blockquote>
                     <p> A public & private keypair that "holds" your funds. Your funds are actually stored on the blockchain,
                         not in the wallet or account.
-                        <ul>
-                            <li>Hexidecimal format</li>
-                            <li>Example: `0x06A85356DCb5b307096726FB86A78c59D38e08ee`</li>
-                        </ul>
                     </p>
                 </blockquote>
+                <ul>
+                    <li>Hexidecimal format</li>
+                    <li>Example: `0x06A85356DCb5b307096726FB86A78c59D38e08ee`</li>
+                </ul>
             </li>
             <li>
                 <a href="./examples/with-styletron">Styletron</a>
