@@ -106,7 +106,7 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                         the transaction has been signed by you and is authorized</li>
                     <li>Hexidecimal format</li>
                     <li>Example: `0xC2D7CF95645D33006175B78989035C7c9061d3F9`</li>
-                    <li>[See here for more details on public key encryption](https://bitzuma.com/posts/six-things-bitcoin-users-should-know-about-private-keys/)</li>
+                    <li><a href="https://bitzuma.com/posts/six-things-bitcoin-users-should-know-about-private-keys/">See here for more details on public key encryption</a></li>
                 </ul>
             </li>
             <li>
