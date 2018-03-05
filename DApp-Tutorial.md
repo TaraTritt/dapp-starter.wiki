@@ -1,7 +1,7 @@
 This tutorial is broken down into the following sections:
 
-* [Ethereum & the Blockchain Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#ethereum)
-  This first section of this tutorial gives a brief introduction to Ethereum & the Blockchain.
+* [Ethereum & the Blockchain Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#ethereum--blockchain-overview)
+*
 
 # Ethereum & Blockchain Overview
 
@@ -192,11 +192,337 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
 
 DApp, or decentralized application, is an application that leverages blockchain technology. For this application we are using a Solidity smart contract in the backend and React for the frontend
 
-If you already have a solidity contract and just want to start developing a DApp, follow the instructions on the home page of this [repo](https://github.com/TaraTritt/dapp-starter#getting-started) for instructions.
+For this tutorial we will be developing a simple auction Ethereum DApp. This tutorial uses the [Sample Simple Auction Contract](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) from this repo, which is derived from the [Solidity documentation](https://solidity.readthedocs.io/en/develop/solidity-by-example.html#simple-open-auction) with a few changes.
+
+## Built With
+
+### Tech Stack
+
+TODO tech stack image
+
+* [Solidity](https://solidity.readthedocs.io/en/develop/) - The programming language for implementing Ethereum Smart Contract.
+
+* [solc](https://github.com/ethereum/solc-js) - JavaScript bindings for the Solidity compiler
+
+  From [ethereum/compile.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/compile.js)
+
+  ```javascript
+  const contractPath = path.resolve(
+    __dirname,
+    "contracts",
+    "<Your Contract>.sol"
+  );
+  const source = fs.readFileSync(contractPath, "utf-8"); // path and encoding
+  const output = solc.compile(source, 1).contracts;
+  ```
+
+* [web3.js](https://github.com/ethereum/web3.js/) - A JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
+
+  * This project is using the 1.0.0-beta.30 version, versions 0.xx.xx do not support promises or the async / await syntax, only callbacks were supported
+
+  From [components/Header.js](https://github.com/TaraTritt/dapp-starter/blob/master/components/Header.js)
+
+  ```javascript
+  static async getInitialProps() {
+    const campaigns = await contract.methods.getDeployedCampaigns().call();
+    return { campaigns };
+  }
+  ```
+
+  * Metamask also automatically injects a web3 library into any page you are browsing with provider, which is used in the app when available
+
+  From [ethereum/web3.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/web3.js)
+
+  ```javascript
+  if (typeof window !== "undefined" && window.web3 !== "undefined") {
+    // we are in the browser and metamask is running
+    // get metamask instance that injects web3 into all web pages
+    // this will not work if user does not metamask installed
+    web3 = new Web3(window.web3.currentProvider);
+  } else {
+    // we are on the server or the user is not running metamask
+    const provider = new Web3.providers.HttpProvider(
+      "<Infura Provider URL with Access Key>"
+    );
+    web3 = new Web3(provider);
+  }
+  ```
+
+* [truffle-hdwallet-provider](https://github.com/trufflesuite/truffle-hdwallet-provider) - Wallet-enabled Web3 provider that can be used to sign transactions for addresses derived from a 12-word mnemonic.
+
+  From [ethereum/deploy.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/deploy.js)
+
+  ```javascript
+  const provider = new HDWalletProvider(
+    "<MetaMask Mnemonic phrase>", //mnemonic generates many accounts
+    "<Infura Provider URL with Access Key>" //provider url with access key
+  );
+  const web3 = new Web3(provider);
+  ```
+
+* [Next.js](https://github.com/zeit/next.js/) - a minimalist framework for server side rendered React applications
+
+  * To add another page just add another .js file under pages with a React component. It can be navigated to via localhost:3000/sample for a pages/sample.js file
+
+* [React](https://github.com/facebook/react) - a JavaScript library to build dynamic single page applications
+
+  ```javascript
+  class Hello extends React.Component {
+    render() {
+      return <div>Hello {this.props.name}</div>;
+    }
+  }
+
+  ReactDOM.render(<Hello name="World" />, document.getElementById("container"));
+  ```
+
+  Renders:
+
+  `Hello World`
+
+* [Semantic UI React](https://github.com/Semantic-Org/Semantic-UI-React) - a UI framework that provides a variety of React components for building simple but beautiful interfaces
+
+  From [components/Header.js](https://github.com/TaraTritt/dapp-starter/blob/master/components/Header.js)
+
+  ```javascript
+  import React from "react";
+  import { Menu } from "semantic-ui-react";
+
+  export default () => {
+    return (
+      <Menu style={{ marginTop: "10px" }}>
+        <Menu.Item>Sample DApp</Menu.Item>
+        <Menu.Menu position="right" />
+      </Menu>
+    );
+  };
+  ```
 
 ## Prerequisites
 
-* You have a working Solidity smart contract (.sol) ready to be deployed
+Install to your computer:
+
+* [Node.js (LTS is fine)](https://nodejs.org/en/) provides a runtime environment to execute Javascript on your computer, instead of just a browser. Newer versions of Node also come with npm, the package manager for Node.
+  * If you already have node installed, make sure you have at least version 8.0.0 >= of Node.js. You can check your node version by running this command:
+
+```shell
+node -v
+```
+
+Install to your browser:
+
+* [Metamask](https://chrome.google.com/webstore/search/metamask) provides a browser extension that allows you interact with the Ethereum blockchain.
+
+  * After installing, you need to create an account and save the mnemonic phrase for later
+  * For this project we are using the Rinkeby Test Network, a public Ethereum network, where you can get free ether to test your smart contracts. Make sure you select the Rinkeby Test Network from the top left corner of the extension - by default the Main Ethereum Network will be selected.
+
+  TODO Metamask image
+
+## Get the code
+
+Clone this repo:
+
+```shell
+git clone https://github.com/TaraTritt/dapp-starter.git
+```
+
+## Install Dependencies
+
+**If you are on a Windows computer, please execute this command as an [administrator](https://www.howtogeek.com/194041/how-to-open-the-command-prompt-as-administrator-in-windows-8.1/) below first:**
+
+```shell
+npm install --global --production windows-build-tools
+```
+
+Using npm, we will install all the dependencies listed in [package.json](https://github.com/TaraTritt/dapp-starter/blob/master/package.json):
+
+```shell
+npm install
+```
+
+The structure of your project should now be:
+
+```
+pages/
+README.md
+package.json -> lists our project's dependencies & any scripts to run our project
+ethereum/
+components/
+node_modules/  -> our dependencies were installed here
+next.config.js
+.babelrc
+package-lock.json
+```
+
+We will address each one over the course of the tutorial.
+
+## Develop the Smart Contract
+
+Under the ethereum/contracts folder open [SampleContract.sol](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol)
+
+```
+pages/
+README.md
+package.json -> lists our project's dependencies & any scripts to run our project
+ethereum/
+    contracts/ -> where we will put our solidity contract (.sol) files
+components/
+node_modules/  -> our dependencies were installed here
+next.config.js
+.babelrc
+package-lock.json
+```
+
+At the top you will notice the solidity compiler version, this is required for any solidity smart contract, so that the solidity compiler you are using knows how to compile your contract. Solidity is currently undergoing rapid development, so there are constant updates happening to the Solidity syntax and features. This goes for all technologies we are using today.
+
+```javascript
+pragma solidity ^0.4.17;
+```
+
+Solidity is a statically typed language. The main types are:
+
+* `bool`: The possible values are constants `true` and `false`.
+
+```javascript
+bool ended;
+```
+
+* `int`/`uint`: Signed and unsigned integers. If you are unsure of which to pick, use `uint`
+
+```javascript
+uint public highestBid;
+```
+
+* `address`: Ethereum address. A unique identifier in hexidecimal format, for example: `0xC2D7CF95645D33006175B78989035C7c9061d3F9`. Your Ethereum account has an address, which you can send ether, the cryptocurrency for the Ethereum blockchain, to. A deployed smart contract also has an address.
+
+* arrays: Arrays can be created for most of the solidity types.
+
+```javascript
+uint[] numbers
+```
+
+* `struct`: Provides a way to define new types. Think of them sort of like classes, that are used internally in your contract.
+
+```javascript
+    struct Campaign {
+        address beneficiary;
+        uint fundingGoal;
+        uint numFunders;
+        uint amount;
+        mapping (uint => Funder) funders;
+    }
+```
+
+* `mapping`: A key-value pair type, that can be used with most of the solidity types. Think of them sort of like hashtables.
+
+```javascript
+    mapping(address => uint) pendingReturns;
+```
+
+Our Auction Smart contract has the following:
+
+### Storage Variables
+
+Data stored with our contract that represents the contract's state
+
+#### Public
+
+Anything declared public can be viewed by other contracts or our webapp code and all public storage variables automatically have a getter function created for them to view their value(s).
+
+* `address public beneficiary`: Ethereum address of the account to send the funds of the auction to
+* `uint public auctionEnd`: Unsigned int that is the unix timestamp of the datetime our auctions ends in seconds since 1970-01-01
+* `address public highestBidder`: Ethereum address of our highest bidder
+* `uint public highestBid`: Unsigned int of our highest bid
+* `mapping(address => uint) pendingReturns`: Mapping of our bidder's addresses to unsigned ints that are equal to the amount of funds that were not winning bids and therefore should be refunded
+
+### Private
+
+Anything declared private is only accessible internally to the contract. However declaring something private does not mean no one can access it's value, since Ethereum is a public blockchain [all data is accessible](https://ethereum.stackexchange.com/questions/7639/who-can-access-private-state-variables). If you want something to be hidden, you must encrypt your data before putting it on the blockchain.
+
+* `bool ended`: Boolean to set if the `endAuction()` function has been called
+
+### Modifiers
+
+Modifiers can be used to easily change the behaviour of functions. They are placed on functions like so `function bid() public payable auctionIsOpen`, both `payable` and `auctionIsOpen` are function modifiers that check that ether is being sent with the request and the auction is still open, respectively.
+It is good to put conditions that are reused into modifiers so you don't have to repeat code
+
+* `modifier auctionIsOpen()`: Function modifier to check that the auction is still open
+
+### Functions
+
+#### Constructor
+
+Similar to constructor in an object oriented language. This is called when you deploy an instance of your contract to the blockchain.
+
+* `function SimpleAuction(uint _biddingTime, address _beneficiary) public`: SimpleAuction constructor that takes a bidding time in seconds that the auction should last and an ethereum address to send the funds / ether of the auction to
+
+#### Public
+
+* `function bid() public payable auctionIsOpen`: Function to place a bid that requires ether to be sent with the transaction. The ether sent is stored with the contract at its address
+* `function withdraw() public returns (bool)`: Function that allows bidders to withdraw the ether of any bids that were not the winning bid
+* `function endAuction() public`: Function that ends the auction if we are past the time of `auctionEnd`
+
+Let's now interact with our smart contract:
+
+Copy the [auction smart contract solidity code](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) and navigate to [Solidity Remix](https://remix.ethereum.org/) and paste the contract's code into the browser/ballot.sol tab.
+
+Solidity Remix is solidity browser IDE that you can use to view, develop, and interact with your deployed smart contracts.
+
+Let's create a new instance of our auction contract using Remix's emulated Ethereum environment:
+TODO Remix solidity iamge
+
+1.  Go to the "Run" tab
+2.  Make sure under the environment option that the `JavaScript VM` option is selected
+3.  Make sure you have a copy of you contract pasted in the IDE
+4.  Under `SimpleAuction` enter the constructor arguments for the contract.
+
+```javascript
+    /// Create a simple auction with `_biddingTime`
+    /// seconds bidding time on behalf of the
+    /// beneficiary address `_beneficiary`.
+    function SimpleAuction(uint _biddingTime, address _beneficiary) public {
+        beneficiary = _beneficiary;
+        auctionEnd = now + _biddingTime;
+    }
+```
+
+5.  Let's have an hour long auction, so a `_biddingTime` of `3600` (`_biddingTime` is in seconds so 60 \* 1 hour = 3600 seconds) and our `_beneficiary` can be our account's address, so we will be recieving the funds from this auction. Copy your address from MetaMask by opening up the extension and clicking the `...` and then selecting the option "Copy Address to clipboard". **Make sure when interacting with your contract to pass in your addresses as strings**
+
+* Sample SimpleAuction constructor parameters: `3600, "0x9f89f7a1463e1516FA1bADe2e29831e3C874AD41"`
+
+6.  Click the `Create` button. This will deploy an instance of our contract. You should see ouput in the grey bottom left console similar to:
+
+```shell
+creation of SimpleAuction pending...
+[vm] from:0xca3...a733c, to:SimpleAuction.(constructor), value:0 wei, data:0x606...4ad41, 0 logs, hash:0xec4...a07d9
+```
+
+* This indicates that our transaction to deploy our auction smart contract has been mined and included in a block added to the blockchain. Since we are only using an emulated Ethereum environment at the moment, this transaction is not included on any actual public Ethereum blockchain.
+
+7.  You should also see a new panel on the right side that shows all the public functions of your contract. The pink represent any functions that only read data, the purple represents any functions that modify the state or storage variables of our contract
+
+```
+highestBidder
+highestBid
+beneficiary
+auctionEnd
+bid
+endAuction
+withdraw
+```
+
+* You should also notice that some of the options are in purple and some are in pink. The purple represent the public storage variables declared in the contract.
+
+Navigate to and follow the directions below for the following:
+
+* [Rinkeby Ethereum Faucet](https://faucet.rinkeby.io/)
+  * Copy your address from MetaMask by opening up the extension and clicking the ... and then selecting the option "Copy Address to clipboard"
+  * Follow the instructions on the Faucet webpage to get your Ether and choose the 18.75 ethers option
+  * This faucet will give you Ether for free on the Rinkeby Test Network. This will come in handy later when deploying and interacting with your contracts
+
+- [Infura](https://infura.io/)
+  * Sign up for Infura at https://infura.io/, you should recieve an email will all the public ethereum networks - save the Rinkeby Test Provider URL for later
+  * This url will allow you to connect to a node provided by Infura, which is required to interact with any Ethereum Network
 
 ## Compile Contract
 
