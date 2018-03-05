@@ -1,6 +1,9 @@
-This is a tutorial that uses the [Sample Simple Auction Contract](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) from this repo, which is derived from the [Solidity documentation](https://solidity.readthedocs.io/en/develop/solidity-by-example.html#simple-open-auction) with a few changes.
+This tutorial is broken down into the following sections:
 
-# Introduction to development on Ethereum
+* [Ethereum & the Blockchain Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#ethereum)
+  This first section of this tutorial gives a brief introduction to Ethereum & the Blockchain.
+
+# Ethereum & Blockchain Overview
 
 ## Ethereum
 
@@ -36,7 +39,7 @@ This is a tutorial that uses the [Sample Simple Auction Contract](https://github
 
 > Unlike the Client Server model peer-to-peer networks consist of networks of computers connected to one another directly without sending requests to any server. All computers taking part in the network are considered to be ‘peers’ and have equal standing within the network as one another. Peer to Peer networks generally rely on the peers being altruistic and sharing at least as many resources as they take from the network
 
-## Crypto Economic Technologies
+## Blockchain Technologies
 
 ### The Blockchain
 
@@ -179,21 +182,17 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                 </ul>
             </li>
             <li>
-                <a href="https://github.com/ethereum/wiki/wiki/Glossary">Ethereum Github Wiki</a>
+                Term definitions above via the <a href="https://github.com/ethereum/wiki/wiki/Glossary">Ethereum Github Wiki</a>
             </li>
         </ul>
     </details>
 </p>
 
-# Intro
+# DApp Intro
 
 DApp, or decentralized application, is an application that leverages blockchain technology. For this application we are using a Solidity smart contract in the backend and React for the frontend
 
-This is intended as an overview of DApp development and avoids giving specific implementation details.
-
-See the instructions on the homepage of this [repo](https://github.com/TaraTritt/dapp-starter#getting-started) for specific commands and code samples.
-
-_This repo only details one way of building a DApp, but it is definitely not the only way, nor are we prescribing this to be the best way. The Ethereum Development world is in a constant state of change and these steps could very well change_
+If you already have a solidity contract and just want to start developing a DApp, follow the instructions on the home page of this [repo](https://github.com/TaraTritt/dapp-starter#getting-started) for instructions.
 
 ## Prerequisites
 
