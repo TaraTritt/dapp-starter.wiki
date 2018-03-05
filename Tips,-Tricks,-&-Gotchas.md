@@ -35,7 +35,7 @@ To participate in a public Ethereum network, like calling methods on a solidity 
 In documentation you will see references to TestRPC, this has been renamed to Ganaches, which is a command-line tool that allows you to create a local test ethereum network
 
 ___
-Any updates to the blockchain, like updating the storage variables in a contract, needs a transaction that must be confirmed through mining. However, if you are only reading data, you only need to invoke a function call, which is instantaneous and does not need a transaction.
+Any updates to the blockchain, like updating the storage variables in a contract, need a transaction that must be confirmed through mining. However, if you are only reading data, you only need to invoke a function call, which is instantaneous and does not need a transaction.
 
 **What does this mean?**
 
