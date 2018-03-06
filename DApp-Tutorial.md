@@ -640,7 +640,20 @@ node deploy.js
 
 ## Developing Our Web App
 
-During the deployment phase you probably used a web3 instance with some provider as well in order to deploy your contract, but in this step we are referring to the provider for your application
+During the deployment phase you probably we used a web3 instance with Infura as our provider in order to deploy your contract, but we for our application
+
+```
+pages/
+README.md
+package.json -> lists our project's dependencies & any scripts to run our project
+ethereum/
+    contracts/ -> where we will put our solidity contract (.sol) files
+<span style="color:blue">components/</span> ->
+node_modules/  -> our dependencies were installed here
+next.config.js
+.babelrc
+package-lock.json
+```
 
 ## Define Web3 Contract Instance for App
 
