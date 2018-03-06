@@ -698,42 +698,103 @@ if (typeof window !== "undefined" && window.web3 !== "undefined") {
 }
 ```
 
-Modify ethereum/contract.js to interact with our contract instance for our JavaScript code
+Now that we have a web3.js instance, we will have web3.js create an object of our contract instance, which we can use to interact with our actual contract instance deployed to the blockchain in our JavaScript frontend code.
 
-* Replace `<Your Contract>` with the contract SimpleAuction.json file you want to get the instance of from the ethereum/build folder
+Modify [ethereum/contract.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contract.js) to interact with our contract instance for our JavaScript code
+
+* Replace `<Your Contract>` with the contract SimpleAuction.json file under the ethereum/build folder that was created when we compiled our contract, remember that it contains our ABI (Application Binary Instance), an interface that let's our JavaScript code know what functions are available for it to call and how to call them. We access it via `Contract.interface` on the `Contract` object below:
 
 ```javascript
 import Contract from "./build/SimpleAuction.json";
 ```
 
-11. Modify ethereum/contract.js to get your deployed contract instance via the address that was logged to the console
+Modify ethereum/contract.js to get your specific deployed contract instance via the address that was logged to the console
 
-* Replace the `<Address of Contract>` with the saved address from the previous deployment step. Your deployed contract address should also have been written to the ADDRESS file
+* Replace the `<Address of Contract>` with the saved address from the previous deployment step. Your deployed contract address should also have been written to the ADDRESS file under the root directory
 
 ```javascript
 const instance = new web3.eth.Contract(
-  JSON.parse(Contract.interface),
-  "<Address of Contract>"
+  JSON.parse(Contract.interface), // ABI
+  "<Address of Contract>" // Deployed contract instance address
 );
 ```
 
+Now that we have our web3.js instance and our web3.js Contract instance completely configured, we can begin writing our frontend code.
+
+We are using [React](https://reactjs.org/docs/hello-world.html) to develop a dynamic single page application.
+
+React uses `Components` to split the UI into independent, reusable pieces, and think about each piece in isolation.
+
+A simple component example:
+
+```javascript
+class Welcome extends React.Component {
+  render() {
+    return <h1>Hello, {this.props.name}</h1>;
+  }
+}
+
+const element = <Welcome name="Tara" />;
+ReactDOM.render(element, document.getElementById("root"));
 ```
+
+You can view the [CodePen here](https://codepen.io/tmt7rc/pen/Zrdyxm)
+
+This example will render `Hello, Sarah` (`<h1>Hello, Tara</h1>`) for the html element: <div id="root"></div>.
+
+Every component has access to a `props` and `state` object that can be used to automatically update the UI of your application, just by modifying these objects.
+
+`props` attributes are passed into a component, like the above example for `name="Sara"` on `<Welcome name="Sara" />`
+
+`state` attributes can be used to change the internal state of your component as user's interact with your component. For example:
+
+```javascript
+class StateExample extends React.Component {
+  state = {
+    // set initial state
+    x: 1
+  };
+
+  handleClick = event => {
+    //use ES6 arrow function which will bind handleClick to this
+    this.setState({
+      x: this.state.x + 1
+    });
+  };
+
+  render() {
+    return (
+      <div>
+        <div>{this.state.x}</div>
+        <button onClick={this.handleClick}>Increment</button>
+      </div>
+    );
+  }
+}
+
+ReactDOM.render(<StateExample />, document.getElementById("root"));
+```
+
+You can view the [CodePen here](https://codepen.io/tmt7rc/pen/paXwpK)
+
+We will use both to show some information about our auction contract's state and place a bid.
+
 pages/ -> our Next.js pages folder, where .js file placed here will automatically have it's own route and page in our app created upon startup
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
-    contracts/ -> where we will put our solidity contract (.sol) files
-    compile.js -> our contract compile script
-    contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
-    deploy.js -> our contract deploy script
-    web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
+contracts/ -> where we will put our solidity contract (.sol) files
+compile.js -> our contract compile script
+contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
+deploy.js -> our contract deploy script
+web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
 components/ -> where we put our React components that we reuse across pages
-node_modules/  -> our dependencies were installed here
+node_modules/ -> our dependencies were installed here
 next.config.js -> our configuration for Next.js
 .babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
 package-lock.json
-```
 
+```
 ## Define Web3 Contract Instance for App
 
 Once an instance for your contract has been succesfully deployed, you have to let Web3 know which instance of your contract it should call.
@@ -741,3 +802,4 @@ Once an instance for your contract has been succesfully deployed, you have to le
 ## Call Contract via Web3 in App
 
 Using Web3, write code that allows your users to interact with your contract and display your contract's storage data in your app.
+```
