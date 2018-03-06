@@ -437,7 +437,7 @@ Anything declared public can be viewed by other contracts or our webapp code and
 * `uint public highestBid`: Unsigned int of our highest bid
 * `mapping(address => uint) pendingReturns`: Mapping of our bidder's addresses to unsigned ints that are equal to the amount of funds that were not winning bids and therefore should be refunded
 
-### Private
+#### Private
 
 Anything declared private is only accessible internally to the contract. However declaring something private does not mean no one can access it's value, since Ethereum is a public blockchain [all data is accessible](https://ethereum.stackexchange.com/questions/7639/who-can-access-private-state-variables). If you want something to be hidden, you must encrypt your data before putting it on the blockchain.
 
