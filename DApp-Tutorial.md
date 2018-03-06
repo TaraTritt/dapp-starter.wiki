@@ -853,6 +853,109 @@ In the [documentation](https://react.semantic-ui.com/introduction) for Semantic 
 
 TODO Semantic ui react
 
+We are now going to create our bidding page. 
+
+Create a bid.js file under the pages/ folder and paste in the skeleton for our `Bid` React component implementation:
+
+```javascript
+import React, { Component } from "react";
+
+import web3 from "ethereum/web3";
+import contract from "ethereum/contract";
+import Layout from "components/Layout";
+
+class Bid extends Component {
+  render() {
+    return (
+      <Layout>
+        <h3>Place Bid</h3>
+      </Layout>
+    );
+  }
+}
+
+export default Bid;
+```
+
+We don't need any initial props data from the state of our contract, so we did not include the getInitialProps function
+
+We need to create a **form** with:
+	* an **input** for our bid amount
+	* a **button** to submit our bid
+
+Thankfully Semantic UI already has these as components:
+```javascript
+import { Form, Input, Button } from "semantic-ui-react";
+````
+
+Our bid amount should be included in our state object, since it will be change based on user input. We can initialize our state object like so in our component: 
+
+```javascript
+  state = {
+    bidAmount: 0
+  };
+```
+
+We will now add the Form component to our render function and configure the Input component. We will set the `onChange` property, which accepts a function that it will call whenever there is a change in the input's value. We are creating an inline function that will update our `this.state.bidAmount` we initialized previously:
+```javascript
+<Form>
+  <Form.Field>
+    <Input
+      label="Bid Amount in Ether"
+      type="number"
+      icon="money"
+      value={this.state.bidAmount}
+      onChange={event =>
+        this.setState({ bidAmount: event.target.value })
+      }
+    />
+  </Form.Field>
+  <Button type="submit" primary>Place Bid</Button>
+</Form>
+```
+
+When a user clicks on the `Place Bid` function we want the form to submit, it already has the property `type` equal to `submit`, so when we click the form will automatically submit. We can attach a function to our Form that will be called when we submit it: 
+
+```javascript
+<Form onSubmit={this.handleOnSubmit}>
+```
+
+```javascript
+ handleOnSubmit = async event => {
+    event.preventDefault();
+
+    try {
+      const accounts = await web3.eth.getAccounts();
+      console.log(this.state.bidAmount);
+      await contract.methods.bid().send({
+        from: accounts[0],
+        value: web3.utils.toWei(this.state.bidAmount, "ether")
+      });
+
+      // reset state
+      this.setState({
+        bidAmount: 0
+      });
+    } catch (err) {
+      console.log("An Error occured: " + err);
+    }
+  };
+  ```
+
+We have to transform our input bid amount, which is in ether to Wei, since this is what the `value` attribute on the `send()` function accepts. We can use the `web3.utils.toWei()` function
+
+```javascript
+web3.utils.toWei(this.state.bidAmount, "ether")
+```
+
+Navigate to http://localhost:3000/bid
+
+You will notice that we are using the `send()` function instead of the `call` function on our `bid()` method, this is because any updates to the blockchain, like updating the storage variables in a contract, which we are doing here, need a transaction that must be confirmed through mining. This is also why we need to pas in the `gas` attribute because all transactions require a fee to be processed. 
+
+You may need to redeploy your contract if it has already ended, otherwise your transaction to the bid function will fail
+
+
+
 ## Define Web3 Contract Instance for App
 
 Once an instance for your contract has been succesfully deployed, you have to let Web3 know which instance of your contract it should call.
