@@ -367,7 +367,7 @@ pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
-   + contracts/ -> where we will put our solidity contract (.sol) files
++   contracts/ -> where we will put our solidity contract (.sol) files
 components/
 node_modules/  -> our dependencies were installed here
 next.config.js
@@ -562,7 +562,7 @@ README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
     contracts/ -> where we will put our solidity contract (.sol) files
-  + compile.js -> our contract compile script
++   compile.js -> our contract compile script
 components/
 node_modules/  -> our dependencies were installed here
 next.config.js
@@ -665,7 +665,7 @@ package.json -> lists our project's dependencies & any scripts to run our projec
 ethereum/
     contracts/ -> where we will put our solidity contract (.sol) files
     compile.js -> our contract compile script
-  + deploy.js -> our contract deploy script
++   deploy.js -> our contract deploy script
 components/
 node_modules/  -> our dependencies were installed here
 next.config.js
