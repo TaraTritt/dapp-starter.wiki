@@ -726,7 +726,7 @@ Now that we have our web3.js instance and our web3.js Contract instance complete
 
 We are using [React](https://reactjs.org/docs/hello-world.html) to develop a dynamic single page application.
 
-React uses `Components` to split the UI into independent, reusable pieces, and think about each piece in isolation.
+React uses `Components` to split the UI into independent and reusable pieces.
 
 A simple component example:
 
