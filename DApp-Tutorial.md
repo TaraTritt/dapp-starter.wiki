@@ -546,8 +546,7 @@ To fund our accounts with ether, navigate to and follow the directions below:
 2.  Follow the instructions on the Faucet webpage to get your ether and choose the 18.75 ethers option
 3.  You can verify the ether has been transferred by opening MetaMask and looking to the left under your account to see your ether balance
 
-TODO link compile
-Modify [ethereum/compile.js]() a script that will read and compile our contract. This file just reads in our contract (.sol) then compiles it using the solc compiler
+Modify [ethereum/compile.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/compile.js) a script that will read and compile our contract. This file just reads in our contract (.sol) then compiles it using the solc compiler
 
 * Replace the `<Your Contract>` with your SampleContract.sol
 
@@ -575,8 +574,7 @@ Compile the contract by executing ethereum/compile.js. **Make sure to execute th
 node compile.js
 ```
 
-TODO link to file
-This generates several outputs into a [SimpleAuction.json]() file under the ethereum/build directory, but the primary ones we are concerned with are:
+This generates several outputs into a [SimpleAuction.json](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/build/SimpleAuction.json) file under the ethereum/build directory, but the primary ones we are concerned with are:
 
 * ABI - Application Binary Interface. It details all the contract's functions and arguments, so that the JavaScript code can make calls to your contract
 * Bytecode - the acual bytecode of the contract that will be deployed to the blockchain and run on the EVM (Ethereum Virtual Machine)
@@ -613,8 +611,7 @@ Test Ethereum Network (Rinkeby)
 https://rinkeby.infura.io/<access_code>
 ```
 
-TODO link deploy.js
-You can see in [ethereum/deploy.js]() that we are going to pass in our mnemonic phrase, since we need to sign our contract deployment transaction and we need to pass in the Infura Provider URL to web3
+You can see in [ethereum/deploy.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/deploy.js) that we are going to pass in our mnemonic phrase, since we need to sign our contract deployment transaction and we need to pass in the Infura Provider URL to web3
 
 ```javascript
 const provider = new HDWalletProvider(
@@ -624,7 +621,7 @@ const provider = new HDWalletProvider(
 const web3 = new Web3(provider);
 ```
 
-Before we can deploy, you have to modify [ethereum/deploy.js]() to deploy our auction contract. This file takes your Infura provider and your MetaMask mnemonic, which can be used to access all your MetaMask accounts, and deploys your contract using web3.js.
+Before we can deploy, you have to modify ethereum/deploy.js to deploy our auction contract. This file takes your Infura provider and your MetaMask mnemonic, which can be used to access all your MetaMask accounts, and deploys your contract using web3.js.
 
 * Replace the `<Your Contract>` with the SimpleAuction.json, so we deploy the bytecode we built from the previous compilation step
 
@@ -684,8 +681,7 @@ node deploy.js
 
 ## Developing Our Web App
 
-TODO web3 link
-In our frontend code, we will use web3.js to execute functions in our contract and read our contract's state. During the deployment phase you probably remember that we used a web3 instance with Infura as our provider, but for our frontend code we can leverage the provider that MetaMask already injects into our browser, else if the user doesn't have MetaMask installed we will fallback to our Infura provider. See [ethereum/web3.js]() where we declare our web3 instance passing in a provider:
+In our frontend code, we will use web3.js to execute functions in our contract and read our contract's state. During the deployment phase you probably remember that we used a web3 instance with Infura as our provider, but for our frontend code we can leverage the provider that MetaMask already injects into our browser, else if the user doesn't have MetaMask installed we will fallback to our Infura provider. See [ethereum/web3.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/web3.js) where we declare our web3 instance passing in a provider:
 
 ```javascript
 if (typeof window !== "undefined" && window.web3 !== "undefined") {
@@ -712,7 +708,7 @@ import Contract from "./build/SimpleAuction.json";
 
 11. Modify ethereum/contract.js to get your deployed contract instance via the address that was logged to the console
 
-* Replace the `<Address of Contract>` with the saved address from the previous deployment step
+* Replace the `<Address of Contract>` with the saved address from the previous deployment step. Your deployed contract address should also have been written to the ADDRESS file
 
 ```javascript
 const instance = new web3.eth.Contract(
