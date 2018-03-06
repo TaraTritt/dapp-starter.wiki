@@ -347,10 +347,10 @@ The structure of your project should now be:
 ```
 pages/
 README.md
-package.json -> lists our project's dependencies & any scripts to run our project
++ package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
 components/
-node_modules/  -> our dependencies were installed here
++ node_modules/  -> our dependencies were installed here
 next.config.js
 .babelrc
 package-lock.json
@@ -367,7 +367,7 @@ pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
-    contracts/ -> where we will put our solidity contract (.sol) files
+   + contracts/ -> where we will put our solidity contract (.sol) files
 components/
 node_modules/  -> our dependencies were installed here
 next.config.js
@@ -555,16 +555,13 @@ Modify [ethereum/compile.js]() a script that will read and compile our contract.
 const contractPath = path.resolve(__dirname, "contracts", "SampleContract.sol");
 ```
 
-```
+```diff
 pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
     contracts/ -> where we will put our solidity contract (.sol) files
-    compile.js -> our contract compile script
-    contract.js
-    deploy.js
-    web3.js
+  + compile.js -> our contract compile script
 components/
 node_modules/  -> our dependencies were installed here
 next.config.js
@@ -647,16 +644,28 @@ const provider = new HDWalletProvider(
 );
 ```
 
+We also have to update the constructor `arguments` passed into the web3.js `Contract.deploy()` function. We will use the same `_biddingTime` argument that we gave when we were using Remix to interact with our contract in the browser, but we have to use a different `_beneficiary` argument since the account address we used last time was created by Remix to use on it's blockchain emulator.
+
+Since we will deploying our contract to the Rinkeby Test Network, we need to use an real account address, which we can get from MetaMask:
+
+1.  Open up MetaMask
+2.  You can copy your address from MetaMask by opening up the extension and clicking the `...` and then selecting the option "Copy Address to clipboard"
+
+```javascript
+    .deploy({
+      data: compiledContract.bytecode,
+      arguments: [600, "<Your MetaMask Account Address>"]
+    })
 ```
+
+```diff
 pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
     contracts/ -> where we will put our solidity contract (.sol) files
     compile.js -> our contract compile script
-    contract.js
-    deploy.js -> our contract deploy script
-    web3.js
+  + deploy.js -> our contract deploy script
 components/
 node_modules/  -> our dependencies were installed here
 next.config.js
@@ -671,11 +680,46 @@ node deploy.js
 ```
 
 * Make sure to save the address where contract the contract is deployed. This should be logged to your console as "Contract deployed to `<Contract Address>`". This message is also automatically written to the [ADDRESS](https://github.com/TaraTritt/dapp-starter/blob/master/ADDRESS) file under the root directory
-* You can view your deployed contract using [Rinkeby - Etherscan for Rinkeby](https://rinkeby.etherscan.io/), a website that allows you to explore the entire Rinkeby blockchain by transaction, address or block number. Just paste your contract's address into the search. There should be one transaction on the address present for the contract creation. You should also be able to see it on MetaMask, since we used our MetaMask mnemonic phrase.
+* You can view your deployed contract using [Rinkeby - Etherscan for Rinkeby](https://rinkeby.etherscan.io/), a website that allows you to explore the entire Rinkeby blockchain by transaction, address or block number. Just paste your contract's address into the search. There should be one transaction on the address present for the contract creation.
 
 ## Developing Our Web App
 
-During the deployment phase you probably we used a web3 instance with Infura as our provider in order to deploy your contract, but we for our application
+TODO web3 link
+In our frontend code, we will use web3.js to execute functions in our contract and read our contract's state. During the deployment phase you probably remember that we used a web3 instance with Infura as our provider, but for our frontend code we can leverage the provider that MetaMask already injects into our browser, else if the user doesn't have MetaMask installed we will fallback to our Infura provider. See [ethereum/web3.js]() where we declare our web3 instance passing in a provider:
+
+```javascript
+if (typeof window !== "undefined" && window.web3 !== "undefined") {
+  // we are in the browser and metamask is running
+  // get metamask instance that injects web3 into all web pages
+  // this will not work if user does not metamask installed
+  web3 = new Web3(window.web3.currentProvider);
+} else {
+  // we are on the server or the user is not running metamask
+  const provider = new Web3.providers.HttpProvider(
+    "<Infura Provider URL with Access Key>"
+  );
+  web3 = new Web3(provider);
+}
+```
+
+Modify ethereum/contract.js to interact with our contract instance for our JavaScript code
+
+* Replace `<Your Contract>` with the contract SimpleAuction.json file you want to get the instance of from the ethereum/build folder
+
+```javascript
+import Contract from "./build/SimpleAuction.json";
+```
+
+11. Modify ethereum/contract.js to get your deployed contract instance via the address that was logged to the console
+
+* Replace the `<Address of Contract>` with the saved address from the previous deployment step
+
+```javascript
+const instance = new web3.eth.Contract(
+  JSON.parse(Contract.interface),
+  "<Address of Contract>"
+);
+```
 
 ```
 pages/ -> our Next.js pages folder, where .js file placed here will automatically have it's own route and page in our app created upon startup
