@@ -642,7 +642,7 @@ node deploy.js
 
 During the deployment phase you probably we used a web3 instance with Infura as our provider in order to deploy your contract, but we for our application
 
-```
+<pre lang="no-highlight"><code>
 pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
@@ -653,7 +653,7 @@ node_modules/  -> our dependencies were installed here
 next.config.js
 .babelrc
 package-lock.json
-```
+</code></pre>
 
 ## Define Web3 Contract Instance for App
 
