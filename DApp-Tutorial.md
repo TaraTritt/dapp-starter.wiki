@@ -336,7 +336,7 @@ git clone https://github.com/TaraTritt/dapp-starter.git
 npm install --global --production windows-build-tools
 ```
 
-Using npm, we will install all the dependencies listed in [package.json](https://github.com/TaraTritt/dapp-starter/blob/master/package.json):
+Using npm, we will install all the dependencies listed in [package.json](https://github.com/TaraTritt/dapp-starter/blob/master/package.json). Make sure to run this command from the root directory of the project: 
 
 ```shell
 npm install
