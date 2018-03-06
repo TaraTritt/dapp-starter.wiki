@@ -779,22 +779,26 @@ You can view the [CodePen here](https://codepen.io/tmt7rc/pen/paXwpK)
 
 We will use both to show some information about our auction contract's state and place a bid.
 
-pages/ -> our Next.js pages folder, where .js file placed here will automatically have it's own route and page in our app created upon startup
+We will store any React components that we reuse across our pages under the components/ folder and our React components that represent a page will go under our pages/ folder, which is a special folder used by [Next.js](https://learnnextjs.com/basics/getting-started).
+
+Any React component placed in the pages/ folder will automatically have a page and a route created for it. For example, if we put a `bid.js` file under pages/ which created a component, we would be able to navigate to it through the url route `localhost:3000/bid`. We will go over this when we setup our Bid page.
+
+```diff
++ pages/ -> our Next.js pages folder, where our React Components for each page are placed here. Any component placed here will automatically have it's own route and page in our app created upon startup
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
-contracts/ -> where we will put our solidity contract (.sol) files
-compile.js -> our contract compile script
-contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
-deploy.js -> our contract deploy script
-web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
-components/ -> where we put our React components that we reuse across pages
-node_modules/ -> our dependencies were installed here
-next.config.js -> our configuration for Next.js
-.babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
+    contracts/ -> where we will put our solidity contract (.sol) files
+    compile.js -> our contract compile script
+    contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
+    deploy.js -> our contract deploy script
+    web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
++ components/ -> where we put our React components that we reuse across pages
++ next.config.js -> our configuration for Next.js
++ .babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
 package-lock.json
-
 ```
+
 ## Define Web3 Contract Instance for App
 
 Once an instance for your contract has been succesfully deployed, you have to let Web3 know which instance of your contract it should call.
@@ -802,4 +806,20 @@ Once an instance for your contract has been succesfully deployed, you have to le
 ## Call Contract via Web3 in App
 
 Using Web3, write code that allows your users to interact with your contract and display your contract's storage data in your app.
+
+```diff
+pages/ -> our Next.js pages folder, where .js file placed here will automatically have it's own route and page in our app created upon startup
+README.md
+package.json -> lists our project's dependencies & any scripts to run our project
+ethereum/
+    contracts/ -> where we will put our solidity contract (.sol) files
+    compile.js -> our contract compile script
+    contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
+    deploy.js -> our contract deploy script
+    web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
+components/ -> where we put our React components that we reuse across pages
+node_modules/ -> our dependencies were installed here
+next.config.js -> our configuration for Next.js
+.babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
+package-lock.json
 ```
