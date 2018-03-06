@@ -546,12 +546,30 @@ To fund our accounts with ether, navigate to and follow the directions below:
 2.  Follow the instructions on the Faucet webpage to get your ether and choose the 18.75 ethers option
 3.  You can verify the ether has been transferred by opening MetaMask and looking to the left under your account to see your ether balance
 
-Then modify ethereum/compile.js to read and compile your contract. This file just reads in our contract (.sol) then compiles it using the solc compiler
+TODO link compile
+Modify [ethereum/compile.js]() a script that will read and compile our contract. This file just reads in our contract (.sol) then compiles it using the solc compiler
 
 * Replace the `<Your Contract>` with your SampleContract.sol
 
 ```javascript
 const contractPath = path.resolve(__dirname, "contracts", "SampleContract.sol");
+```
+
+```
+pages/
+README.md
+package.json -> lists our project's dependencies & any scripts to run our project
+ethereum/
+    contracts/ -> where we will put our solidity contract (.sol) files
+    compile.js -> our contract compile script
+    contract.js
+    deploy.js
+    web3.js
+components/
+node_modules/  -> our dependencies were installed here
+next.config.js
+.babelrc
+package-lock.json
 ```
 
 Compile the contract by executing ethereum/compile.js. **Make sure to execute this command inside the ethereum directory**
@@ -629,6 +647,23 @@ const provider = new HDWalletProvider(
 );
 ```
 
+```
+pages/
+README.md
+package.json -> lists our project's dependencies & any scripts to run our project
+ethereum/
+    contracts/ -> where we will put our solidity contract (.sol) files
+    compile.js -> our contract compile script
+    contract.js
+    deploy.js -> our contract deploy script
+    web3.js
+components/
+node_modules/  -> our dependencies were installed here
+next.config.js
+.babelrc
+package-lock.json
+```
+
 Deploy the contract to the Rinkeby Network by running deploy.js. **Make sure to execute this command inside the ethereum directory.** This may take a 15-30 seconds to finish executing, since the transaction needs to be mined.
 
 ```shell
@@ -642,18 +677,22 @@ node deploy.js
 
 During the deployment phase you probably we used a web3 instance with Infura as our provider in order to deploy your contract, but we for our application
 
-<pre lang="no-highlight"><code>
-pages/
+```
+pages/ -> our Next.js pages folder, where .js file placed here will automatically have it's own route and page in our app created upon startup
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
     contracts/ -> where we will put our solidity contract (.sol) files
-<span style="color:blue">components/</span> ->
+    compile.js -> our contract compile script
+    contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
+    deploy.js -> our contract deploy script
+    web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
+components/ -> where we put our React components that we reuse across pages
 node_modules/  -> our dependencies were installed here
-next.config.js
-.babelrc
+next.config.js -> our configuration for Next.js
+.babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
 package-lock.json
-</code></pre>
+```
 
 ## Define Web3 Contract Instance for App
 
