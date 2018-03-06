@@ -530,7 +530,7 @@ withdraw
 
 9.  Continue playing with the contract in Remix until you have a good understanding of all the functions
 
-## Compile Our Contract
+## Compiling Our Contract
 
 Up until this point Remix was compiling our contract for us. We are now going to compile our local copy of the contract.
 
@@ -560,28 +560,35 @@ Compile the contract by executing ethereum/compile.js. **Make sure to execute th
 node compile.js
 ```
 
-This generates several outputs into a SimpleAuction.json file under the ethereum/build directory, but the primary ones we are concerned with are:
+TODO link to file
+This generates several outputs into a [SimpleAuction.json]() file under the ethereum/build directory, but the primary ones we are concerned with are:
 
-* ABI - Application Binary Interface. It details all the contract's function and arguments, so that the JavaScript code can make calls to your contract
+* ABI - Application Binary Interface. It details all the contract's functions and arguments, so that the JavaScript code can make calls to your contract
 * Bytecode - the acual bytecode of the contract that will be deployed to the blockchain and run on the EVM (Ethereum Virtual Machine)
 
-## Deploy Our Contract
+## Deploying Our Contract
 
-In order to interact with your contract code on any Ethereum network you must deploy it.
+In order to interact with your contract code on any Ethereum network you must deploy it to that network.
 
-This is done by creating a contract creation transaction and broadcasting it to the network, so that the transaction can be verified and included in the blockchain.
+Deployment is done by creating a contract creation transaction and broadcasting it to the network, so that the transaction can be verified and included in the blockchain.
 
-Once this is done, you will receive an address where an instance of your contract has been deployed.
+Once the transaction is on the blockchain, you will receive an address where an instance of your contract has been deployed.
 
 Whenever you deploy your contract a new instance will be created at a new address. These instances have no connection to one another aside from containing the same deployed bytecode, therefore you must save the address where your contract is deployed.
 
 * A common pattern to deal with this issue is to use the [Factory Pattern](https://ethereum.stackexchange.com/questions/13415/is-there-a-simple-contract-factory-pattern?rq=1)
 
-To participate in a public Ethereum network, like calling methods on a solidity smart contract or in our case deploy our contract, you must be connected to an active node, which is passed in as a provider to web3.js, which will be the library actually deploying our contract.
+We will be using web3.js to dpeloy our contract. Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
-To get a provider we could either run a full Ethereum node locally while developing using a CLI, like [geth](https://geth.ethereum.org/install/) or use a service like [Infura](https://infura.io/) to act as your portal into a network.
+All Web3 instances need a provider in order to connect to a specific Ethereum network and allow it to send messages to network.
 
-We will be using Infura, setup Infura as our provider by following the steps below:
+* If you want to connect to a virtual network, you can use tools like [Ganache CLI](https://github.com/trufflesuite/ganache-cli)
+* If you want to connect to a public network, you have to connect to an actual node in the network using a tool like [Infura](https://infura.io/) to act as our portal into a network or running your own full ethereum node with a tool like [geth](https://github.com/ethereum/go-ethereum)
+* MetaMask also injects a web3 instance with a provider into your browser, which can also be leveraged in your app code
+
+To get a provider we could either run a full Ethereum node locally while developing using a CLI, like [geth](https://geth.ethereum.org/install/), or use a service like [Infura](https://infura.io/) to act as our portal into a network.
+
+We will be using Infura. Setup Infura as our provider by following the steps below:
 
 1.  Sign up for [Infura](https://infura.io/) at https://infura.io/
 2.  You should recieve an email will all the public ethereum networks. Save the Rinkeby Test Provider URL, since we are deploying to Rinkeby. For example:
@@ -591,15 +598,26 @@ Test Ethereum Network (Rinkeby)
 https://rinkeby.infura.io/<access_code>
 ```
 
-Then modify ethereum/deploy.js to deploy your desired contract. This file takes your Infura provider and your MetaMask mnemonic, which can be used to access all your MetaMask accounts, and deploys your contract using web3
-
-* Replace the `<Your Contract>` with the SimpleAuction.json
+TODO link deploy.js
+You can see in [ethereum/deploy.js]() that we are going to pass in our mnemonic phrase, since we need to sign our contract deployment transaction and we need to pass in the Infura Provider URL to web3
 
 ```javascript
-const compiledContract = require("./build/SimpleAuction.json.json");
+const provider = new HDWalletProvider(
+  "<MetaMask Mnemonic phrase>", //mnemonic generates many accounts
+  "<Infura Provider URL with Access Key>" //provider url with access key
+);
+const web3 = new Web3(provider);
 ```
 
-Modify ethereum/deploy.js to use your MetaMask mnemonic & use the Infura provider you registered
+Before we can deploy, you have to modify [ethereum/deploy.js]() to deploy our auction contract. This file takes your Infura provider and your MetaMask mnemonic, which can be used to access all your MetaMask accounts, and deploys your contract using web3.js.
+
+* Replace the `<Your Contract>` with the SimpleAuction.json, so we deploy the bytecode we built from the previous compilation step
+
+```javascript
+const compiledContract = require("./build/SimpleAuction.json");
+```
+
+Then modify ethereum/deploy.js to use your MetaMask mnemonic & use the Infura provider you registered as we mentioned earlier.
 
 * Replace the `<MetaMask Mnemonic phrase>` with the MetaMask mnemonic phrase that you saved earlier
 * Replace the `<Infura Provider URL with Access Key>` with the Rinkeby Test Provider URL that you saved earlier
@@ -617,20 +635,12 @@ Deploy the contract to the Rinkeby Network by running deploy.js. **Make sure to 
 node deploy.js
 ```
 
-* Make sure to save the address where contract the contract is deployed. This should be logged to the console as "Contract deployed to `<Contract Address>`". This message is also automatically written to the [ADDRESS](https://github.com/TaraTritt/dapp-starter/blob/master/ADDRESS) file under the root directory
-* You can view your deployed contract using [Rinkeby - Etherscan for Rinkeby](https://rinkeby.etherscan.io/), a website that allows you to explore the entire Rinkeby blockchain by transaction, address or block number. Just paste your contract's address into the search. There should be one transaction present for the contract creation
+* Make sure to save the address where contract the contract is deployed. This should be logged to your console as "Contract deployed to `<Contract Address>`". This message is also automatically written to the [ADDRESS](https://github.com/TaraTritt/dapp-starter/blob/master/ADDRESS) file under the root directory
+* You can view your deployed contract using [Rinkeby - Etherscan for Rinkeby](https://rinkeby.etherscan.io/), a website that allows you to explore the entire Rinkeby blockchain by transaction, address or block number. Just paste your contract's address into the search. There should be one transaction on the address present for the contract creation. You should also be able to see it on MetaMask, since we used our MetaMask mnemonic phrase.
 
-## Develop Web App
+## Developing Our Web App
 
-Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
-
-All Web3 instances need a provider in order to connect to a specific Ethereum network and allow it to send messages to network.
-
-* If you want to connect to a virtual network, you can use tools like [Ganache CLI](https://github.com/trufflesuite/ganache-cli)
-* If you want to connect to a public network, you have to connect to an actual node in the network using a tool like [Infura](https://infura.io/) or running your own full ethereum node with a tool like [geth](https://github.com/ethereum/go-ethereum)
-* MetaMask also injects a web3 instance with a provider into your browser, which can also be leveraged in your app code
-
-_During the deployment phase you probably used a web3 instance with some provider as well in order to deploy your contract, but in this step we are referring to the provider for your application_
+During the deployment phase you probably used a web3 instance with some provider as well in order to deploy your contract, but in this step we are referring to the provider for your application
 
 ## Define Web3 Contract Instance for App
 
