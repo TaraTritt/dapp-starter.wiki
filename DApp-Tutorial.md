@@ -505,6 +505,8 @@ creation of SimpleAuction pending...
 
 7.  You should also see a new panel on the right side that shows all the public functions of your contract. The pink represent any functions that only read data, the purple represents any functions that modify the state or storage variables of our contract
 
+TODO image of remix
+
 ```
 highestBidder
 highestBid
@@ -593,7 +595,7 @@ Whenever you deploy your contract a new instance will be created at a new addres
 
 We will be using web3.js to dpeloy our contract. Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
-All Web3 instances need a provider in order to connect to a specific Ethereum network and allow it to send messages to network.
+All Web3 instances need a provider in order to connect to a specific Ethereum network and allow it to send messages to the network.
 
 * If you want to connect to a virtual network, you can use tools like [Ganache CLI](https://github.com/trufflesuite/ganache-cli)
 * If you want to connect to a public network, you have to connect to an actual node in the network using a tool like [Infura](https://infura.io/) to act as our portal into a network or running your own full ethereum node with a tool like [geth](https://github.com/ethereum/go-ethereum)
@@ -644,6 +646,7 @@ const provider = new HDWalletProvider(
 We also have to update the constructor `arguments` passed into the web3.js `Contract.deploy()` function. We will use the same `_biddingTime` argument that we gave when we were using Remix to interact with our contract in the browser, but we have to use a different `_beneficiary` argument since the account address we used last time was created by Remix to use on it's blockchain emulator.
 
 Since we will deploying our contract to the Rinkeby Test Network, we need to use an real account address, which we can get from MetaMask:
+TODO image of metamask
 
 1.  Open up MetaMask
 2.  You can copy your address from MetaMask by opening up the extension and clicking the `...` and then selecting the option "Copy Address to clipboard"
@@ -740,7 +743,7 @@ ReactDOM.render(element, document.getElementById("root"));
 
 You can view the [CodePen here](https://codepen.io/tmt7rc/pen/Zrdyxm)
 
-This example will render `Hello, Sarah` (`<h1>Hello, Tara</h1>`) for the html element: <div id="root"></div>.
+This example will render `Hello, Sarah` (`<h1>Hello, Tara</h1>`) for the html element: `<div id="root"></div>`.
 
 Every component has access to a `props` and `state` object that can be used to automatically update the UI of your application, just by modifying these objects.
 
@@ -797,6 +800,36 @@ ethereum/
 + next.config.js -> our configuration for Next.js
 + .babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
 package-lock.json
+```
+
+Under the pages/ folder we already have an [index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js) file, this is the component that will be loaded by default when we start up our app and navigate to `localhost:3000`.
+
+In our index.js we already are using our contract object we created with web3 and we are calling the function that returns the public storage variable `auctionEndTime` from our auction contract.
+
+```javascript
+import contract from "ethereum/contract"; \\ import our contract object we created with web3 that will call our deployed contract instance
+```
+
+```javascript
+const auctionEndTime = await contract.methods.auctionEndTime().call(); \\ on the contract object call auctionEndTime to get the value of the public auctionEndTime storage variable
+```
+
+You probably noticed the `await` keyword in front of our function call. All of the calls to our contract return a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises), which is an object that represents the eventual completion or failure of an asynchronous operation. We are using the [async / await syntax](https://javascript.info/async-await) that allows us to write our code in a synchronous way, but we must mark any functions that use the `await` keyword with `async`:
+
+```javascript
+static async getInitialProps() {
+    const auctionEndTime = await contract.methods.auctionEndTime().call();
+    console.log(auctionEndTime);
+    return { auctionEndTime };
+}
+```
+
+We can start up our app now, to see what this looks our index.js page currently looks like.
+
+* The command below will run your app on port 3000. ** Make sure to execute this command from the root directory of your project **
+
+```shell
+npm start
 ```
 
 ## Define Web3 Contract Instance for App
