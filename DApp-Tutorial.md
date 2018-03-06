@@ -344,7 +344,7 @@ npm install
 
 The structure of your project should now be:
 
-```
+```diff
 pages/
 README.md
 + package.json -> lists our project's dependencies & any scripts to run our project
@@ -362,7 +362,7 @@ We will address each one over the course of the tutorial.
 
 Under the ethereum/contracts folder open [SampleContract.sol](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol)
 
-```
+```diff
 pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
@@ -831,6 +831,27 @@ We can start up our app now, to see what this looks our index.js page currently 
 ```shell
 npm start
 ```
+
+You should see something like this:
+TODO app image
+
+And in your command prompt / terminal you should see the output of `console.log(auctionEndTime);` from the `getInitialProps()` function, this is because Next.js uses server side rendering to render our React components and sending the full rendered page to the browser, instead of having the browser rendering the React Component. This also means when navigating between pages you may notice a small lag, while Next.js renders your page.
+
+In index.js we are also using [Semantic UI](https://react.semantic-ui.com/introduction) React components. They just provide simple and styled UI components that we can use to quickly get a nice interface with minimal effort.
+
+```javascript
+<Card
+  header="Auction Info"
+  description={
+    "This auction ends at " +
+    moment.unix(this.props.auctionEndTime).format("MM/DD/YYYY, h:mm:ss A")
+  }
+/>
+```
+
+In the [documentation](https://react.semantic-ui.com/introduction) for Semantic UI React you can find all the available components and well documented examples. You can access the configuration for all the examples by selecting `</>` in the right hand corner of each example.
+
+TODO Semantic ui react
 
 ## Define Web3 Contract Instance for App
 
