@@ -886,7 +886,7 @@ We need to create a **form** with:
 Thankfully Semantic UI already has these as components:
 ```javascript
 import { Form, Input, Button } from "semantic-ui-react";
-````
+```
 
 Our bid amount should be included in our state object, since it will be change based on user input. We can initialize our state object like so in our component: 
 
@@ -920,63 +920,45 @@ When a user clicks on the `Place Bid` function we want the form to submit, it al
 <Form onSubmit={this.handleOnSubmit}>
 ```
 
-```javascript
- handleOnSubmit = async event => {
-    event.preventDefault();
+Create the skeleton for the `handleOnSubmit()` function: 
 
-    try {
-      const accounts = await web3.eth.getAccounts();
-      console.log(this.state.bidAmount);
-      await contract.methods.bid().send({
+```javascript
+handleOnSubmit = async event => {
+    event.preventDefault();
+};
+```
+
+Make sure that whenever you are calling a function that takes an event, or any function that is called in response to a browser event ( like a user pushing a button or typing in an input text box ) that you call `event.preventDefault();` to prevent the browser's default response to the event, since instead we will be handling this event in our `handleOnSubmit` function
+
+Let's now add our code execute our `bid()` function:  
+
+```javascript
+try {
+    const accounts = await web3.eth.getAccounts();
+    await contract.methods.bid().send({
         from: accounts[0],
         value: web3.utils.toWei(this.state.bidAmount, "ether")
-      });
+    });
 
-      // reset state
-      this.setState({
+    // reset state
+    this.setState({
         bidAmount: 0
-      });
-    } catch (err) {
-      console.log("An Error occured: " + err);
-    }
-  };
-  ```
+    });
+} catch (err) {
+    console.log("An Error occured: " + err);
+}
+```
+You will notice that we are using the `send()` function instead of the `call` function on our `bid()` method, this is because any updates to the blockchain, like updating the storage variables in a contract, which we are doing here, need a transaction that must be confirmed through mining. This is also why we need to pass in the `gas` attribute because all transactions require a fee to be processed. 
 
-We have to transform our input bid amount, which is in ether to Wei, since this is what the `value` attribute on the `send()` function accepts. We can use the `web3.utils.toWei()` function
+All transactions also must originate from an account and be signed by that account, which is why we pass in the `from` attribute with it set to the first account returned from the `web3.eth.getAccounts()` function, which should be our first account in MetaMask, since we have MetaMask installed. 
+
+We also have to transform our input bid amount, which is in ether to Wei, since this is what the `value` attribute on the `send()` function accepts. We can use the `web3.utils.toWei()` function
 
 ```javascript
 web3.utils.toWei(this.state.bidAmount, "ether")
 ```
 
-Navigate to http://localhost:3000/bid
+Make sure you have `npm start` running then navigate to http://localhost:3000/bid
 
-You will notice that we are using the `send()` function instead of the `call` function on our `bid()` method, this is because any updates to the blockchain, like updating the storage variables in a contract, which we are doing here, need a transaction that must be confirmed through mining. This is also why we need to pas in the `gas` attribute because all transactions require a fee to be processed. 
-
-You may need to redeploy your contract if it has already ended, otherwise your transaction to the bid function will fail
-
-
-
-## Define Web3 Contract Instance for App
-
-Once an instance for your contract has been succesfully deployed, you have to let Web3 know which instance of your contract it should call.
-
-## Call Contract via Web3 in App
-
-Using Web3, write code that allows your users to interact with your contract and display your contract's storage data in your app.
-
-```diff
-pages/ -> our Next.js pages folder, where .js file placed here will automatically have it's own route and page in our app created upon startup
-README.md
-package.json -> lists our project's dependencies & any scripts to run our project
-ethereum/
-    contracts/ -> where we will put our solidity contract (.sol) files
-    compile.js -> our contract compile script
-    contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
-    deploy.js -> our contract deploy script
-    web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
-components/ -> where we put our React components that we reuse across pages
-node_modules/ -> our dependencies were installed here
-next.config.js -> our configuration for Next.js
-.babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
-package-lock.json
-```
+Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Click `Submit` to sign the transaction, which will be broadcasted to the network and eventually mined into a block to be added to the blockchain.
+* If you get an error or warning on MetaMask, you may need to redeploy your contract if it has already ended, otherwise your transaction to the bid function will fail.
