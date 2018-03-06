@@ -1,5 +1,10 @@
 This tutorial is broken down into the following sections:
 
+(setq markdown-xhtml-header-content
+      "<style type='text/css'>
+.newItem { color: blue; }
+</style>")
+
 * [Ethereum & the Blockchain Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#ethereum--blockchain-overview)
 * [DApp Tech Stack](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#built-with)
 * [Solidity Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#develop-the-smart-contract)
@@ -648,7 +653,7 @@ README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
     contracts/ -> where we will put our solidity contract (.sol) files
-<span style="color:blue">components/</span> ->
+<span class="newItem">components/</span> ->
 node_modules/  -> our dependencies were installed here
 next.config.js
 .babelrc
