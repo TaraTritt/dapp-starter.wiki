@@ -8,7 +8,9 @@ This tutorial is broken down into the following sections:
 # Ethereum & Blockchain Overview
 
 ## Ethereum
+
 ![Ethereum Logo](https://lawnmower.io/images/asset_logos/ETH.png)
+
 > Ethereum is an open-source, public, blockchain-based distributed computing platform and operating system featuring smart contract functionality.
 > via [Wikipedia](https://en.wikipedia.org/wiki/Ethereum)
 
@@ -204,6 +206,8 @@ For this tutorial we will be developing a simple auction Ethereum DApp. This tut
 ### Tech Stack
 
 ![Tech Stack](https://i.imgur.com/LGOMaxf.png)
+
+<div>Icons made by <a href="http://www.freepik.com" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a> is licensed by <a href="http://creativecommons.org/licenses/by/3.0/" title="Creative Commons BY 3.0" target="_blank">CC 3.0 BY</a></div>
 
 * [Solidity](https://solidity.readthedocs.io/en/develop/) - The programming language for implementing Ethereum Smart Contract.
 
@@ -503,7 +507,7 @@ The image below shows you for each step where in Remix you need to go:
 
 6.  Click the `Create` button. This will deploy an instance of our contract.
 
-7. You should see output in the grey bottom left console similar to the text below. This indicates that our transaction to deploy our auction smart contract has been mined and included in a block added to the blockchain. Since we are only using an emulated Ethereum environment at the moment, this transaction is not included on any actual public Ethereum blockchain.
+7.  You should see output in the grey bottom left console similar to the text below. This indicates that our transaction to deploy our auction smart contract has been mined and included in a block added to the blockchain. Since we are only using an emulated Ethereum environment at the moment, this transaction is not included on any actual public Ethereum blockchain.
 
 ```shell
 creation of SimpleAuction pending...
@@ -535,7 +539,7 @@ withdraw
   * The auction has ended, so this condition in our `auctionIsOpen` function modifier did not evaluate to true: `require(now <= auctionEnd);`
   * If you ever get an errors and are unsure of the root cause you can also select the `Debug` button from the grey console to run through the code execution
 
-10.  Continue playing with the contract in Remix until you have a good understanding of all the functions
+10. Continue playing with the contract in Remix until you have a good understanding of all the functions
 
 ## Compiling Our Contract
 
@@ -575,7 +579,7 @@ next.config.js
 package-lock.json
 ```
 
-Compile the contract by executing ethereum/compile.js. **Make sure to execute this command inside the ethereum directory** 
+Compile the contract by executing ethereum/compile.js. **Make sure to execute this command inside the ethereum directory**
 
 ```shell
 node compile.js
@@ -832,7 +836,7 @@ static async getInitialProps() {
 
 We can start up our app now, to see what this looks our index.js page currently looks like.
 
-* The command below will run your app on port 3000. **Make sure to execute this command from the root directory of your project**
+* The command below will run your app on [localhost port 3000](http://localhost:3000/). **Make sure to execute this command from the root directory of your project**
 
 ```shell
 npm start
@@ -939,7 +943,7 @@ handleOnSubmit = async event => {
 
 Make sure that whenever you are calling a function that takes an event, or any function that is called in response to a browser event ( like a user pushing a button or typing in an input text box ) that you call `event.preventDefault();` to prevent the browser's default response to the event, since instead we will be handling this event in our `handleOnSubmit` function
 
-Let's now add our code execute our `bid()` function:
+Let's now add the code to execute our contract's `bid()` function:
 
 ```javascript
 try {
@@ -968,8 +972,35 @@ We also have to transform our input bid amount, which is in ether to Wei, since 
 web3.utils.toWei(this.state.bidAmount, "ether");
 ```
 
+The entire code block is surrounded by a `try {} catch() {}` block because if any errors are thrown while trying to call `contract.methods.bid().send()` we want to know about them. In a real application you should actually let the user know when an error has occured, instead of just logging the error to the console, like we did: `console.log("An Error occured: " + err);`
+
+Let's now go back the browser and test our `Place Bid` button.
+
 Make sure you have `npm start` running then navigate to http://localhost:3000/bid
 
-Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Click `Submit` to sign the transaction, which will be broadcasted to the network and eventually mined into a block to be added to the blockchain.
+Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Notice that the value in MetaMask option should match the bid amount you entered.
 
-* If you get an error or warning on MetaMask, you may need to redeploy your contract if it has already ended, otherwise your transaction to the bid function will fail.
+![MetaMask Value](https://i.imgur.com/ItwCfUA.png)
+
+Click `Submit` to sign the transaction, which will be broadcasted to the network and eventually mined into a block to be added to the blockchain.
+
+* If you get an error or warning on MetaMask, like the one below you may need to redeploy your contract if it has already ended, otherwise your transaction to the bid function will fail.
+
+`Gas limit is set dangerously high. Approving this transaction is likely to fail`
+
+* While developing your DApp you may see this error again while trying to submit a transaction through MetaMask. MetaMask displays this message, because it has the ability to simulate the execution of the function you are trying to call and if it simulates that the function execution fails, due to any number of reasons (i.e. maybe you do not meet the conditions to fulfill a require statement), then it will display this error. Check your code if you think that it should succeed to make sure you are meeting all the conditions to call that function.
+
+Once MetaMask opens, try to reject the transaction, you should see an error in the console that we caught with our try catch block. Similar to the error below:
+
+```shell
+An Error occured: Error: Returned error: Error: MetaMask Tx Signature: User denied transaction signature.
+    at t.<anonymous> (chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn/scripts/background.js:1:37292)
+```
+
+We have now created a working bid page that actually utlizes MetaMask and interacts with our contract on the Rinkeby Network. It is still very rudimentary because we are missing:
+
+* Our `endAuction()` and `withdraw()` functions from our auction smart contract
+* Navigation to our pages, like our new bid page
+* Better feedback to our users for errors and successes
+
+If you want examples of how you can extend this tutorial, see this [Discount Note Auction DApp](https://github.com/TaraTritt/dn-auction-dapp) that was built on top of this starter repo.
