@@ -806,7 +806,7 @@ ethereum/
     contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
     deploy.js -> our contract deploy script
     web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
-+ components/ -> where we put our React components that we reuse across pages
+components/
 + next.config.js -> our configuration for Next.js
 + .babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
 package-lock.json
@@ -888,7 +888,31 @@ class Bid extends Component {
 export default Bid;
 ```
 
-We don't need any initial props data from the state of our contract, so we did not include the getInitialProps function
+You will notice that again we are importing and using the `Layout` component from our components folder. Make sure to include this as your root html element, like above on any new pages. If you go to [Layout.js](https://github.com/TaraTritt/dapp-starter/blob/master/components/Layout.js), you'll see that it imports our semantic ui css file, which we need on each page:
+
+```javascript
+import "semantic-ui-css/semantic.min.css";
+```
+
+It also contains our `Header` component, which we also want displayed on each page. Layout.js, is a good place to put any UI elements or imports that you want on all your pages, for example, like a footer.
+
+```diff
+pages/ -> our Next.js pages folder, where our React Components for each page are placed here. Any component placed here will automatically have it's own route and page in our app created upon startup
+README.md
+package.json -> lists our project's dependencies & any scripts to run our project
+ethereum/
+    contracts/ -> where we will put our solidity contract (.sol) files
+    compile.js -> our contract compile script
+    contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
+    deploy.js -> our contract deploy script
+    web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
++ components/ -> where we put our React components that we reuse across pages, like the Layout component
+next.config.js -> our configuration for Next.js
+.babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
+package-lock.json
+```
+
+We also don't need any initial props data from the state of our contract, so we did not include the `getInitialProps` function that was present in our [index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js)
 
 We need to create a **form** with:
 _ an **input** for our bid amount
