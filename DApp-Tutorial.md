@@ -225,9 +225,10 @@ TODO tech stack image
   From [components/Header.js](https://github.com/TaraTritt/dapp-starter/blob/master/components/Header.js)
 
   ```javascript
-  static async getInitialProps() {
-    const campaigns = await contract.methods.getDeployedCampaigns().call();
-    return { campaigns };
+   static async getInitialProps() {
+    const auctionEndTime = await contract.methods.auctionEndTime().call();
+    console.log(auctionEndTime);
+    return { auctionEndTime };
   }
   ```
 
@@ -236,7 +237,7 @@ TODO tech stack image
   From [ethereum/web3.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/web3.js)
 
   ```javascript
-  if (typeof window !== "undefined" && window.web3 !== "undefined") {
+  if (typeof window !== "undefined" && typeof window.web3 !== "undefined") {
     // we are in the browser and metamask is running
     // get metamask instance that injects web3 into all web pages
     // this will not work if user does not metamask installed
@@ -336,6 +337,10 @@ git clone https://github.com/TaraTritt/dapp-starter.git
 npm install --global --production windows-build-tools
 ```
 
+This installs a few build tools that are required to install web3 successfully on a Windows machine. You should only have to run this one time since we are installing this module globally by running install with the `--global` flag.
+
+If you have issues with this install see [here](https://github.com/TaraTritt/dapp-starter/wiki/Error-Index#npm--node)
+
 Using npm, we will install all the dependencies listed in [package.json](https://github.com/TaraTritt/dapp-starter/blob/master/package.json):
 
 ```shell
@@ -406,12 +411,10 @@ uint[] numbers
 * `struct`: Provides a way to define new types. Think of them sort of like classes, that are used internally in your contract.
 
 ```javascript
-    struct Campaign {
-        address beneficiary;
-        uint fundingGoal;
-        uint numFunders;
+    struct Bid {
+        address bidder;
         uint amount;
-        mapping (uint => Funder) funders;
+        bool refunded;
     }
 ```
 
@@ -488,11 +491,11 @@ TODO Remix solidity iamge
     }
 ```
 
-5.  Let's have short 10 minute auction, so a `_biddingTime` of `600` (`_biddingTime` is in seconds so 60 \* 10 minutes = 600 seconds) and our `_beneficiary` can be our account's address, so we will be recieving the funds from this auction. Copy the **second address** from the `Account` dropdown that Remix provides by selecting it then clicking on the copy icon to the left. Then switch back to the first account. These accounts are already funded with test ether as well, which we will need to pay for any transactions.
+5.  Let's have an hour long auction, so a `_biddingTime` of `3600` (`_biddingTime` is in seconds so 60 \* 1 hour = 3600 seconds) and our `_beneficiary` can be our account's address, so we will be recieving the funds from this auction. Copy the **second address** from the `Account` dropdown that Remix provides by selecting it then clicking on the copy icon to the left. Then switch back to the first account. These accounts are already funded with test ether as well, which we will need to pay for any transactions.
 
 TODO picture of copy
 
-* Sample SimpleAuction constructor parameters: `600, "0x9f89f7a1463e1516FA1bADe2e29831e3C874AD41"`
+* Sample SimpleAuction constructor parameters: `3600, "0x9f89f7a1463e1516FA1bADe2e29831e3C874AD41"`
 
 6.  Click the `Create` button. This will deploy an instance of our contract. You should see ouput in the grey bottom left console similar to:
 
@@ -654,7 +657,7 @@ TODO image of metamask
 ```javascript
     .deploy({
       data: compiledContract.bytecode,
-      arguments: [600, "<Your MetaMask Account Address>"]
+      arguments: [3600, "<Your MetaMask Account Address>"]
     })
 ```
 
@@ -853,7 +856,7 @@ In the [documentation](https://react.semantic-ui.com/introduction) for Semantic 
 
 TODO Semantic ui react
 
-We are now going to create our bidding page. 
+We are now going to create our bidding page.
 
 Create a bid.js file under the pages/ folder and paste in the skeleton for our `Bid` React component implementation:
 
@@ -880,23 +883,25 @@ export default Bid;
 We don't need any initial props data from the state of our contract, so we did not include the getInitialProps function
 
 We need to create a **form** with:
-	* an **input** for our bid amount
-	* a **button** to submit our bid
+_ an **input** for our bid amount
+_ a **button** to submit our bid
 
 Thankfully Semantic UI already has these as components:
+
 ```javascript
 import { Form, Input, Button } from "semantic-ui-react";
 ```
 
-Our bid amount should be included in our state object, since it will be change based on user input. We can initialize our state object like so in our component: 
+Our bid amount should be included in our state object, since it will be change based on user input. We can initialize our state object like so in our component:
 
 ```javascript
-  state = {
-    bidAmount: 0
-  };
+state = {
+  bidAmount: 0
+};
 ```
 
 We will now add the Form component to our render function and configure the Input component. We will set the `onChange` property, which accepts a function that it will call whenever there is a change in the input's value. We are creating an inline function that will update our `this.state.bidAmount` we initialized previously:
+
 ```javascript
 <Form>
   <Form.Field>
@@ -905,32 +910,32 @@ We will now add the Form component to our render function and configure the Inpu
       type="number"
       icon="money"
       value={this.state.bidAmount}
-      onChange={event =>
-        this.setState({ bidAmount: event.target.value })
-      }
+      onChange={event => this.setState({ bidAmount: event.target.value })}
     />
   </Form.Field>
-  <Button type="submit" primary>Place Bid</Button>
+  <Button type="submit" primary>
+    Place Bid
+  </Button>
 </Form>
 ```
 
-When a user clicks on the `Place Bid` function we want the form to submit, it already has the property `type` equal to `submit`, so when we click the form will automatically submit. We can attach a function to our Form that will be called when we submit it: 
+When a user clicks on the `Place Bid` function we want the form to submit, it already has the property `type` equal to `submit`, so when we click the form will automatically submit. We can attach a function to our Form that will be called when we submit it:
 
 ```javascript
 <Form onSubmit={this.handleOnSubmit}>
 ```
 
-Create the skeleton for the `handleOnSubmit()` function: 
+Create the skeleton for the `handleOnSubmit()` function:
 
 ```javascript
 handleOnSubmit = async event => {
-    event.preventDefault();
+  event.preventDefault();
 };
 ```
 
 Make sure that whenever you are calling a function that takes an event, or any function that is called in response to a browser event ( like a user pushing a button or typing in an input text box ) that you call `event.preventDefault();` to prevent the browser's default response to the event, since instead we will be handling this event in our `handleOnSubmit` function
 
-Let's now add our code execute our `bid()` function:  
+Let's now add our code execute our `bid()` function:
 
 ```javascript
 try {
@@ -948,17 +953,19 @@ try {
     console.log("An Error occured: " + err);
 }
 ```
-You will notice that we are using the `send()` function instead of the `call` function on our `bid()` method, this is because any updates to the blockchain, like updating the storage variables in a contract, which we are doing here, need a transaction that must be confirmed through mining. This is also why we need to pass in the `gas` attribute because all transactions require a fee to be processed. 
 
-All transactions also must originate from an account and be signed by that account, which is why we pass in the `from` attribute with it set to the first account returned from the `web3.eth.getAccounts()` function, which should be our first account in MetaMask, since we have MetaMask installed. 
+You will notice that we are using the `send()` function instead of the `call` function on our `bid()` method, this is because any updates to the blockchain, like updating the storage variables in a contract, which we are doing here, need a transaction that must be confirmed through mining. This is also why we need to pass in the `gas` attribute because all transactions require a fee to be processed.
+
+All transactions also must originate from an account and be signed by that account, which is why we pass in the `from` attribute with it set to the first account returned from the `web3.eth.getAccounts()` function, which should be our first account in MetaMask, since we have MetaMask installed.
 
 We also have to transform our input bid amount, which is in ether to Wei, since this is what the `value` attribute on the `send()` function accepts. We can use the `web3.utils.toWei()` function
 
 ```javascript
-web3.utils.toWei(this.state.bidAmount, "ether")
+web3.utils.toWei(this.state.bidAmount, "ether");
 ```
 
 Make sure you have `npm start` running then navigate to http://localhost:3000/bid
 
 Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Click `Submit` to sign the transaction, which will be broadcasted to the network and eventually mined into a block to be added to the blockchain.
+
 * If you get an error or warning on MetaMask, you may need to redeploy your contract if it has already ended, otherwise your transaction to the bid function will fail.
