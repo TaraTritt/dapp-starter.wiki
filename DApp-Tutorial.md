@@ -525,7 +525,7 @@ withdraw
 
 * You should also notice that some of the options are in purple and some are in pink. The purple represent the public storage variables declared in the contract.
 
-8.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around from our test accounts. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted.
+9.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around from our test accounts. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted.
 
 * If you got this error:
   > transact to SimpleAuction.bid errored: VM error: revert.
@@ -536,7 +536,7 @@ withdraw
   * The auction has ended, so this condition in our `auctionIsOpen` function modifier did not evaluate to true: `require(now <= auctionEnd);`
   * If you ever get an errors and are unsure of the root cause you can also select the `Debug` button from the grey console to run through the code execution
 
-9.  Continue playing with the contract in Remix until you have a good understanding of all the functions
+10.  Continue playing with the contract in Remix until you have a good understanding of all the functions
 
 ## Compiling Our Contract
 
