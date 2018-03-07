@@ -575,7 +575,7 @@ next.config.js
 package-lock.json
 ```
 
-Compile the contract by executing ethereum/compile.js. **Make sure to execute this command inside the ethereum directory**
+Compile the contract by executing ethereum/compile.js. **Make sure to execute this command inside the ethereum directory** 
 
 ```shell
 node compile.js
@@ -832,7 +832,7 @@ static async getInitialProps() {
 
 We can start up our app now, to see what this looks our index.js page currently looks like.
 
-* The command below will run your app on port 3000. ** Make sure to execute this command from the root directory of your project **
+* The command below will run your app on port 3000. **Make sure to execute this command from the root directory of your project**
 
 ```shell
 npm start
