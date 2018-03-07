@@ -322,7 +322,7 @@ Install to your browser:
   * After installing, you need to create an account and save the mnemonic phrase for later
   * For this project we are using the Rinkeby Test Network, a public Ethereum network, where you can get free ether to test your smart contracts. Make sure you select the Rinkeby Test Network from the top left corner of the extension - by default the Main Ethereum Network will be selected.
 
-  TODO Metamask image
+![MetaMask Rinkeby Test Net](https://i.imgur.com/PouXpfD.png)
 
 ## Get the code
 
@@ -497,8 +497,6 @@ The image below shows you for each step where in Remix you need to go:
 
 5.  Let's have an hour long auction, so a `_biddingTime` of `3600` (`_biddingTime` is in seconds so 60 \* 1 hour = 3600 seconds) and our `_beneficiary` can be our account's address, so we will be recieving the funds from this auction. Copy the **second address** from the `Account` dropdown that Remix provides by selecting it then clicking on the copy icon to the left. Then switch back to the first account. These accounts are already funded with test ether as well, which we will need to pay for any transactions.
 
-TODO picture of copy
-
 * Sample SimpleAuction constructor parameters: `3600, "0x9f89f7a1463e1516FA1bADe2e29831e3C874AD41"`
 
 6.  Click the `Create` button. This will deploy an instance of our contract.
@@ -511,8 +509,6 @@ creation of SimpleAuction pending...
 ```
 
 8.  You should also see a new panel on the right side that shows all the public functions of your contract. The pink represent any functions that only read data, the purple represents any functions that modify the state or storage variables of our contract
-
-TODO image of remix
 
 ```
 highestBidder
@@ -653,7 +649,8 @@ const provider = new HDWalletProvider(
 We also have to update the constructor `arguments` passed into the web3.js `Contract.deploy()` function. We will use the same `_biddingTime` argument that we gave when we were using Remix to interact with our contract in the browser, but we have to use a different `_beneficiary` argument since the account address we used last time was created by Remix to use on it's blockchain emulator.
 
 Since we will deploying our contract to the Rinkeby Test Network, we need to use an real account address, which we can get from MetaMask:
-TODO image of metamask
+
+![MetaMask Copy Account Address](https://i.imgur.com/fBWGzfA.png)
 
 1.  Open up MetaMask
 2.  You can copy your address from MetaMask by opening up the extension and clicking the `...` and then selecting the option "Copy Address to clipboard"
@@ -840,7 +837,8 @@ npm start
 ```
 
 You should see something like this:
-TODO app image
+
+![App Image](https://i.imgur.com/TxlpQGF.png)
 
 And in your command prompt / terminal you should see the output of `console.log(auctionEndTime);` from the `getInitialProps()` function, this is because Next.js uses server side rendering to render our React components and sending the full rendered page to the browser, instead of having the browser rendering the React Component. This also means when navigating between pages you may notice a small lag, while Next.js renders your page.
 
@@ -858,7 +856,7 @@ In index.js we are also using [Semantic UI](https://react.semantic-ui.com/introd
 
 In the [documentation](https://react.semantic-ui.com/introduction) for Semantic UI React you can find all the available components and well documented examples. You can access the configuration for all the examples by selecting `</>` in the right hand corner of each example.
 
-TODO Semantic ui react
+![Semantic UI React](https://i.imgur.com/pI1U5O5.png)
 
 We are now going to create our bidding page.
 
