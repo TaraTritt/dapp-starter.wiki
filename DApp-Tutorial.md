@@ -8,7 +8,7 @@ This tutorial is broken down into the following sections:
 # Ethereum & Blockchain Overview
 
 ## Ethereum
-
+![Ethereum Logo](https://lawnmower.io/images/asset_logos/ETH.png)
 > Ethereum is an open-source, public, blockchain-based distributed computing platform and operating system featuring smart contract functionality.
 > via [Wikipedia](https://en.wikipedia.org/wiki/Ethereum)
 
