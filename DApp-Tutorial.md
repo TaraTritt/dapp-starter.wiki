@@ -500,16 +500,16 @@ TODO picture of copy
 
 * Sample SimpleAuction constructor parameters: `3600, "0x9f89f7a1463e1516FA1bADe2e29831e3C874AD41"`
 
-6.  Click the `Create` button. This will deploy an instance of our contract. You should see ouput in the grey bottom left console similar to:
+6.  Click the `Create` button. This will deploy an instance of our contract.
+
+7. You should see output in the grey bottom left console similar to the text below. This indicates that our transaction to deploy our auction smart contract has been mined and included in a block added to the blockchain. Since we are only using an emulated Ethereum environment at the moment, this transaction is not included on any actual public Ethereum blockchain.
 
 ```shell
 creation of SimpleAuction pending...
 [vm] from:0xca3...a733c, to:SimpleAuction.(constructor), value:0 wei, data:0x606...4ad41, 0 logs, hash:0xec4...a07d9
 ```
 
-* This indicates that our transaction to deploy our auction smart contract has been mined and included in a block added to the blockchain. Since we are only using an emulated Ethereum environment at the moment, this transaction is not included on any actual public Ethereum blockchain.
-
-7.  You should also see a new panel on the right side that shows all the public functions of your contract. The pink represent any functions that only read data, the purple represents any functions that modify the state or storage variables of our contract
+8.  You should also see a new panel on the right side that shows all the public functions of your contract. The pink represent any functions that only read data, the purple represents any functions that modify the state or storage variables of our contract
 
 TODO image of remix
 
