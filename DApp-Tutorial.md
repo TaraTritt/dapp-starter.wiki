@@ -368,6 +368,8 @@ We will address each one of these items over the course of this tutorial.
 
 ## Develop the Smart Contract
 
+![Solidity](http://usetech.com/img/logo-solidity.png)
+
 Under the ethereum/contracts folder open [SampleContract.sol](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol)
 
 ```diff
