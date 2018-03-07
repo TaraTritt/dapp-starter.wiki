@@ -22,7 +22,7 @@ ___
 Try running the deploy.js again, the network may be congested. This is known to be an intermittent issue with [web3.js](https://github.com/ethereum/web3.js/issues/1102)
 
 ___
-## Npm / Node
+## Web3
 
 Issue while installing windows-build-tools and web3 under Windows
 
