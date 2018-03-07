@@ -203,7 +203,7 @@ For this tutorial we will be developing a simple auction Ethereum DApp. This tut
 
 ### Tech Stack
 
-TODO tech stack image
+![Tech Stack](https://i.imgur.com/LGOMaxf.png)
 
 * [Solidity](https://solidity.readthedocs.io/en/develop/) - The programming language for implementing Ethereum Smart Contract.
 
