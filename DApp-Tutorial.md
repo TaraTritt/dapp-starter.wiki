@@ -203,7 +203,7 @@ DApp, or decentralized application, is an application that leverages blockchain 
 
 For this tutorial we will be developing a simple auction Ethereum DApp. This tutorial uses the [Sample Simple Auction Contract](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) from this repo, which is derived from the [Solidity documentation](https://solidity.readthedocs.io/en/develop/solidity-by-example.html#simple-open-auction) with a few changes.
 
-## Built With
+# Built With
 
 ### Tech Stack
 
@@ -372,7 +372,7 @@ package-lock.json
 
 We will address each one of these items over the course of this tutorial.
 
-## Developing the Smart Contract
+# Developing the Smart Contract
 
 ![Solidity](http://usetech.com/img/logo-solidity.png)
 
@@ -543,7 +543,7 @@ withdraw
 
 10. Continue playing with the contract in Remix until you have a good understanding of all the functions
 
-## Compiling Our Contract
+# Compiling Our Contract
 
 Up until this point Remix was compiling our contract for us. We are now going to compile our local copy of the contract.
 
@@ -592,7 +592,7 @@ This generates several outputs into a [SimpleAuction.json](https://github.com/Ta
 * ABI - Application Binary Interface. It details all the contract's functions and arguments, so that the JavaScript code can make calls to your contract
 * Bytecode - the actual bytecode of the contract that will be deployed to the blockchain and run on the EVM (Ethereum Virtual Machine)
 
-## Deploying Our Contract
+# Deploying Our Contract
 
 In order to interact with your contract code on any Ethereum network you must deploy it to that network.
 
@@ -694,7 +694,7 @@ node deploy.js
 * Make sure to save the address where contract the contract is deployed. This should be logged to your console as "Contract deployed to `<Contract Address>`". This message is also automatically written to the [ADDRESS](https://github.com/TaraTritt/dapp-starter/blob/master/ADDRESS) file under the root directory
 * You can view your deployed contract using [Rinkeby - Etherscan for Rinkeby](https://rinkeby.etherscan.io/), a website that allows you to explore the entire Rinkeby blockchain by transaction, address or block number. Just paste your contract's address into the search. There should be one transaction on the address present for the contract creation.
 
-## Developing Our Frontend App
+# Developing Our Frontend App
 
 In our frontend code, we will use web3.js to execute functions in our contract and read our contract's state. During the deployment phase you probably remember that we used a web3 instance with Infura as our provider, but for our frontend code we can leverage the provider that MetaMask already injects into our browser, else if the user doesn't have MetaMask installed we will fallback to our Infura provider. See [ethereum/web3.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/web3.js) where we declare our web3 instance passing in a provider:
 
