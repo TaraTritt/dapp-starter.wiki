@@ -57,8 +57,8 @@ Source: [pwc](http://usblogs.pwc.com/emerging-technology/a-primer-on-blockchain-
 
 #### Further Reading
 
+**Highly Recommended** [Interactive Blockchain overview](https://anders.com/blockchain/)
 [Bitcoin Whitepaper](https://bitcoin.org/bitcoin.pdf)  
-[Interactive Blockchain overview](https://anders.com/blockchain/)  
 [Decentralization and the Architecture of Trust by Andreas M. Antonopoulos](https://www.youtube.com/watch?v=wSRN8PUhHX0)
 
 ### Proof of Work
@@ -199,9 +199,9 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
 
 # DApp Intro
 
-DApp, or decentralized application, is an application that leverages blockchain technology. For this application we are using a Solidity smart contract in the backend and React for the frontend
+DApp, or decentralized application, is an application that leverages blockchain technology. For this application we are using a Ethereum & a deployed solidity smart contract in the backend and React for the frontend
 
-For this tutorial we will be developing a simple auction Ethereum DApp. This tutorial uses the [Sample Simple Auction Contract](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) from this repo, which is derived from the [Solidity documentation](https://solidity.readthedocs.io/en/develop/solidity-by-example.html#simple-open-auction) with a few changes.
+For this tutorial we will be developing a simple auction Ethereum DApp. This tutorial uses the [Sample Simple Auction Contract](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) from this repo, which is derived from the [Solidity documentation](https://solidity.readthedocs.io/en/develop/solidity-by-example.html#simple-open-auction) with a few small changes.
 
 # Built With
 
@@ -211,7 +211,7 @@ For this tutorial we will be developing a simple auction Ethereum DApp. This tut
 
 <div>Icons made by <a href="http://www.freepik.com" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a> is licensed by <a href="http://creativecommons.org/licenses/by/3.0/" title="Creative Commons BY 3.0" target="_blank">CC 3.0 BY</a></div>
 
-* [Solidity](https://solidity.readthedocs.io/en/develop/) - The programming language for implementing Ethereum Smart Contract.
+* [Solidity](https://solidity.readthedocs.io/en/develop/) - The programming language for implementing Ethereum Smart Contracts
 
 * [solc](https://github.com/ethereum/solc-js) - JavaScript bindings for the Solidity compiler
 
