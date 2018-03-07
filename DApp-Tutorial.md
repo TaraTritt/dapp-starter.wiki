@@ -57,7 +57,7 @@ Source: [pwc](http://usblogs.pwc.com/emerging-technology/a-primer-on-blockchain-
 
 #### Further Reading
 
-**Highly Recommended** [Interactive Blockchain overview](https://anders.com/blockchain/)
+**Highly Recommended**: [Interactive Blockchain overview](https://anders.com/blockchain/)<br/>
 [Bitcoin Whitepaper](https://bitcoin.org/bitcoin.pdf)  
 [Decentralization and the Architecture of Trust by Andreas M. Antonopoulos](https://www.youtube.com/watch?v=wSRN8PUhHX0)
 
@@ -199,7 +199,7 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
 
 # DApp Intro
 
-DApp, or decentralized application, is an application that leverages blockchain technology. For this application we are using a Ethereum & a deployed solidity smart contract in the backend and React for the frontend
+DApp, or decentralized application, is an application that leverages blockchain technology. For this application we are using Ethereum & a deployed Solidity smart contract for the backend and React for the frontend
 
 For this tutorial we will be developing a simple auction Ethereum DApp. This tutorial uses the [Sample Simple Auction Contract](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) from this repo, which is derived from the [Solidity documentation](https://solidity.readthedocs.io/en/develop/solidity-by-example.html#simple-open-auction) with a few small changes.
 
@@ -229,19 +229,18 @@ For this tutorial we will be developing a simple auction Ethereum DApp. This tut
 
 * [web3.js](https://github.com/ethereum/web3.js/) - A JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
-  * This project is using the 1.0.0-beta.30 version, versions 0.xx.xx do not support promises or the async / await syntax, only callbacks were supported
+  * This project is using the 1.0.0-beta.30 version, versions 0.xx.xx do not support promises or the `async / await` syntax, only callbacks were supported
 
-  From [components/Header.js](https://github.com/TaraTritt/dapp-starter/blob/master/components/Header.js)
+  From [pages/index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js)
 
   ```javascript
    static async getInitialProps() {
     const auctionEndTime = await contract.methods.auctionEndTime().call();
-    console.log(auctionEndTime);
     return { auctionEndTime };
   }
   ```
 
-  * Metamask also automatically injects a web3 library into any page you are browsing with provider, which is used in the app when available
+  * Metamask also automatically injects a web3 library with a provider into any page you are browsing, which is used in the app when available
 
   From [ethereum/web3.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/web3.js)
 
@@ -274,7 +273,7 @@ For this tutorial we will be developing a simple auction Ethereum DApp. This tut
 
 * [Next.js](https://github.com/zeit/next.js/) - a minimalist framework for server side rendered React applications
 
-  * To add another page just add another .js file under pages with a React component. It can be navigated to via localhost:3000/sample for a pages/sample.js file
+  * To add another page just add a React component .js file under the `pages` folder. It can be navigated to via localhost:3000/sample for a pages/sample.js file
 
 * [React](https://github.com/facebook/react) - a JavaScript library to build dynamic single page applications
 
