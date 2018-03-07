@@ -2,8 +2,10 @@ This tutorial is broken down into the following sections:
 
 * [Ethereum & the Blockchain Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#ethereum--blockchain-overview)
 * [DApp Tech Stack](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#built-with)
-* [Solidity Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#develop-the-smart-contract)
-* [Developing DApps](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#developing-our-web-app)
+* [Solidity Contract Development](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#develop-the-smart-contract)
+* [Compiling the Contract](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#compiling-our-contract)
+* [Deploying the Contract](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#deploying-our-contract)
+* [Developing DApps](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#developing-our-fontend-app)
 
 # Ethereum & Blockchain Overview
 
@@ -692,7 +694,7 @@ node deploy.js
 * Make sure to save the address where contract the contract is deployed. This should be logged to your console as "Contract deployed to `<Contract Address>`". This message is also automatically written to the [ADDRESS](https://github.com/TaraTritt/dapp-starter/blob/master/ADDRESS) file under the root directory
 * You can view your deployed contract using [Rinkeby - Etherscan for Rinkeby](https://rinkeby.etherscan.io/), a website that allows you to explore the entire Rinkeby blockchain by transaction, address or block number. Just paste your contract's address into the search. There should be one transaction on the address present for the contract creation.
 
-## Developing Our Web App
+## Developing Our Frontend App
 
 In our frontend code, we will use web3.js to execute functions in our contract and read our contract's state. During the deployment phase you probably remember that we used a web3 instance with Infura as our provider, but for our frontend code we can leverage the provider that MetaMask already injects into our browser, else if the user doesn't have MetaMask installed we will fallback to our Infura provider. See [ethereum/web3.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/web3.js) where we declare our web3 instance passing in a provider:
 
