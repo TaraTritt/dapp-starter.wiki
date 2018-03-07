@@ -3,7 +3,7 @@ This tutorial is broken down into the following sections:
 * [Ethereum & the Blockchain Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#ethereum--blockchain-overview)
 * [DApp Tech Stack](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#built-with)
 * [Solidity Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#develop-the-smart-contract)
-* [Developing DApps](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#compile-our-contract)
+* [Developing DApps](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#developing-our-web-app)
 
 # Ethereum & Blockchain Overview
 
@@ -27,7 +27,8 @@ This tutorial is broken down into the following sections:
 #### Further Reading
 
 [Six Things Bitcoin Users Should Know about Private Keys](https://bitzuma.com/posts/six-things-bitcoin-users-should-know-about-private-keys/)
-[Bitcoin Mining -Cryptography](https://chrispacia.wordpress.com/2013/09/07/bitcoin-cryptography-digital-signatures-explained/)
+
+[Bitcoin Mining - Cryptography](https://chrispacia.wordpress.com/2013/09/07/bitcoin-cryptography-digital-signatures-explained/)
 
 ### Cryptographic Hash Function
 
@@ -146,7 +147,9 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                     </p>
                 </blockquote>
             </li>
-            <h4>Ethereum</h4>
+          </ul>
+          <h3>Ethereum</h3>
+          <ul>
             <li>
                 <h4>Contract</h4>
                 <blockquote>
@@ -339,7 +342,7 @@ npm install --global --production windows-build-tools
 
 This installs a few build tools that are required to install web3 successfully on a Windows machine. You should only have to run this one time since we are installing this module globally by running install with the `--global` flag.
 
-If you have issues with this install see [here](https://github.com/TaraTritt/dapp-starter/wiki/Error-Index#npm--node)
+If you have issues with this install see [here](https://github.com/TaraTritt/dapp-starter/wiki/Error-Index#web3)
 
 Using npm, we will install all the dependencies listed in [package.json](https://github.com/TaraTritt/dapp-starter/blob/master/package.json). Make sure to run this command from the root directory of the project:
 
