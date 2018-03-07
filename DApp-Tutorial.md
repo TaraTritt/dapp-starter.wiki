@@ -8,7 +8,7 @@ This tutorial is broken down into the following sections:
 # Ethereum & Blockchain Overview
 
 ## Ethereum
-
+![Ethereum Logo](https://lawnmower.io/images/asset_logos/ETH.png)
 > Ethereum is an open-source, public, blockchain-based distributed computing platform and operating system featuring smart contract functionality.
 > via [Wikipedia](https://en.wikipedia.org/wiki/Ethereum)
 
@@ -203,7 +203,7 @@ For this tutorial we will be developing a simple auction Ethereum DApp. This tut
 
 ### Tech Stack
 
-TODO tech stack image
+![Tech Stack](https://i.imgur.com/LGOMaxf.png)
 
 * [Solidity](https://solidity.readthedocs.io/en/develop/) - The programming language for implementing Ethereum Smart Contract.
 
@@ -322,7 +322,7 @@ Install to your browser:
   * After installing, you need to create an account and save the mnemonic phrase for later
   * For this project we are using the Rinkeby Test Network, a public Ethereum network, where you can get free ether to test your smart contracts. Make sure you select the Rinkeby Test Network from the top left corner of the extension - by default the Main Ethereum Network will be selected.
 
-  TODO Metamask image
+![MetaMask Rinkeby Test Net](https://i.imgur.com/PouXpfD.png)
 
 ## Get the code
 
@@ -367,6 +367,8 @@ package-lock.json
 We will address each one of these items over the course of this tutorial.
 
 ## Develop the Smart Contract
+
+![Solidity](http://usetech.com/img/logo-solidity.png)
 
 Under the ethereum/contracts folder open [SampleContract.sol](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol)
 
@@ -476,8 +478,9 @@ Copy the [auction smart contract solidity code](https://github.com/TaraTritt/dap
 
 Solidity Remix is solidity browser IDE that you can use to view, develop, and interact with your deployed smart contracts.
 
-Let's create a new instance of our auction contract using Remix's emulated Ethereum environment:
-TODO Remix solidity iamge
+Let's create a new instance of our auction contract using Remix's emulated Ethereum environment.
+The image below shows you for each step where in Remix you need to go:
+![Remix Solidity Steps](https://i.imgur.com/JGa9C9R.png)
 
 1.  Go to the "Run" tab
 2.  Make sure under the environment option that the `JavaScript VM` option is selected
@@ -496,22 +499,18 @@ TODO Remix solidity iamge
 
 5.  Let's have an hour long auction, so a `_biddingTime` of `3600` (`_biddingTime` is in seconds so 60 \* 1 hour = 3600 seconds) and our `_beneficiary` can be our account's address, so we will be recieving the funds from this auction. Copy the **second address** from the `Account` dropdown that Remix provides by selecting it then clicking on the copy icon to the left. Then switch back to the first account. These accounts are already funded with test ether as well, which we will need to pay for any transactions.
 
-TODO picture of copy
-
 * Sample SimpleAuction constructor parameters: `3600, "0x9f89f7a1463e1516FA1bADe2e29831e3C874AD41"`
 
-6.  Click the `Create` button. This will deploy an instance of our contract. You should see ouput in the grey bottom left console similar to:
+6.  Click the `Create` button. This will deploy an instance of our contract.
+
+7. You should see output in the grey bottom left console similar to the text below. This indicates that our transaction to deploy our auction smart contract has been mined and included in a block added to the blockchain. Since we are only using an emulated Ethereum environment at the moment, this transaction is not included on any actual public Ethereum blockchain.
 
 ```shell
 creation of SimpleAuction pending...
 [vm] from:0xca3...a733c, to:SimpleAuction.(constructor), value:0 wei, data:0x606...4ad41, 0 logs, hash:0xec4...a07d9
 ```
 
-* This indicates that our transaction to deploy our auction smart contract has been mined and included in a block added to the blockchain. Since we are only using an emulated Ethereum environment at the moment, this transaction is not included on any actual public Ethereum blockchain.
-
-7.  You should also see a new panel on the right side that shows all the public functions of your contract. The pink represent any functions that only read data, the purple represents any functions that modify the state or storage variables of our contract
-
-TODO image of remix
+8.  You should also see a new panel on the right side that shows all the public functions of your contract. The pink represent any functions that only read data, the purple represents any functions that modify the state or storage variables of our contract
 
 ```
 highestBidder
@@ -525,7 +524,7 @@ withdraw
 
 * You should also notice that some of the options are in purple and some are in pink. The purple represent the public storage variables declared in the contract.
 
-8.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around from our test accounts. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted.
+9.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around from our test accounts. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted.
 
 * If you got this error:
   > transact to SimpleAuction.bid errored: VM error: revert.
@@ -536,7 +535,7 @@ withdraw
   * The auction has ended, so this condition in our `auctionIsOpen` function modifier did not evaluate to true: `require(now <= auctionEnd);`
   * If you ever get an errors and are unsure of the root cause you can also select the `Debug` button from the grey console to run through the code execution
 
-9.  Continue playing with the contract in Remix until you have a good understanding of all the functions
+10.  Continue playing with the contract in Remix until you have a good understanding of all the functions
 
 ## Compiling Our Contract
 
@@ -576,7 +575,7 @@ next.config.js
 package-lock.json
 ```
 
-Compile the contract by executing ethereum/compile.js. **Make sure to execute this command inside the ethereum directory**
+Compile the contract by executing ethereum/compile.js. **Make sure to execute this command inside the ethereum directory** 
 
 ```shell
 node compile.js
@@ -652,7 +651,8 @@ const provider = new HDWalletProvider(
 We also have to update the constructor `arguments` passed into the web3.js `Contract.deploy()` function. We will use the same `_biddingTime` argument that we gave when we were using Remix to interact with our contract in the browser, but we have to use a different `_beneficiary` argument since the account address we used last time was created by Remix to use on it's blockchain emulator.
 
 Since we will deploying our contract to the Rinkeby Test Network, we need to use an real account address, which we can get from MetaMask:
-TODO image of metamask
+
+![MetaMask Copy Account Address](https://i.imgur.com/fBWGzfA.png)
 
 1.  Open up MetaMask
 2.  You can copy your address from MetaMask by opening up the extension and clicking the `...` and then selecting the option "Copy Address to clipboard"
@@ -832,14 +832,15 @@ static async getInitialProps() {
 
 We can start up our app now, to see what this looks our index.js page currently looks like.
 
-* The command below will run your app on port 3000. ** Make sure to execute this command from the root directory of your project **
+* The command below will run your app on port 3000. **Make sure to execute this command from the root directory of your project**
 
 ```shell
 npm start
 ```
 
 You should see something like this:
-TODO app image
+
+![App Image](https://i.imgur.com/TxlpQGF.png)
 
 And in your command prompt / terminal you should see the output of `console.log(auctionEndTime);` from the `getInitialProps()` function, this is because Next.js uses server side rendering to render our React components and sending the full rendered page to the browser, instead of having the browser rendering the React Component. This also means when navigating between pages you may notice a small lag, while Next.js renders your page.
 
@@ -857,7 +858,7 @@ In index.js we are also using [Semantic UI](https://react.semantic-ui.com/introd
 
 In the [documentation](https://react.semantic-ui.com/introduction) for Semantic UI React you can find all the available components and well documented examples. You can access the configuration for all the examples by selecting `</>` in the right hand corner of each example.
 
-TODO Semantic ui react
+![Semantic UI React](https://i.imgur.com/pI1U5O5.png)
 
 We are now going to create our bidding page.
 
