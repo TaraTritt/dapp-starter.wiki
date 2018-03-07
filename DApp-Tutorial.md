@@ -334,7 +334,7 @@ git clone https://github.com/TaraTritt/dapp-starter.git
 
 ## Install Dependencies
 
-**If you are on a Windows computer, please execute this command as an [administrator](https://www.howtogeek.com/194041/how-to-open-the-command-prompt-as-administrator-in-windows-8.1/) below first:**
+**If you are on a Windows computer, please execute the command below as an [administrator](https://www.howtogeek.com/194041/how-to-open-the-command-prompt-as-administrator-in-windows-8.1/) first:**
 
 ```shell
 npm install --global --production windows-build-tools
