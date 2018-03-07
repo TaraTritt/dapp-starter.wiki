@@ -1,11 +1,11 @@
 This tutorial is broken down into the following sections:
 
-* [Ethereum & the Blockchain Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#ethereum--blockchain-overview)
-* [DApp Tech Stack](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#built-with)
-* [Solidity Contract Development](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#develop-the-smart-contract)
-* [Compiling the Contract](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#compiling-our-contract)
-* [Deploying the Contract](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#deploying-our-contract)
-* [Developing DApps](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#developing-our-fontend-app)
+1.  [Ethereum & Blockchain Overview](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#ethereum--blockchain-overview)
+2.  [DApp Tech Stack](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#built-with)
+3.  [Solidity Contract Development](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#developing-the-smart-contract)
+4.  [Compiling the Contract](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#compiling-our-contract)
+5.  [Deploying the Contract](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#deploying-our-contract)
+6.  [Developing DApps](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#developing-our-frontend-app)
 
 # Ethereum & Blockchain Overview
 
@@ -372,7 +372,7 @@ package-lock.json
 
 We will address each one of these items over the course of this tutorial.
 
-## Develop the Smart Contract
+## Developing the Smart Contract
 
 ![Solidity](http://usetech.com/img/logo-solidity.png)
 
