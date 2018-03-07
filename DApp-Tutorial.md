@@ -476,8 +476,9 @@ Copy the [auction smart contract solidity code](https://github.com/TaraTritt/dap
 
 Solidity Remix is solidity browser IDE that you can use to view, develop, and interact with your deployed smart contracts.
 
-Let's create a new instance of our auction contract using Remix's emulated Ethereum environment:
-TODO Remix solidity iamge
+Let's create a new instance of our auction contract using Remix's emulated Ethereum environment.
+The image below shows you for each step where in Remix you need to go:
+![Remix Solidity Steps](https://i.imgur.com/JGa9C9R.png)
 
 1.  Go to the "Run" tab
 2.  Make sure under the environment option that the `JavaScript VM` option is selected
