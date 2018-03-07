@@ -48,7 +48,7 @@ This tutorial is broken down into the following sections:
 ![How the blockchain works](http://usblogs.pwc.com/emerging-technology/wp-content/uploads/2016/11/blockchain-infographic.0.png)
 Source: [pwc](http://usblogs.pwc.com/emerging-technology/a-primer-on-blockchain-infographic/)
 
-> A blockchain in all it’s incarnations is a database type designed specifically for use in a DCN. It can hold any information, and can set rules on how information is updated. Its primary feature is that it is updated in discrete chunks called ‘blocks’ which are ‘chained’ together using hashes of the previous blocks content. A blockchain contains not only the information that is currently stored in the database, but also every change made to the database in its history. Known as the state and transactions respectively it makes for a database with a complete custodial history that cannot be altered without altering every subsequent block. A private key always signs ‘Transactions’ or requests to change the state of the database, and the signature is stored in the blockchain.
+> A blockchain in all its incarnations is a database type designed specifically for use in a DCN. It can hold any information, and can set rules on how information is updated. Its primary feature is that it is updated in discrete chunks called ‘blocks’ which are ‘chained’ together using hashes of the previous blocks content. A blockchain contains not only the information that is currently stored in the database, but also every change made to the database in its history. Known as the state and transactions respectively it makes for a database with a complete custodial history that cannot be altered without altering every subsequent block. A private key always signs ‘Transactions’ or requests to change the state of the database, and the signature is stored in the blockchain.
 
 #### Further Reading
 
@@ -70,13 +70,13 @@ Source: [pwc](http://usblogs.pwc.com/emerging-technology/a-primer-on-blockchain-
 
 > The Ethereum Virtual Machine is the primary innovation of the Ethereum project. This is a virtual machine designed to be run by all participants in a peer to peer network, it can read and write to a blockchain both executable code and data, Verify digital signatures, and is able to run code in a quasi-Turing complete manner. It will only execute code when it receives a message verified by a digital signature, and the information stored on the blockchain tells it is appropriate to do so.
 
-### The Decentralized Consensus Network and the Generalised Blockchain
+### The Decentralized Consensus Network and the Generalized Blockchain
 
 > Ethereum is a peer to peer network where every peer stores the same copy of a blockchain database and runs an Ethereum virtual machine to maintain and alter it’s state. Proof of work is integrated into the blockchain technology by making the creation of a new block require all members of the network undertake the proof of work. Consensus is achieved via incentivization for peers to always accept the longest chain of blocks in the blockchain by distribution of a cryptographic token of value: ‘ether’.
 
-> This leaves us with a new piece of technology that does not fit within the client-server model nor does it qualify as a traditional peer-to-peer network as its existence is incentivised meaning it can be relied upon to provide a consistent deterministic service.
+> This leaves us with a new piece of technology that does not fit within the client-server model nor does it qualify as a traditional peer-to-peer network as its existence is incentivized meaning it can be relied upon to provide a consistent deterministic service.
 
-> Because of its distributed nature and built in cryptographic security it can act as a third party, capable of arbitrating trustlessly, and without interference from outside parties. Through the use of cryptocurrencies decisions made by software can have financial consequences for people, organisations or even other software.
+> Because of its distributed nature and built in cryptographic security it can act as a third party, capable of arbitrating trustlessly, and without interference from outside parties. Through the use of cryptocurrencies decisions made by software can have financial consequences for people, organizations or even other software.
 
 Term definitions above via the [Ethereum DApps For Beginners Blog](https://dappsforbeginners.wordpress.com/tutorials/introduction-to-development-on-ethereum/):
 
@@ -127,7 +127,7 @@ Term definitions above via the [Ethereum DApps For Beginners Blog](https://dapps
                 </ul>
             </li>
             <li>
-                <h4>Mneumonic</h4>
+                <h4>Mnemonic</h4>
                 <blockquote>
                     <p> Another fancy version of your private key, that is actually used to derive multiple private keys.
                     </p>
@@ -305,7 +305,7 @@ TODO tech stack image
 
 Install to your computer:
 
-* [Node.js (LTS is fine)](https://nodejs.org/en/) provides a runtime environment to execute Javascript on your computer, instead of just a browser. Newer versions of Node also come with npm, the package manager for Node.
+* [Node.js (LTS is fine)](https://nodejs.org/en/) provides a runtime environment to execute JavaScript on your computer, instead of just a browser. Newer versions of Node also come with npm, the package manager for Node.
   * If you already have node installed, make sure you have at least version 8.0.0 >= of Node.js. You can check your node version by running this command:
 
 ```shell
@@ -341,7 +341,7 @@ This installs a few build tools that are required to install web3 successfully o
 
 If you have issues with this install see [here](https://github.com/TaraTritt/dapp-starter/wiki/Error-Index#npm--node)
 
-Using npm, we will install all the dependencies listed in [package.json](https://github.com/TaraTritt/dapp-starter/blob/master/package.json):
+Using npm, we will install all the dependencies listed in [package.json](https://github.com/TaraTritt/dapp-starter/blob/master/package.json). Make sure to run this command from the root directory of the project:
 
 ```shell
 npm install
@@ -361,7 +361,7 @@ next.config.js
 package-lock.json
 ```
 
-We will address each one over the course of the tutorial.
+We will address each one of these items over the course of this tutorial.
 
 ## Develop the Smart Contract
 
@@ -400,7 +400,7 @@ bool ended;
 uint public highestBid;
 ```
 
-* `address`: Ethereum address. A unique identifier in hexidecimal format, for example: `0xC2D7CF95645D33006175B78989035C7c9061d3F9`. Your Ethereum account has an address, which you can send ether, the cryptocurrency for the Ethereum blockchain, to. A deployed smart contract also has an address.
+* `address`: Ethereum address. A unique identifier in hexidecimal format, for example: `0xC2D7CF95645D33006175B78989035C7c9061d3F9`. Your Ethereum account has an address, which you can send ether, the cryptocurrency for the Ethereum blockchain. A deployed smart contract also has an address.
 
 * arrays: Arrays can be created for most of the solidity types.
 
@@ -408,7 +408,7 @@ uint public highestBid;
 uint[] numbers
 ```
 
-* `struct`: Provides a way to define new types. Think of them sort of like classes, that are used internally in your contract.
+* `struct`: Provides a way to define new types. Think of them sort of like classes that are used internally in your contract.
 
 ```javascript
     struct Bid {
@@ -442,13 +442,13 @@ Anything declared public can be viewed by other contracts or our webapp code and
 
 #### Private
 
-Anything declared private is only accessible internally to the contract. However declaring something private does not mean no one can access it's value, since Ethereum is a public blockchain [all data is accessible](https://ethereum.stackexchange.com/questions/7639/who-can-access-private-state-variables). If you want something to be hidden, you must encrypt your data before putting it on the blockchain.
+Anything declared private is only accessible internally to the contract. However declaring something private does not mean no one can access its value, since Ethereum is a public blockchain [all data is accessible](https://ethereum.stackexchange.com/questions/7639/who-can-access-private-state-variables). If you want something to be hidden, you must encrypt your data before putting it on the blockchain.
 
 * `bool ended`: Boolean to set if the `endAuction()` function has been called
 
 ### Modifiers
 
-Modifiers can be used to easily change the behaviour of functions. They are placed on functions like so `function bid() public payable auctionIsOpen`, both `payable` and `auctionIsOpen` are function modifiers that check that ether is being sent with the request and the auction is still open, respectively.
+Modifiers can be used to easily change the behavior of functions. They are placed on functions like so `function bid() public payable auctionIsOpen`, both `payable` and `auctionIsOpen` are function modifiers that check that ether is being sent with the request and the auction is still open, respectively.
 It is good to put conditions that are reused into modifiers so you don't have to repeat code
 
 * `modifier auctionIsOpen()`: Function modifier to check that the auction is still open
@@ -459,7 +459,7 @@ It is good to put conditions that are reused into modifiers so you don't have to
 
 Similar to constructor in an object oriented language. This is called when you deploy an instance of your contract to the blockchain.
 
-* `function SimpleAuction(uint _biddingTime, address _beneficiary) public`: SimpleAuction constructor that takes a bidding time in seconds that the auction should last and an ethereum address to send the funds / ether of the auction to
+* `function SimpleAuction(uint _biddingTime, address _beneficiary) public`: SimpleAuction constructor that takes a bidding time in seconds that the auction should last and an Ethereum address to send the funds / ether of the auction to
 
 #### Public
 
@@ -582,7 +582,7 @@ node compile.js
 This generates several outputs into a [SimpleAuction.json](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/build/SimpleAuction.json) file under the ethereum/build directory, but the primary ones we are concerned with are:
 
 * ABI - Application Binary Interface. It details all the contract's functions and arguments, so that the JavaScript code can make calls to your contract
-* Bytecode - the acual bytecode of the contract that will be deployed to the blockchain and run on the EVM (Ethereum Virtual Machine)
+* Bytecode - the actual bytecode of the contract that will be deployed to the blockchain and run on the EVM (Ethereum Virtual Machine)
 
 ## Deploying Our Contract
 
@@ -596,7 +596,7 @@ Whenever you deploy your contract a new instance will be created at a new addres
 
 * A common pattern to deal with this issue is to use the [Factory Pattern](https://ethereum.stackexchange.com/questions/13415/is-there-a-simple-contract-factory-pattern?rq=1)
 
-We will be using web3.js to dpeloy our contract. Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
+We will be using web3.js to deploy our contract. Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
 All Web3 instances need a provider in order to connect to a specific Ethereum network and allow it to send messages to the network.
 
@@ -609,7 +609,7 @@ To get a provider we could either run a full Ethereum node locally while develop
 We will be using Infura. Setup Infura as our provider by following the steps below:
 
 1.  Sign up for [Infura](https://infura.io/) at https://infura.io/
-2.  You should recieve an email will all the public ethereum networks. Save the Rinkeby Test Provider URL, since we are deploying to Rinkeby. For example:
+2.  You should receive an email will all the public Ethereum networks. Save the Rinkeby Test Provider URL, since we are deploying to Rinkeby. For example:
 
 ```
 Test Ethereum Network (Rinkeby)
