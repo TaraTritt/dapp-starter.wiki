@@ -14,6 +14,8 @@ Open MetaMask and select a different network from the top left hand corner. Then
 
 While developing your DApp you may see this error while trying to submit a transaction through MetaMask. MetaMask displays this message, because it has the ability to simulate the execution of the function you are trying to call and if it simulates that the function execution fails, due to any number of reasons (i.e. maybe you do not meet the conditions to fulfill a `require` statement), then it will display this error. Check your code if you think that it should succeed to make sure you are meeting all the conditions to call that function.
 
+---
+
 ## Remix
 
 If you are having trouble sending transactions through Remix when using the Injected Web3 option, your MetaMask account could be locked. Unlock your account then refresh Remix.
