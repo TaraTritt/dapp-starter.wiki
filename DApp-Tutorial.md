@@ -203,6 +203,8 @@ DApp, or decentralized application, is an application that leverages blockchain 
 
 For this tutorial we will be developing a simple auction Ethereum DApp. This tutorial uses the [Sample Simple Auction Contract](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) from this repo, which is derived from the [Solidity documentation](https://solidity.readthedocs.io/en/develop/solidity-by-example.html#simple-open-auction) with a few small changes.
 
+There's also an [error index](https://github.com/TaraTritt/dapp-starter/wiki/Error-Index) of common errors you may run into while developing.
+
 # Built With
 
 ### Tech Stack
@@ -390,7 +392,7 @@ next.config.js
 package-lock.json
 ```
 
-At the top you will notice the solidity compiler version, this is required for any solidity smart contract, so that the solidity compiler you are using knows how to compile your contract. Solidity is currently undergoing rapid development, so there are constant updates happening to the Solidity syntax and features. This goes for all technologies we are using today.
+At the top you will notice the solidity compiler version, this is required for any solidity smart contract. Solidity is currently undergoing rapid development, so there are constant updates happening to the Solidity syntax and features. This goes for all technologies we are using today.
 
 ```javascript
 pragma solidity ^0.4.17;
