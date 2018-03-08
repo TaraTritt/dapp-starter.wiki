@@ -609,9 +609,7 @@ All Web3 instances need a provider in order to connect to a specific Ethereum ne
 
 * If you want to connect to a virtual network, you can use tools like [Ganache CLI](https://github.com/trufflesuite/ganache-cli)
 * If you want to connect to a public network, you have to connect to an actual node in the network using a tool like [Infura](https://infura.io/) to act as your portal into a network or by running your own full ethereum node with a tool like [geth](https://github.com/ethereum/go-ethereum)
-* MetaMask also injects a web3 instance with a provider into your browser, which can also be leveraged in your app code
-
-To get a provider we could either run a full Ethereum node locally while developing using a CLI, like [geth](https://geth.ethereum.org/install/), or use a service like [Infura](https://infura.io/) to act as our portal into a network.
+* MetaMask also injects a web3 instance with a provider into your browser, which can be leveraged in your application code
 
 We will be using Infura. Setup Infura as our provider by following the steps below:
 
