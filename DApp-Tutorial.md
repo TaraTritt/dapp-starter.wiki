@@ -392,7 +392,7 @@ next.config.js
 package-lock.json
 ```
 
-At the top you will notice the solidity compiler version, this is required for any solidity smart contract. Solidity is currently undergoing rapid development, so there are constant updates happening to the Solidity syntax and features. This goes for all technologies we are using today.
+At the top you will notice the solidity compiler version, this is required for any solidity smart contract. Solidity is currently undergoing rapid development, so there are constant updates happening to the Solidity syntax and features. This goes for all the technologies we will be using today.
 
 ```javascript
 pragma solidity ^0.4.17;
@@ -412,7 +412,7 @@ bool ended;
 uint public highestBid;
 ```
 
-* `address`: Ethereum address. A unique identifier in hexidecimal format, for example: `0xC2D7CF95645D33006175B78989035C7c9061d3F9`. Your Ethereum account has an address, which you can send ether, the cryptocurrency for the Ethereum blockchain. A deployed smart contract also has an address.
+* `address`: Ethereum address. A unique identifier in hexidecimal format, for example: `0xC2D7CF95645D33006175B78989035C7c9061d3F9`. Your Ethereum account, that MetaMask generated for you, has an address, which you can send ether, the cryptocurrency for the Ethereum blockchain. A deployed smart contract also has an address.
 
 * arrays: Arrays can be created for most of the solidity types.
 
@@ -436,7 +436,7 @@ uint[] numbers
     mapping(address => uint) pendingReturns;
 ```
 
-Our Auction Smart contract has the following:
+Our Auction Smart contract has the following types:
 
 ### Storage Variables
 
@@ -444,10 +444,10 @@ Data stored with our contract that represents the contract's state
 
 #### Public
 
-Anything declared public can be viewed by other contracts or our webapp code and all public storage variables automatically have a getter function created for them to view their value(s).
+Anything declared public can be called by other contracts or our webapp code and all public storage variables automatically have a getter function created for them to view their value(s).
 
 * `address public beneficiary`: Ethereum address of the account to send the funds of the auction to
-* `uint public auctionEnd`: Unsigned int that is the unix timestamp of the datetime our auctions ends in seconds since 1970-01-01
+* `uint public auctionEnd`: Unsigned int that is the unix timestamp of when our auctions ends in seconds since 1970-01-01
 * `address public highestBidder`: Ethereum address of our highest bidder
 * `uint public highestBid`: Unsigned int of our highest bid
 * `mapping(address => uint) pendingReturns`: Mapping of our bidder's addresses to unsigned ints that are equal to the amount of funds that were not winning bids and therefore should be refunded
@@ -457,6 +457,8 @@ Anything declared public can be viewed by other contracts or our webapp code and
 Anything declared private is only accessible internally to the contract. However declaring something private does not mean no one can access its value, since Ethereum is a public blockchain [all data is accessible](https://ethereum.stackexchange.com/questions/7639/who-can-access-private-state-variables). If you want something to be hidden, you must encrypt your data before putting it on the blockchain.
 
 * `bool ended`: Boolean to set if the `endAuction()` function has been called
+
+If you do not specify if a storage variable is public or private, it will default to private, like above.
 
 ### Modifiers
 
@@ -469,7 +471,7 @@ It is good to put conditions that are reused into modifiers so you don't have to
 
 #### Constructor
 
-Similar to constructor in an object oriented language. This is called when you deploy an instance of your contract to the blockchain.
+Similar to the constructor in an object oriented language. This is called when you deploy an instance of your contract to the blockchain.
 
 * `function SimpleAuction(uint _biddingTime, address _beneficiary) public`: SimpleAuction constructor that takes a bidding time in seconds that the auction should last and an Ethereum address to send the funds / ether of the auction to
 
