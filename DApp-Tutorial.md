@@ -621,25 +621,12 @@ Test Ethereum Network (Rinkeby)
 https://rinkeby.infura.io/<access_code>
 ```
 
-You can see in [ethereum/deploy.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/deploy.js) that we are going to pass in our mnemonic phrase, since we need to sign our contract deployment transaction and we need to pass in the Infura Provider URL to web3
+In [ethereum/deploy.js], you will see that we are setting up an HDWallerProvider instance that takes your Infura provider and your MetaMask mnemonic:
 
-```javascript
-const provider = new HDWalletProvider(
-  "<MetaMask Mnemonic phrase>", //mnemonic generates many accounts
-  "<Infura Provider URL with Access Key>" //provider url with access key
-);
-const web3 = new Web3(provider);
-```
+* The mnemonic can be used to access all your MetaMask accounts, since we need an account to sign our contract deployment transaction
+* The Infura provider is used by web3 to actually deploy your contract
 
-Before we can deploy, you have to modify ethereum/deploy.js to deploy our auction contract. This file takes your Infura provider and your MetaMask mnemonic, which can be used to access all your MetaMask accounts, and deploys your contract using web3.js.
-
-* Replace the `<Your Contract>` with the SimpleAuction.json, so we deploy the bytecode we built from the previous compilation step
-
-```javascript
-const compiledContract = require("./build/SimpleAuction.json");
-```
-
-Then modify ethereum/deploy.js to use your MetaMask mnemonic & use the Infura provider you registered as we mentioned earlier.
+Modify ethereum/deploy.js to use your MetaMask mnemonic & use the Infura provider you registered as we mentioned earlier.
 
 * Replace the `<MetaMask Mnemonic phrase>` with the MetaMask mnemonic phrase that you saved earlier
 * Replace the `<Infura Provider URL with Access Key>` with the Rinkeby Test Provider URL that you saved earlier
@@ -651,12 +638,22 @@ const provider = new HDWalletProvider(
 );
 ```
 
+Before we can deploy, you also have to modify ethereum/deploy.js to deploy our auction contract specifically.
+
+* Replace the `<Your Contract>` with the SimpleAuction.json, so we deploy the bytecode we built from the previous compilation step
+
+```javascript
+const compiledContract = require("./build/SimpleAuction.json");
+```
+
 We also have to update the constructor `arguments` passed into the web3.js `Contract.deploy()` function. We will use the same `_biddingTime` argument that we gave when we were using Remix to interact with our contract in the browser, but we have to use a different `_beneficiary` argument since the account address we used last time was created by Remix to use on it's blockchain emulator.
 
 Since we will deploying our contract to the Rinkeby Test Network, we need to use an real account address, which we can get from MetaMask as we did earlier during the [compile step](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#compiling-our-contract) to fund our accounts with free ether from a faucet.
 
 1.  Open up MetaMask
 2.  You can copy your address from MetaMask by opening up the extension and clicking the `...` and then selecting the option "Copy Address to clipboard"
+
+Replace in ethereum/deploy.js `<Your MetaMask Account Address>` with the address you just copied:
 
 ```javascript
 .deploy({
