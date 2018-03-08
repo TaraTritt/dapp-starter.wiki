@@ -692,6 +692,14 @@ node deploy.js
 
 * Make sure to save the address where contract the contract is deployed. This should be logged to your console as "Contract deployed to `<Contract Address>`". This message is also automatically written to the [ADDRESS](https://github.com/TaraTritt/dapp-starter/blob/master/ADDRESS) file under the root directory
 * You can view your deployed contract using [Rinkeby - Etherscan for Rinkeby](https://rinkeby.etherscan.io/), a website that allows you to explore the entire Rinkeby blockchain by transaction, address or block number. Just paste your contract's address into the search. There should be one transaction on the address present for the contract creation.
+* You can also use Remix again to interact with your deployed contract. Just do the following:
+  1.  Select the `Injected Web3` option for `Environment`, this will use MetaMask's injected web3 instance, therefore it should default to diplaying Rinkeby since that's the network you are using in MetaMask
+  2.  Make sure you contract code is pasted into the IDE, Remix will automatically generate an ABI, so it knows how to call your contract
+  3.  Select your contract
+  4.  Then enter the contract address into the `At Address` input and click it
+  5.  If you have any errors while working with Remix, try the following:
+      * Make sure your MetaMask account is unlocked
+      * Refresh Remix if you unlocked your account or are switching environments
 
 # Developing Our Frontend App
 
