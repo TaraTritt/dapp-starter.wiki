@@ -770,7 +770,7 @@ This example will render `Hello, Tara` (`<h1>Hello, Tara</h1>`) for the html ele
 
 Every component has access to a `props` and `state` object that can be used to automatically update the UI of your application, just by modifying these objects.
 
-`props` attributes are passed into a component, like the above example for `name="Sara"` on `<Welcome name="Sara" />`
+`props` attributes are passed into a component, like the above example for `name="Tara"` on `<Welcome name="Tara" />`
 
 `state` attributes can be used to change the internal state of your component as user's interact with your component. For example:
 
