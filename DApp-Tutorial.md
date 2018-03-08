@@ -667,10 +667,10 @@ Since we will deploying our contract to the Rinkeby Test Network, we need to use
 2.  You can copy your address from MetaMask by opening up the extension and clicking the `...` and then selecting the option "Copy Address to clipboard"
 
 ```javascript
-    .deploy({
-      data: compiledContract.bytecode,
-      arguments: [3600, "<Your MetaMask Account Address>"]
-    })
+.deploy({
+  data: compiledContract.bytecode,
+  arguments: [3600, "<Your MetaMask Account Address>"]
+})
 ```
 
 ```diff
