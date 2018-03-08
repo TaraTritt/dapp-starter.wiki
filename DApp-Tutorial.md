@@ -603,12 +603,12 @@ To fund our accounts with ether, navigate to and follow the directions below:
 2.  Follow the instructions on the Faucet webpage to get your ether and choose the 18.75 ethers option
 3.  You can verify the ether has been transferred by opening MetaMask and looking to the left under your account to see your ether balance
 
-We will be using web3.js to deploy our contract. Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
+We will be using [web3.js](https://web3js.readthedocs.io/en/1.0/) to deploy our contract. Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
-All Web3 instances need a provider in order to connect to a specific Ethereum network and allow it to send messages to the network.
+All Web3 instances need a provider in order to connect to a specific Ethereum network and allow it to send transactions to the network.
 
 * If you want to connect to a virtual network, you can use tools like [Ganache CLI](https://github.com/trufflesuite/ganache-cli)
-* If you want to connect to a public network, you have to connect to an actual node in the network using a tool like [Infura](https://infura.io/) to act as our portal into a network or running your own full ethereum node with a tool like [geth](https://github.com/ethereum/go-ethereum)
+* If you want to connect to a public network, you have to connect to an actual node in the network using a tool like [Infura](https://infura.io/) to act as your portal into a network or by running your own full ethereum node with a tool like [geth](https://github.com/ethereum/go-ethereum)
 * MetaMask also injects a web3 instance with a provider into your browser, which can also be leveraged in your app code
 
 To get a provider we could either run a full Ethereum node locally while developing using a CLI, like [geth](https://geth.ethereum.org/install/), or use a service like [Infura](https://infura.io/) to act as our portal into a network.
