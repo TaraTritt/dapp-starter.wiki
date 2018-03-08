@@ -747,6 +747,10 @@ const instance = new web3.eth.Contract(
 
 Now that we have our web3.js instance and our web3.js Contract instance completely configured, we can begin writing our frontend code.
 
+## React
+
+### Components
+
 We are using [React](https://reactjs.org/docs/hello-world.html) to develop a dynamic single page application.
 
 React uses `Components` to split the UI into independent and reusable pieces.
@@ -767,6 +771,8 @@ ReactDOM.render(element, document.getElementById("root"));
 You can view the [CodePen here](https://codepen.io/tmt7rc/pen/Zrdyxm)
 
 This example will render `Hello, Tara` (`<h1>Hello, Tara</h1>`) for the html element: `<div id="root"></div>`.
+
+### Props & State
 
 Every component has access to a `props` and `state` object that can be used to automatically update the UI of your application, just by modifying these objects.
 
@@ -804,6 +810,8 @@ ReactDOM.render(<StateExample />, document.getElementById("root"));
 You can view the [CodePen here](https://codepen.io/tmt7rc/pen/paXwpK)
 
 We will use both to show some information about our auction contract's state and place a bid.
+
+## Next.js
 
 We will store any React components that we reuse across our pages under the components/ folder and our React components that represent a page will go under our pages/ folder, which is a special folder used by [Next.js](https://learnnextjs.com/basics/getting-started).
 
