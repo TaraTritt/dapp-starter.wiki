@@ -469,6 +469,8 @@ It is good to put conditions that are reused into modifiers so you don't have to
 
 ### Functions
 
+Any modifications to the blockchain, like modifying the state of your contract via a Function execution, must be executed via a signed transaction that is validated and mined. We will see how this works later when we interact with our contract.
+
 #### Constructor
 
 Similar to the constructor in an object oriented language. This is called when you deploy an instance of your contract to the blockchain.
@@ -510,7 +512,7 @@ The image below shows you for each step where in Remix you need to go:
 
 * Sample SimpleAuction constructor parameters: `3600, "0x9f89f7a1463e1516FA1bADe2e29831e3C874AD41"`
 
-6.  Click the `Create` button. This will deploy an instance of our contract.
+6.  Click the `Create` button. This will deploy an instance of our contract via a contract creation transaction.
 
 7.  You should see output in the grey bottom left console similar to the text below. This indicates that our transaction to deploy our auction smart contract has been mined and included in a block added to the blockchain. Since we are only using an emulated Ethereum environment at the moment, this transaction is not included on any actual public Ethereum blockchain.
 
@@ -531,9 +533,7 @@ endAuction
 withdraw
 ```
 
-* You should also notice that some of the options are in purple and some are in pink. The purple represent the public storage variables declared in the contract.
-
-9.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. `Value` here refers to ether outside of the regular transactions cost taht you want to send with your transaction. This makes it easier to see the ether moving around from our test accounts. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted.
+9.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around within our test accounts. `Value` here refers to ether outside of the regular transaction costs that you want to send with your transaction. You will still have the transaction code subtracted from your account. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted + some amount for the transaction cost.
 
 * If you got this error:
   > transact to SimpleAuction.bid errored: VM error: revert.
@@ -548,19 +548,7 @@ withdraw
 
 # Compiling Our Contract
 
-Up until this point Remix was compiling our contract for us. We are now going to compile our local copy of the contract.
-
-Deploying our contract to the public blockchain creates a transaction and as we know every transaction requires ether to pay for the transaction mining fee.
-
-There are several public networks that we could deploy our contract to, but we will be deploying our contract to the Public Rinkeby Test Network.
-
-To fund our accounts with ether, navigate to and follow the directions below:
-
-[Rinkeby Ethereum Faucet](https://faucet.rinkeby.io/) - This faucet will give you ether for free on the Rinkeby Test Network. This will come in handy later when deploying and interacting with your contracts
-
-1.  Copy your address from MetaMask by opening up the extension and clicking the ... and then selecting the option "Copy Address to clipboard".
-2.  Follow the instructions on the Faucet webpage to get your ether and choose the 18.75 ethers option
-3.  You can verify the ether has been transferred by opening MetaMask and looking to the left under your account to see your ether balance
+Up until this point Remix was automatically compiling our contract for us. We are now going to compile our copy of the contract locally.
 
 Modify [ethereum/compile.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/compile.js) a script that will read and compile our contract. This file just reads in our contract (.sol) then compiles it using the solc compiler
 
@@ -599,13 +587,21 @@ This generates several outputs into a [SimpleAuction.json](https://github.com/Ta
 
 In order to interact with your contract code on any Ethereum network you must deploy it to that network.
 
-Deployment is done by creating a contract creation transaction and broadcasting it to the network, so that the transaction can be verified and included in the blockchain.
+Deployment is done by creating a contract creation transaction and broadcasting it to the network, so that the transaction can be verified and included in the blockchain. Once the transaction is on the blockchain, you will receive an address where an instance of your contract has been deployed.
 
-Once the transaction is on the blockchain, you will receive an address where an instance of your contract has been deployed.
+We also know every transaction, including a contract creation transaction, requires ether to pay for the transaction mining fee.
 
-Whenever you deploy your contract a new instance will be created at a new address. These instances have no connection to one another aside from containing the same deployed bytecode, therefore you must save the address where your contract is deployed.
+There are several public networks that we could deploy our contract to, but we will be deploying our contract to the Public Rinkeby Test Network.
 
-* A common pattern to deal with this issue is to use the [Factory Pattern](https://ethereum.stackexchange.com/questions/13415/is-there-a-simple-contract-factory-pattern?rq=1)
+To fund our accounts with ether, navigate to and follow the directions below:
+
+[Rinkeby Ethereum Faucet](https://faucet.rinkeby.io/) - This faucet will give you ether for free on the Rinkeby Test Network.
+
+![MetaMask Copy Account Address](https://i.imgur.com/fBWGzfA.png)
+
+1.  Copy your address from MetaMask by opening up the extension and clicking the ... and then selecting the option "Copy Address to clipboard".
+2.  Follow the instructions on the Faucet webpage to get your ether and choose the 18.75 ethers option
+3.  You can verify the ether has been transferred by opening MetaMask and looking to the left under your account to see your ether balance
 
 We will be using web3.js to deploy our contract. Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
@@ -659,9 +655,7 @@ const provider = new HDWalletProvider(
 
 We also have to update the constructor `arguments` passed into the web3.js `Contract.deploy()` function. We will use the same `_biddingTime` argument that we gave when we were using Remix to interact with our contract in the browser, but we have to use a different `_beneficiary` argument since the account address we used last time was created by Remix to use on it's blockchain emulator.
 
-Since we will deploying our contract to the Rinkeby Test Network, we need to use an real account address, which we can get from MetaMask:
-
-![MetaMask Copy Account Address](https://i.imgur.com/fBWGzfA.png)
+Since we will deploying our contract to the Rinkeby Test Network, we need to use an real account address, which we can get from MetaMask as we did earlier during the [compile step](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#compiling-our-contract) to fund our accounts with free ether from a faucet.
 
 1.  Open up MetaMask
 2.  You can copy your address from MetaMask by opening up the extension and clicking the `...` and then selecting the option "Copy Address to clipboard"
@@ -704,6 +698,10 @@ node deploy.js
   5.  If you have any errors while working with Remix, try the following:
       * Make sure your MetaMask account is unlocked
       * Refresh Remix if you unlocked your account or are switching environments
+
+Whenever you deploy your contract a new instance will be created at a new address, as we have seen. Therefore the instances of your contract have no connection to one another aside from containing the same deployed bytecode, so you must save the address where your contract is deployed.
+
+* A common pattern to deal with this issue is to use the [Factory Pattern](https://ethereum.stackexchange.com/questions/13415/is-there-a-simple-contract-factory-pattern?rq=1)
 
 # Developing Our Frontend App
 
