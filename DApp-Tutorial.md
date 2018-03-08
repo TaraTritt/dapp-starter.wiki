@@ -766,7 +766,7 @@ ReactDOM.render(element, document.getElementById("root"));
 
 You can view the [CodePen here](https://codepen.io/tmt7rc/pen/Zrdyxm)
 
-This example will render `Hello, Sarah` (`<h1>Hello, Tara</h1>`) for the html element: `<div id="root"></div>`.
+This example will render `Hello, Tara` (`<h1>Hello, Tara</h1>`) for the html element: `<div id="root"></div>`.
 
 Every component has access to a `props` and `state` object that can be used to automatically update the UI of your application, just by modifying these objects.
 
