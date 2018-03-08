@@ -1,6 +1,6 @@
 ## MetaMask
 
-Make sure that whenever you need to use MetaMask, that it's unlocked. MetaMask will lock the extension and ask for your password before you can use it again.
+Make sure that whenever you need to use MetaMask, that it's unlocked. MetaMask will lock your account after a certain period of disuse and ask for your password before you can use it again.
 
 ---
 
