@@ -869,6 +869,8 @@ You should see something like this:
 
 And in your command prompt / terminal you should see the output of `console.log(auctionEndTime);` from the `getInitialProps()` function, this is because Next.js uses server side rendering to render our React components and sending the full rendered page to the browser, instead of having the browser rendering the React Component. This also means when navigating between pages you may notice a small lag, while Next.js renders your page.
 
+## Semantic UI React
+
 In index.js we are also using [Semantic UI](https://react.semantic-ui.com/introduction) React components. They just provide simple and styled UI components that we can use to quickly get a nice interface with minimal effort.
 
 ```javascript
@@ -1041,6 +1043,8 @@ Once MetaMask opens, try to reject the transaction, you should see an error in t
 An Error occured: Error: Returned error: Error: MetaMask Tx Signature: User denied transaction signature.
     at t.<anonymous> (chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn/scripts/background.js:1:37292)
 ```
+
+## The End
 
 We have now created a working bid page that actually utlizes MetaMask and interacts with our contract on the Rinkeby Network. It is still very rudimentary because we are missing:
 
