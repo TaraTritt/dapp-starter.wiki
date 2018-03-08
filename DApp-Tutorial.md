@@ -384,7 +384,7 @@ pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
-+   contracts/ -> where we will put our solidity contract (.sol) files
++   contracts/ -> where we will put our Solidity contract (.sol) files
 components/
 node_modules/  -> our dependencies were installed here
 next.config.js
@@ -392,7 +392,7 @@ next.config.js
 package-lock.json
 ```
 
-At the top you will notice the solidity compiler version, this is required for any solidity smart contract. Solidity is currently undergoing rapid development, so there are constant updates happening to the Solidity syntax and features. This goes for all the technologies we will be using today.
+At the top you will notice the Solidity compiler version, this is required for any Solidity smart contract. Solidity is currently undergoing rapid development, so there are constant updates happening to the Solidity syntax and features. This goes for all the technologies we will be using today.
 
 ```javascript
 pragma solidity ^0.4.17;
@@ -414,7 +414,7 @@ uint public highestBid;
 
 * `address`: Ethereum address. A unique identifier in hexidecimal format, for example: `0xC2D7CF95645D33006175B78989035C7c9061d3F9`. Your Ethereum account, that MetaMask generated for you, has an address, which you can send ether, the cryptocurrency for the Ethereum blockchain. A deployed smart contract also has an address.
 
-* arrays: Arrays can be created for most of the solidity types.
+* arrays: Arrays can be created for most of the Solidity types.
 
 ```javascript
 uint[] numbers
@@ -430,7 +430,7 @@ uint[] numbers
     }
 ```
 
-* `mapping`: A key-value pair type, that can be used with most of the solidity types. Think of them sort of like hashtables.
+* `mapping`: A key-value pair type, that can be used with most of the Solidity types. Think of them sort of like hashtables.
 
 ```javascript
     mapping(address => uint) pendingReturns;
@@ -483,9 +483,9 @@ Similar to the constructor in an object oriented language. This is called when y
 
 Let's now interact with our smart contract:
 
-Copy the [auction smart contract solidity code](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) and navigate to [Solidity Remix](https://remix.ethereum.org/) and paste the contract's code into the browser/ballot.sol tab.
+Copy the [auction smart contract solidity code](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) and navigate to [Remix](https://remix.ethereum.org/) and paste the contract's code into the browser/ballot.sol tab.
 
-Solidity Remix is solidity browser IDE that you can use to view, develop, and interact with your deployed smart contracts.
+Remix is Solidity browser IDE that you can use to view, develop, and interact with your deployed smart contracts.
 
 Let's create a new instance of our auction contract using Remix's emulated Ethereum environment.
 The image below shows you for each step where in Remix you need to go:
@@ -533,7 +533,7 @@ withdraw
 
 * You should also notice that some of the options are in purple and some are in pink. The purple represent the public storage variables declared in the contract.
 
-9.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around from our test accounts. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted.
+9.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. `Value` here refers to ether outside of the regular transactions cost taht you want to send with your transaction. This makes it easier to see the ether moving around from our test accounts. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted.
 
 * If you got this error:
   > transact to SimpleAuction.bid errored: VM error: revert.
@@ -575,7 +575,7 @@ pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
-    contracts/ -> where we will put our solidity contract (.sol) files
+    contracts/ -> where we will put our Solidity contract (.sol) files
 +   compile.js -> our contract compile script
 components/
 node_modules/  -> our dependencies were installed here
@@ -678,7 +678,7 @@ pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
-    contracts/ -> where we will put our solidity contract (.sol) files
+    contracts/ -> where we will put our Solidity contract (.sol) files
     compile.js -> our contract compile script
 +   deploy.js -> our contract deploy script
 components/
@@ -822,7 +822,7 @@ Any React component placed in the pages/ folder will automatically have a page a
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
-    contracts/ -> where we will put our solidity contract (.sol) files
+    contracts/ -> where we will put our Solidity contract (.sol) files
     compile.js -> our contract compile script
     contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
     deploy.js -> our contract deploy script
@@ -924,7 +924,7 @@ pages/ -> our Next.js pages folder, where our React Components for each page are
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
-    contracts/ -> where we will put our solidity contract (.sol) files
+    contracts/ -> where we will put our Solidity contract (.sol) files
     compile.js -> our contract compile script
     contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
     deploy.js -> our contract deploy script
