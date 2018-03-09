@@ -1021,7 +1021,7 @@ The entire code block is surrounded by a `try {} catch() {}` block because if an
 
 Let's now go back the browser and test our `Place Bid` button.
 
-Make sure you have `npm start` running then navigate to http://localhost:3000/bid
+Make sure you have `npm start` running then navigate to http://localhost:3000/bid. Next.js should auto rebuild your project, so you do **not** need to stop and restart the server
 
 Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Notice that the value in MetaMask option should match the bid amount you entered.
 * If you this error below in your browser's console, make sure your MetaMask account is unlocked:
