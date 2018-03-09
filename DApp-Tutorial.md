@@ -538,7 +538,7 @@ endAuction
 withdraw
 ```
 
-9.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around within our test accounts. `Value` here refers to ether outside of the regular transaction costs that you want to send with your transaction. You will still have the transaction code subtracted from your account. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted + some amount for the transaction cost.
+9.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around within our test accounts. `Value` here refers to ether you want to send with your transaction, aside from ether sent with the transaction to cover regular transaction costs. You will still have the transaction code subtracted from your account. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted + some amount for the transaction cost.
 
 * If you got this error:
   > transact to SimpleAuction.bid errored: VM error: revert.
