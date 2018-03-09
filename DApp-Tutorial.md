@@ -1026,7 +1026,7 @@ Make sure you have `npm start` running then navigate to http://localhost:3000/bi
 Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Notice that the value in MetaMask option should match the bid amount you entered.
 * If you this error below in your browser's console, make sure your MetaMask account is unlocked:
 
-`An Error occurred: Error: No "from" address specified in neither the given options, nor the default options.`
+`An Error occured: Error: No "from" address specified in neither the given options, nor the default options.`
 
 
 ![MetaMask Value](https://i.imgur.com/ItwCfUA.png)
@@ -1041,10 +1041,8 @@ Click `Submit` to sign the transaction, which will be broadcasted to the network
 
 Once MetaMask opens, try to reject the transaction, you should see an error in the console that we caught with our try catch block. Similar to the error below:
 
-```shell
-An Error occured: Error: Returned error: Error: MetaMask Tx Signature: User denied transaction signature.
-    at t.<anonymous> (chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn/scripts/background.js:1:37292)
-```
+`An Error occured: Error: Returned error: Error: MetaMask Tx Signature: User denied transaction signature.
+    at t.<anonymous> (chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn/scripts/background.js:1:37292)`
 
 ## The End
 
