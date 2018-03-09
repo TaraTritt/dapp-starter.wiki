@@ -682,7 +682,7 @@ next.config.js
 package-lock.json
 ```
 
-Deploy the contract to the Rinkeby Network by running deploy.js. **Make sure to execute this command inside the ethereum directory.** This may take a 15-30 seconds to finish executing, since the transaction needs to be mined.
+Deploy the contract to the Rinkeby Network by running deploy.js. **Make sure to execute this command inside the ethereum directory.** This may take a 15-30 seconds to finish executing, since the transaction needs to be mined. If you have issues executing this script [see here](https://github.com/TaraTritt/dapp-starter/wiki/Error-Index#ethereumdeployjs)
 
 ```shell
 node deploy.js
