@@ -831,7 +831,7 @@ components/
 package-lock.json
 ```
 
-Under the pages/ folder we already have an [index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js) file, this is the component that will be loaded by default when we start up our app and navigate to `localhost:3000`.
+Under the pages/ folder we already have an [index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js) file, this is the component that will be loaded by default when we start up our app.
 
 In our index.js we already are using our contract object we created with web3 and we are calling the function that returns the public storage variable `auctionEndTime` from our auction contract.
 
