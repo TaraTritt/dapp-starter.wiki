@@ -547,7 +547,7 @@ withdraw
   > Note: The constructor should be payable if you send value. Debug the transaction to get more information.
 * This may have been caused by any of the following:
   * You forgot to send an amount in the `Value` input as it says in the error: `The constructor should be payable if you send value`
-  * The auction has ended, so this condition in our `auctionIsOpen` function modifier did not evaluate to true: `require(now <= auctionEnd);`
+  * The auction has ended, so this condition in our `auctionIsOpen` function modifier did not evaluate to `true`: `require(now <= auctionEnd);`
   * If you ever get an errors and are unsure of the root cause you can also select the `Debug` button from the grey console to run through the code execution
 
 10. Continue playing with the contract in Remix until you have a good understanding of all the functions
@@ -556,9 +556,9 @@ withdraw
 
 Up until this point Remix was automatically compiling our contract for us. We are now going to compile our copy of the contract locally.
 
-Modify [ethereum/compile.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/compile.js) a script that will read and compile our contract. This file just reads in our contract (.sol) then compiles it using the solc compiler
+Modify [ethereum/compile.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/compile.js). This file just reads in our contract (.sol) then compiles it using the solc compiler
 
-* Replace the `<Your Contract>` with your SampleContract.sol
+* Replace the `<Your Contract>` with your SampleContract.sol, like so:
 
 ```javascript
 const contractPath = path.resolve(__dirname, "contracts", "SampleContract.sol");
