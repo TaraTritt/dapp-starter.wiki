@@ -1026,9 +1026,7 @@ Make sure you have `npm start` running then navigate to http://localhost:3000/bi
 Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Notice that the value in MetaMask option should match the bid amount you entered.
 * If you this error below in your browser's console, make sure your MetaMask account is unlocked:
 
-```
-An Error occurred: Error: No "from" address specified in neither the given options, nor the default options.
-```
+`An Error occurred: Error: No "from" address specified in neither the given options, nor the default options.`
 
 
 ![MetaMask Value](https://i.imgur.com/ItwCfUA.png)
