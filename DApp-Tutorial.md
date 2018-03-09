@@ -774,7 +774,7 @@ This example will render `Hello, Tara` (`<h1>Hello, Tara</h1>`) for the html ele
 
 Every component has access to a `props` and `state` object that can be used to automatically update the UI of your application, just by modifying these objects.
 
-`props` attributes are passed into a component, like the above example for `name="Tara"` on `<Welcome name="Tara" />`
+`props` attributes are passed into a component, like the above example for `name="Tara"` on `<Welcome name="Tara" />` and accessed via `this.props.name` in the component itself
 
 `state` attributes can be used to change the internal state of your component as user's interact with your component. For example:
 
@@ -807,7 +807,20 @@ ReactDOM.render(<StateExample />, document.getElementById("root"));
 
 You can view the [CodePen here](https://codepen.io/tmt7rc/pen/paXwpK)
 
-We will use both to show some information about our auction contract's state and place a bid.
+Whenever you want to update the state of your component, you have to call `this.setState({})` and pass in the attribute name and the value you want to update to, like above `this.setState({ x: this.state.x + 1 });
+
+### Rendering Data
+
+If you want to render your `props` or `state` to your UI, you have to render them with `{<what you want to render>}', for example `<div>{this.state.x}</div>` or `<h1>Hello, {this.props.name}</h1>` from our previous examples
+
+### Handling Events
+
+When a user interacts with our app, we might want to execute our contract or read data from our contract, to do this we need to be able to handle user input events. 
+
+React uses a special camelCase syntax on any html elements that emit events that you can use to pass in event handlers, for example `onClick={this.handleClick}` on our button from our previous example `<button onClick={this.handleClick}>Increment</button>`.
+* Whenever a user clicks this button, our `handleClick()` function will be called
+
+We will use this syntax and our `props` or `state` to render information about our auction contract's state and place a bid.
 
 ## Next.js
 
