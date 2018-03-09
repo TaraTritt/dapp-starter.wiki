@@ -1037,14 +1037,14 @@ Let's now go back the browser and test our `Place Bid` button.
 Make sure you have `npm start` running then navigate to http://localhost:3000/bid. Next.js should auto rebuild your project, so you do **not** need to stop and restart the server
 
 Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Notice that the value in MetaMask option should match the bid amount you entered.
-* If you this error below in your browser's console, make sure your MetaMask account is unlocked:
-
-`An Error occured: Error: No "from" address specified in neither the given options, nor the default options.`
-
 
 ![MetaMask Value](https://i.imgur.com/ItwCfUA.png)
 
 Click `Submit` to sign the transaction, which will be broadcasted to the network and eventually mined into a block to be added to the blockchain.
+
+* If you this error below in your browser's console, make sure your MetaMask account is unlocked:
+
+`An Error occured: Error: No "from" address specified in neither the given options, nor the default options.`
 
 * If you get an error or warning on MetaMask, like the one below you may need to redeploy your contract if it has already ended, otherwise your transaction to the bid function will fail.
 
