@@ -817,7 +817,7 @@ ReactDOM.render(<StateExample />, document.getElementById("root"));
 
 You can view the [CodePen here](https://codepen.io/tmt7rc/pen/paXwpK)
 
-Whenever you want to update the state of your component, you have to call `this.setState({})` and pass in the attribute name and the value you want to update to, like above `this.setState({ x: this.state.x + 1 });
+Whenever you want to update the state of your component, you have to call `this.setState({})` and pass in the attribute name and the value you want to update to, like above `this.setState({ x: this.state.x + 1 });`
 
 ### Rendering Data
 
