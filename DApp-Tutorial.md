@@ -811,7 +811,7 @@ Whenever you want to update the state of your component, you have to call `this.
 
 ### Rendering Data
 
-If you want to render your `props` or `state` to your UI, you have to render them with `{<what you want to render>}', for example `<div>{this.state.x}</div>` or `<h1>Hello, {this.props.name}</h1>` from our previous examples
+If you want to render your `props` or `state` to your UI, you have to render them with `{<what you want to render>}`, for example `<div>{this.state.x}</div>` or `<h1>Hello, {this.props.name}</h1>` from our previous examples.
 
 ### Handling Events
 
