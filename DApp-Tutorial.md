@@ -467,6 +467,7 @@ If you do not specify if a storage variable is public or private, it will defaul
 ### Modifiers
 
 Modifiers can be used to easily change the behavior of functions. They are placed on functions like so `function bid() public payable auctionIsOpen`, both `payable` and `auctionIsOpen` are function modifiers that check that ether is being sent with the request and the auction is still open, respectively.
+
 It is good to put conditions that are reused into modifiers so you don't have to repeat code
 
 * `modifier auctionIsOpen()`: Function modifier to check that the auction is still open
