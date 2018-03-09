@@ -1042,7 +1042,7 @@ Try to place a bid through the form we created. When you click the `Place Bid` b
 
 Click `Submit` to sign the transaction, which will be broadcasted to the network and eventually mined into a block to be added to the blockchain.
 
-* If you this error below in your browser's console, make sure your MetaMask account is unlocked:
+* If you see this error below in your browser's console, make sure your MetaMask account is unlocked:
 
 `An Error occured: Error: No "from" address specified in neither the given options, nor the default options.`
 
