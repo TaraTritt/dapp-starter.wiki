@@ -1125,19 +1125,19 @@ Click `Submit` to sign the transaction, which will be broadcasted to the network
 
 `An Error occured: Error: No "from" address specified in neither the given options, nor the default options.`
 
-* If you get an error or warning on MetaMask, like the one below you may need to redeploy your contract if it has already ended, otherwise your transaction to the bid function will fail.
+* If you see this error below in MetaMask, you may need to redeploy your contract if it has already ended, otherwise your transaction to the bid function will fail.
 
 `Gas limit is set dangerously high. Approving this transaction is likely to fail`
 
 * While developing your DApp you may see this error again while trying to submit a transaction through MetaMask. MetaMask displays this message, because it has the ability to simulate the execution of the function you are trying to call and if it simulates that the function execution fails, due to any number of reasons (i.e. maybe you do not meet the conditions to fulfill a require statement), then it will display this error. Check your code if you think that it should succeed to make sure you are meeting all the conditions to call that function.
 
-Once MetaMask opens, try to reject the transaction, you should see an error in the console that we caught with our try catch block. Similar to the error below:
+Try to submite another bid, except this time try to `Reject` the transaction, you should see an error in the console that we caught with our try catch block. Similar to the error below:
 
 `An Error occured: Error: Returned error: Error: MetaMask Tx Signature: User denied transaction signature. at t.<anonymous> (chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn/scripts/background.js:1:37292)`
 
 ## The End
 
-We have now created a working bid page that actually utlizes MetaMask and interacts with our contract on the Rinkeby Network. It is still very rudimentary because we are missing:
+We have now created a working bid page that actually utilizes MetaMask and interacts with our contract on the Rinkeby Network. It is still very rudimentary because we are missing:
 
 * Our `endAuction()` and `withdraw()` functions from our auction smart contract
 * Navigation to our pages, like our new bid page
