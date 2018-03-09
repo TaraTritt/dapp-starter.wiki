@@ -855,7 +855,7 @@ static async getInitialProps() {
 
 We can start up our app now, to see what this looks our index.js page currently looks like.
 
-* The command below will run your app on [localhost port 3000](http://localhost:3000/). **Make sure to execute this command from the root directory of your project**
+* The command below will start a local http server with your app running on port 3000. Navigate to [localhost port 3000](http://localhost:3000/). **Make sure to execute this command from the root directory of your project**
 
 ```shell
 npm start
