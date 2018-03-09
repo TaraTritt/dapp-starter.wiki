@@ -1038,7 +1038,7 @@ try {
 }
 ```
 
-You will notice that we are using the `send()` function instead of the `call` function on our `bid()` method, this is because any updates to the blockchain, like updating the storage variables in a contract, which we are doing here, need a transaction that must be confirmed through mining. This is also why we need to pass in the `gas` attribute because all transactions require a fee to be processed.
+You will notice that we are using the `send()` function instead of the `call` function on our `bid()` method, this is because any updates to the blockchain, like updating the storage variables in a contract, which we are doing here, needs to send a transaction that must be confirmed through mining. This is also why we need to pass in the `gas` attribute because all transactions require a mining fee to be processed.
 
 All transactions also must originate from an account and be signed by that account, which is why we pass in the `from` attribute with it set to the first account returned from the `web3.eth.getAccounts()` function, which should be our first account in MetaMask, since we have MetaMask installed.
 
