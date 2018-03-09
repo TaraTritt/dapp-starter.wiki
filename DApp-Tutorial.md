@@ -820,7 +820,7 @@ When a user interacts with our app, we might want to execute functions from our 
 React uses a special camelCase syntax on any html elements that emit events that you can use to pass in event handlers, for example `onClick={this.handleClick}` on our button from our previous example `<button onClick={this.handleClick}>Increment</button>`.
 * Whenever a user clicks this button, our `handleClick()` function will be called
 
-We will use this syntax and our `props` or `state` to render information about our auction contract's state and place a bid.
+We will use these features to render information about our auction contract's state and place a bid.
 
 ## Next.js
 
