@@ -474,7 +474,7 @@ It is good to put conditions that are reused into modifiers so you don't have to
 
 ### Functions
 
-Any modifications to the blockchain, like modifying the state of your contract via a Function execution, must be executed via a signed transaction that is validated and mined. We will see how this works later when we interact with our contract.
+Any modifications to the blockchain, like modifying the state of your contract, like function execution, must be executed via a signed transaction that is validated and mined. We will see how this works later when we interact with our contract.
 
 #### Constructor
 
