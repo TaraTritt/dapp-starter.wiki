@@ -826,7 +826,7 @@ We will use these features to render information about our auction contract's st
 
 We will store any React components that we reuse across our pages under the components/ folder and our React components that represent a page will go under our pages/ folder, which is a special folder used by [Next.js](https://learnnextjs.com/basics/getting-started).
 
-Any React component placed in the pages/ folder will automatically have a page and a route created for it. For example, if we put a `bid.js` file under pages/ which created a component, we would be able to navigate to it through the url route `localhost:3000/bid`. We will go over this when we setup our Bid page.
+Any React component placed in the pages/ folder will automatically have a page and a route created for it. For example, if we put a React component Bid called `bid.js` under pages/, we would be able to navigate to it through the url route `localhost:3000/bid`. We will go over this when we setup our Bid component.
 
 ```diff
 + pages/ -> our Next.js pages folder, where our React Components for each page are placed here. Any component placed here will automatically have it's own route and page in our app created upon startup
