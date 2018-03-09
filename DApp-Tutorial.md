@@ -1030,7 +1030,68 @@ We also have to transform our input bid amount, which is in ether to Wei, since 
 web3.utils.toWei(this.state.bidAmount, "ether");
 ```
 
-The entire code block is surrounded by a `try {} catch() {}` block because if any errors are thrown while trying to call `contract.methods.bid().send()` we want to know about them. In a real application you should actually let the user know when an error has occured, instead of just logging the error to the console, like we did: `console.log("An Error occured: " + err);`
+The entire code block is surrounded by a `try {} catch() {}` block because if any errors are thrown while trying to call `contract.methods.bid().send()` we want to know about them. In a real application you should actually let the user know when an error has occurred, instead of just logging the error to the console, like we did: `console.log("An Error occured: " + err);`
+
+Your bid.js should now look like this:
+
+```javascript
+import React, { Component } from "react";
+import { Form, Input, Button } from "semantic-ui-react";
+
+import web3 from "ethereum/web3";
+import contract from "ethereum/contract";
+import Layout from "components/Layout";
+
+class Bid extends Component {
+  state = {
+    bidAmount: 0
+  };
+
+  handleOnSubmit = async event => {
+    event.preventDefault();
+
+    try {
+      const accounts = await web3.eth.getAccounts();
+      console.log(this.state.bidAmount);
+      await contract.methods.bid().send({
+        from: accounts[0],
+        value: web3.utils.toWei(this.state.bidAmount, "ether")
+      });
+
+      // reset state
+      this.setState({
+        bidAmount: 0
+      });
+    } catch (err) {
+      console.log("An Error occured: " + err);
+    }
+  };
+
+  render() {
+    return (
+      <Layout>
+        <h3>Place Bid</h3>
+        <Form onSubmit={this.handleOnSubmit}>
+          <Form.Field required>
+            <Input
+              label="Bid Amount in Ether"
+              type="number"
+              icon="money"
+              value={this.state.bidAmount}
+              onChange={event =>
+                this.setState({ bidAmount: event.target.value })
+              }
+            />
+          </Form.Field>
+          <Button type="submit">Place Bid</Button>
+        </Form>
+      </Layout>
+    );
+  }
+}
+
+export default Bid;
+```
 
 Let's now go back the browser and test our `Place Bid` button.
 
