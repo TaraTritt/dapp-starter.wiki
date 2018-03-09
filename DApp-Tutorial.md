@@ -593,15 +593,20 @@ We also know every transaction, including a contract creation transaction, requi
 
 There are several public networks that we could deploy our contract to, but we will be deploying our contract to the Public Rinkeby Test Network.
 
+### Rinkeby Ethereum Faucet
+
 To fund our accounts with ether, navigate to and follow the directions below:
 
 [Rinkeby Ethereum Faucet](https://faucet.rinkeby.io/) - This faucet will give you ether for free on the Rinkeby Test Network.
 
+1.  Copy your address from MetaMask by opening up the extension and clicking the ... and then selecting the option "Copy Address to clipboard".
+
 ![MetaMask Copy Account Address](https://i.imgur.com/fBWGzfA.png)
 
-1.  Copy your address from MetaMask by opening up the extension and clicking the ... and then selecting the option "Copy Address to clipboard".
 2.  Follow the instructions on the Faucet webpage to get your ether and choose the 18.75 ethers option
 3.  You can verify the ether has been transferred by opening MetaMask and looking to the left under your account to see your ether balance
+
+### Web3.js
 
 We will be using [web3.js](https://web3js.readthedocs.io/en/1.0/) to deploy our contract. Web3.js is a JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
@@ -621,12 +626,12 @@ Test Ethereum Network (Rinkeby)
 https://rinkeby.infura.io/<access_code>
 ```
 
-In [ethereum/deploy.js], you will see that we are setting up an HDWallerProvider instance that takes your Infura provider and your MetaMask mnemonic:
+In [ethereum/deploy.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/deploy.js), you will see that we are setting up an HDWalletProvider instance that takes your Infura provider and your MetaMask mnemonic:
 
 * The mnemonic can be used to access all your MetaMask accounts, since we need an account to sign our contract deployment transaction
 * The Infura provider is used by web3 to actually deploy your contract
 
-Modify ethereum/deploy.js to use your MetaMask mnemonic & use the Infura provider you registered as we mentioned earlier.
+Modify ethereum/deploy.js to use your MetaMask mnemonic & Infura provider URL:
 
 * Replace the `<MetaMask Mnemonic phrase>` with the MetaMask mnemonic phrase that you saved earlier
 * Replace the `<Infura Provider URL with Access Key>` with the Rinkeby Test Provider URL that you saved earlier
@@ -646,7 +651,7 @@ Before we can deploy, you also have to modify ethereum/deploy.js to deploy our a
 const compiledContract = require("./build/SimpleAuction.json");
 ```
 
-We also have to update the constructor `arguments` passed into the web3.js `Contract.deploy()` function. We will use the same `_biddingTime` argument that we gave when we were using Remix to interact with our contract in the browser, but we have to use a different `_beneficiary` argument since the account address we used last time was created by Remix to use on it's blockchain emulator.
+We also have to update the constructor `arguments` passed into the web3.js `Contract.deploy()` function. We will use the same `_biddingTime` argument that we gave when we were using Remix to interact with our contract in the browser, but we have to use a different `_beneficiary` argument since the account address we used last time was created by Remix to use on its own blockchain emulator.
 
 Since we will deploying our contract to the Rinkeby Test Network, we need to use an real account address, which we can get from MetaMask as we did earlier during the [compile step](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#compiling-our-contract) to fund our accounts with free ether from a faucet.
 
