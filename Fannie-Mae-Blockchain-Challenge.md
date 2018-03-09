@@ -1,5 +1,3 @@
-# Fannie Mae Blockchain Challenge
-
 ## Description
 
 For this challenge, we invite you to develop a DApp, or decentralized application, using blockchain technology.
