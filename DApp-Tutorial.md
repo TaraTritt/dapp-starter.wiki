@@ -1008,12 +1008,16 @@ When a user clicks on the `Place Bid` button we want the form to submit, the But
 Create the skeleton for the `handleOnSubmit()` function:
 
 ```javascript
+// below is a special syntax using ES6 arrow functions with one argument:
+// <function name> = async <single argument> => {}
 handleOnSubmit = async event => {
   event.preventDefault();
 };
 ```
 
 Make sure that whenever you are calling a function that takes an event, or any function that is called in response to a browser event ( like a user pushing a button or typing in an input text box ) that you call `event.preventDefault();` to prevent the browser's default response to the event, since instead we will be handling this event in our `handleOnSubmit` function.
+
+You will also notice that we are preemptively adding the `async` keyword to our function because we know we will need to execute our `bid()` function in our contract via web3, which returns a Promise.
 
 Let's now add the code to execute our contract's `bid()` function inside the `handleOnSubmit()` function after `event.preventDefault();`:
 
