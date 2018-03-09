@@ -218,7 +218,7 @@ There's also an [error index](https://github.com/TaraTritt/dapp-starter/wiki/Err
 
 * [Solidity](https://solidity.readthedocs.io/en/develop/) - The programming language for implementing Ethereum Smart Contracts
 
-* [solc](https://solidity.readthedocs.io/en/v0.4.20/) - JavaScript bindings for the Solidity compiler
+* [solc](https://github.com/ethereum/solc-js) - JavaScript bindings for the Solidity compiler
 
   From [ethereum/compile.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/compile.js)
 
