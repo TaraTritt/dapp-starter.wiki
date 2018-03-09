@@ -499,7 +499,7 @@ The image below shows you for each step where in Remix you need to go:
 ![Remix Solidity Steps](https://i.imgur.com/JGa9C9R.png)
 
 1.  Go to the "Run" tab
-2.  Make sure under the environment option that the `JavaScript VM` option is selected. This will use a emulated Ethereum network using JavaScript
+2.  Make sure under the environment option that the `JavaScript VM` option is selected. This will use an emulated Ethereum network using JavaScript
 3.  Make sure you have a copy of you contract pasted in the IDE
 4.  Under `SimpleAuction` enter the constructor arguments for the contract.
 
