@@ -999,7 +999,7 @@ We will now add the Form component to our `render()` function and configure the 
 </Form>
 ```
 
-When a user clicks on the `Place Bid` function we want the form to submit, the Button component already has the property `type` equal to `submit`, so when we click the form it will automatically submit. We can attach a function to our Form that will be called when we submit it:
+When a user clicks on the `Place Bid` button we want the form to submit, the Button component already has the property `type` equal to `submit`, so when we click the form it will automatically submit. We can attach a function to our Form that will be called when we submit it:
 
 ```javascript
 <Form onSubmit={this.handleOnSubmit}>
