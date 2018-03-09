@@ -569,6 +569,7 @@ pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
++   build/ -> where JSON files, with the bytecode & ABI, created by our compile.js script are placed
     contracts/ -> where we will put our Solidity contract (.sol) files
 +   compile.js -> our contract compile script
 components/
