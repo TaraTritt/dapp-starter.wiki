@@ -1,6 +1,6 @@
 # Navigation
 
-If you are new to DApp develoment please use this **[tutorial](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial)** in the wiki to get started. It contains an overview of the blockchain, Ethereum, Solidity, and DApp development.
+If you are new to DApp develoment please use this **[tutorial](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial)** in the wiki to get started. It contains an overview of the blockchain, Ethereum, Solidity, React, and DApp development.
 
 If you are already familiar with DApp development and just want to brush up on a few topics, below are some pages in this wiki as well as links to other documentation.
 
