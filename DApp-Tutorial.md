@@ -22,6 +22,9 @@ This tutorial is broken down into the following sections:
 * **operating system** - Each public node in the Ethereum network has a Turing-complete virtual machine, called the EVM (Ethereum Virtual Machine), that allows nodes to execute code
 * **smart contract** - Code can live and be executed on the Ethereum network through the deployment of smart contracts, or pieces of code that live on the blockchain
 
+#### Further Reading
+[Ethereum Overview](http://truffleframework.com/tutorials/ethereum-overview)
+
 ## Core technologies
 
 ### Public Key Cryptography
