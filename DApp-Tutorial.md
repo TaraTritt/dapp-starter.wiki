@@ -23,6 +23,7 @@ This tutorial is broken down into the following sections:
 * **smart contract** - Code can live and be executed on the Ethereum network through the deployment of smart contracts, or pieces of code that live on the blockchain
 
 #### Further Reading
+
 [Ethereum Overview](http://truffleframework.com/tutorials/ethereum-overview)
 
 ## Core technologies
@@ -234,7 +235,7 @@ There's also an [error index](https://github.com/TaraTritt/dapp-starter/wiki/Err
 
 * [web3.js](https://web3js.readthedocs.io/en/1.0/) - A JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
-  * This project is using the 1.0.0-beta.30 version, versions 0.xx.xx do not support promises or the async / await syntax, only callbacks were supported. 
+  * This project is using the 1.0.0-beta.30 version, versions 0.xx.xx do not support promises or the async / await syntax, only callbacks were supported.
   * **Please be aware that much of the documentation you find online is for versions 0.xx.xx [click here](https://web3js.readthedocs.io/en/1.0/) for the 1.0 documentation.**
 
   From [pages/index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js)
@@ -538,7 +539,8 @@ endAuction
 withdraw
 ```
 
-9.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around within our test accounts. 
+9.  Let's place a bid by entering `5` under the `Value` input and change the denomination from `wei`, which the smallest unit of ether, to `ether`. This makes it easier to see the ether moving around within our test accounts.
+
 * `Value` here refers to ether you want to send with your transaction, aside from ether sent with the transaction to cover regular transaction costs. You will still have the transaction code subtracted from your account. Then select `bid` in our contract. You should now see under the accounts dropdown that around 5 ether was subtracted + some amount for the transaction cost.
 
 * If you got this error:
@@ -564,6 +566,17 @@ Modify [ethereum/compile.js](https://github.com/TaraTritt/dapp-starter/blob/mast
 const contractPath = path.resolve(__dirname, "contracts", "SampleContract.sol");
 ```
 
+Compile the contract by executing ethereum/compile.js. **Make sure to execute this command inside the ethereum directory**
+
+```shell
+node compile.js
+```
+
+This generates several outputs into a [SimpleAuction.json](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/build/SimpleAuction.json) file under the ethereum/build directory, but the primary ones we are concerned with are:
+
+* ABI - Application Binary Interface. It details all the contract's functions and arguments, so that the JavaScript code can make calls to your contract
+* Bytecode - the actual bytecode of the contract that will be deployed to the blockchain and run on the EVM (Ethereum Virtual Machine)
+
 ```diff
 pages/
 README.md
@@ -578,17 +591,6 @@ next.config.js
 .babelrc
 package-lock.json
 ```
-
-Compile the contract by executing ethereum/compile.js. **Make sure to execute this command inside the ethereum directory**
-
-```shell
-node compile.js
-```
-
-This generates several outputs into a [SimpleAuction.json](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/build/SimpleAuction.json) file under the ethereum/build directory, but the primary ones we are concerned with are:
-
-* ABI - Application Binary Interface. It details all the contract's functions and arguments, so that the JavaScript code can make calls to your contract
-* Bytecode - the actual bytecode of the contract that will be deployed to the blockchain and run on the EVM (Ethereum Virtual Machine)
 
 # Deploying Our Contract
 
@@ -660,7 +662,7 @@ const compiledContract = require("./build/SimpleAuction.json");
 
 We also have to update the constructor `arguments` passed into the web3.js `Contract.deploy()` function. We will use the same `_biddingTime` argument that we gave when we were using Remix to interact with our contract in the browser, but we have to use a different `_beneficiary` argument since the account address we used last time was created by Remix to use on its own blockchain emulator.
 
-Since we will deploying our contract to the Rinkeby Test Network, we need to use an real account address, which we can get from MetaMask as we did earlier during the [compile step](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#compiling-our-contract) to fund our accounts with free ether from a faucet.
+Since we will deploying our contract to the Rinkeby Test Network, we need to use an real account address, which we can get from MetaMask as we did earlier for the [ Rinkeby Faucet](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#rinkeby-ethereum-faucet) to fund our accounts with free ether:
 
 1.  Open up MetaMask
 2.  You can copy your address from MetaMask by opening up the extension and clicking the `...` and then selecting the option "Copy Address to clipboard"
@@ -679,6 +681,7 @@ pages/
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
+    build/ -> where JSON files, with the bytecode & ABI, created by our compile.js script are placed
     contracts/ -> where we will put our Solidity contract (.sol) files
     compile.js -> our contract compile script
 +   deploy.js -> our contract deploy script
@@ -698,8 +701,8 @@ node deploy.js
 * Make sure to save the address where contract the contract is deployed. This should be logged to your console as "Contract deployed to `<Contract Address>`". This message is also automatically written to the [ADDRESS](https://github.com/TaraTritt/dapp-starter/blob/master/ADDRESS) file under the root directory
 * You can view your deployed contract using [Etherscan for Rinkeby](https://rinkeby.etherscan.io/), a website that allows you to explore the entire Rinkeby blockchain by transaction, address or block number. Just paste your contract's address into the search. There should be one transaction on the address present for the contract creation.
 * You can also use Remix again to interact with your deployed contract. Just do the following:
-  1.  Select the `Injected Web3` option for `Environment`, this will use MetaMask's injected web3 instance, therefore it should default to diplaying Rinkeby since that's the network you are using in MetaMask
-  2.  Make sure you contract code is pasted into the IDE, Remix will automatically generate an ABI, so it knows how to call your contract
+  1.  Select the `Injected Web3` option for `Environment`, this will use MetaMask's injected web3 instance, therefore it should default to displaying Rinkeby since that's the network you are using in MetaMask
+  2.  Make sure your contract code is pasted into the IDE, Remix will automatically generate an ABI of your contract, so it knows how to call your contract
   3.  Select your contract
   4.  Then enter the contract address into the `At Address` input and click it
   5.  If you have any errors while working with Remix, try the following:
@@ -822,9 +825,10 @@ If you want to render your `props` or `state` to your UI, you have to render the
 
 ### Handling Events
 
-When a user interacts with our app, we might want to execute functions from our contract or read data from our contract, to do this we need to be able to handle user input events. 
+When a user interacts with our app, we might want to execute functions from our contract or read data from our contract, to do this we need to be able to handle user input events.
 
 React uses a special camelCase syntax on any html elements that emit events that you can use to pass in event handlers, for example `onClick={this.handleClick}` on our button from our previous example `<button onClick={this.handleClick}>Increment</button>`.
+
 * Whenever a user clicks this button, our `handleClick()` function will be called
 
 We will use these features to render information about our auction contract's state and place a bid.
@@ -840,6 +844,7 @@ Any React component placed in the pages/ folder will automatically have a page a
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
+    build/ -> where JSON files, with the bytecode & ABI, created by our compile.js script are placed
     contracts/ -> where we will put our Solidity contract (.sol) files
     compile.js -> our contract compile script
     contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
@@ -942,6 +947,7 @@ pages/ -> our Next.js pages folder, where our React Components for each page are
 README.md
 package.json -> lists our project's dependencies & any scripts to run our project
 ethereum/
+    build/ -> where JSON files, with the bytecode & ABI, created by our compile.js script are placed
     contracts/ -> where we will put our Solidity contract (.sol) files
     compile.js -> our contract compile script
     contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
@@ -956,6 +962,7 @@ package-lock.json
 We also don't need any initial props data from the state of our contract, so we did not include the `getInitialProps` function that was present in our [index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js)
 
 We need to create a **form** with:
+
 * an **input** for our bid amount
 * a **button** to submit our bid
 
@@ -1122,8 +1129,7 @@ Click `Submit` to sign the transaction, which will be broadcasted to the network
 
 Once MetaMask opens, try to reject the transaction, you should see an error in the console that we caught with our try catch block. Similar to the error below:
 
-`An Error occured: Error: Returned error: Error: MetaMask Tx Signature: User denied transaction signature.
-    at t.<anonymous> (chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn/scripts/background.js:1:37292)`
+`An Error occured: Error: Returned error: Error: MetaMask Tx Signature: User denied transaction signature. at t.<anonymous> (chrome-extension://nkbihfbeogaeaoehlefnkodbefgpgknn/scripts/background.js:1:37292)`
 
 ## The End
 
