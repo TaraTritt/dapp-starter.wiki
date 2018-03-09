@@ -215,7 +215,7 @@ There's also an [error index](https://github.com/TaraTritt/dapp-starter/wiki/Err
 
 * [Solidity](https://solidity.readthedocs.io/en/develop/) - The programming language for implementing Ethereum Smart Contracts
 
-* [solc](https://github.com/ethereum/solc-js) - JavaScript bindings for the Solidity compiler
+* [solc](https://solidity.readthedocs.io/en/v0.4.20/) - JavaScript bindings for the Solidity compiler
 
   From [ethereum/compile.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/compile.js)
 
@@ -229,9 +229,9 @@ There's also an [error index](https://github.com/TaraTritt/dapp-starter/wiki/Err
   const output = solc.compile(source, 1).contracts;
   ```
 
-* [web3.js](https://github.com/ethereum/web3.js/) - A JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
+* [web3.js](https://web3js.readthedocs.io/en/1.0/) - A JavaScript library that allows you to interact with a local or remote ethereum node, using a HTTP or IPC connection. This allows you to do things, like deploy your contracts, make calls to your contract, and get information on your accounts.
 
-  * This project is using the 1.0.0-beta.30 version, versions 0.xx.xx do not support promises or the `async / await` syntax, only callbacks were supported
+  * This project is using the 1.0.0-beta.30 version, versions 0.xx.xx do not support promises or the async / await syntax, only callbacks were supported. **Please be aware that much of the documentation you find online if for versions 0.xx.xx [click here](https://web3js.readthedocs.io/en/1.0/) for the 1.0 documentation.**
 
   From [pages/index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js)
 
@@ -273,11 +273,11 @@ There's also an [error index](https://github.com/TaraTritt/dapp-starter/wiki/Err
   const web3 = new Web3(provider);
   ```
 
-* [Next.js](https://github.com/zeit/next.js/) - a minimalist framework for server side rendered React applications
+* [Next.js](https://learnnextjs.com/) - a minimalist framework for server side rendered React applications
 
   * To add another page just add a React component .js file under the `pages` folder. It can be navigated to via localhost:3000/sample for a pages/sample.js file
 
-* [React](https://github.com/facebook/react) - a JavaScript library to build dynamic single page applications
+* [React](https://reactjs.org/) - a JavaScript library to build dynamic single page applications
 
   ```javascript
   class Hello extends React.Component {
@@ -293,7 +293,7 @@ There's also an [error index](https://github.com/TaraTritt/dapp-starter/wiki/Err
 
   `Hello World`
 
-* [Semantic UI React](https://github.com/Semantic-Org/Semantic-UI-React) - a UI framework that provides a variety of React components for building simple but beautiful interfaces
+* [Semantic UI React](https://react.semantic-ui.com) - a UI framework that provides a variety of React components for building simple but beautiful interfaces
 
   From [components/Header.js](https://github.com/TaraTritt/dapp-starter/blob/master/components/Header.js)
 
