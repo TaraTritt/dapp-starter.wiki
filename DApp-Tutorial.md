@@ -949,8 +949,8 @@ package-lock.json
 We also don't need any initial props data from the state of our contract, so we did not include the `getInitialProps` function that was present in our [index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js)
 
 We need to create a **form** with:
-_ an **input** for our bid amount
-_ a **button** to submit our bid
+* an **input** for our bid amount
+* a **button** to submit our bid
 
 Thankfully Semantic UI already has these as components. Add this to your other import statements at the top of the file:
 
