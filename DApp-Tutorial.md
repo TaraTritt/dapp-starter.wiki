@@ -878,9 +878,9 @@ static async getInitialProps() {
 }
 ```
 
-We can start up our app now, to see what our index.js page currently looks like.
+We can start up our app now to see what our index.js page currently looks like.
 
-* The command below will start a local http server with your app running on port 3000. Navigate to [localhost port 3000](http://localhost:3000/). **Make sure to execute this command from the root directory of your project**
+* The command below will start a local http server with your app running on port 3000. Navigate to [http://localhost:3000/](http://localhost:3000/). **Make sure to execute this command from the root directory of your project**
 
 ```shell
 npm start
@@ -934,7 +934,7 @@ class Bid extends Component {
 export default Bid;
 ```
 
-You will notice that again we are importing and using the `Layout` component from our components folder. Make sure to include this as your root html element, like above on any new pages. If you go to [Layout.js](https://github.com/TaraTritt/dapp-starter/blob/master/components/Layout.js), you'll see that it imports our semantic ui css file, which we need on each page:
+You will notice that again we are importing and using the `Layout` component from our components folder. Make sure to include this as your root html element, like above, on any new pages. If you go to [Layout.js](https://github.com/TaraTritt/dapp-starter/blob/master/components/Layout.js), you'll see that it imports our semantic ui css file, which we need on each page:
 
 ```javascript
 import "semantic-ui-css/semantic.min.css";
@@ -961,7 +961,7 @@ package-lock.json
 
 We also don't need any initial props data from the state of our contract, so we did not include the `getInitialProps` function that was present in our [index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js)
 
-We need to create a **form** with:
+For our bid page, we need to create a **form** with:
 
 * an **input** for our bid amount
 * a **button** to submit our bid
