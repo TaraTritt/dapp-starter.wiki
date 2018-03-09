@@ -451,7 +451,7 @@ Data stored with our contract that represents the contract's state
 Anything declared public can be called by other contracts or our webapp code and all public storage variables automatically have a getter function created for them to view their value(s).
 
 * `address public beneficiary`: Ethereum address of the account to send the funds of the auction to
-* `uint public auctionEnd`: Unsigned int that is the unix timestamp of when our auctions ends in seconds since 1970-01-01
+* `uint public auctionEnd`: Unsigned int that is the unix timestamp of when our auction ends in seconds since 1970-01-01
 * `address public highestBidder`: Ethereum address of our highest bidder
 * `uint public highestBid`: Unsigned int of our highest bid
 * `mapping(address => uint) pendingReturns`: Mapping of our bidder's addresses to unsigned ints that are equal to the amount of funds that were not winning bids and therefore should be refunded
