@@ -416,7 +416,7 @@ bool ended;
 uint public highestBid;
 ```
 
-* `address`: Ethereum address. A unique identifier in hexidecimal format, for example: `0xC2D7CF95645D33006175B78989035C7c9061d3F9`. Your Ethereum account, that MetaMask generated for you, has an address, which you can send ether, the cryptocurrency for the Ethereum blockchain. A deployed smart contract also has an address.
+* `address`: Ethereum address. A unique identifier in hexidecimal format, for example: `0xC2D7CF95645D33006175B78989035C7c9061d3F9`. Your Ethereum account that MetaMask generated for you, has an address, which you can send ether, the cryptocurrency for the Ethereum blockchain. A deployed smart contract also has an address.
 
 * arrays: Arrays can be created for most of the Solidity types.
 
