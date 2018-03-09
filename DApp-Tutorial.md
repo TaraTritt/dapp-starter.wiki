@@ -878,7 +878,7 @@ You should see something like this:
 
 ![App Image](https://i.imgur.com/TxlpQGF.png)
 
-And in your command prompt / terminal you should see the output of `console.log(auctionEndTime);` from the `getInitialProps()` function, this is because Next.js uses server side rendering to render our React components and sending the full rendered page to the browser, instead of having the browser rendering the React Component. This also means when navigating between pages you may notice a small lag, while Next.js renders your page.
+And in your command prompt / terminal you should see the output of `console.log(auctionEndTime);` from the `getInitialProps()` function, this is because Next.js uses server side rendering to render our React components server side (your machine in this case) then sends the full rendered page to the browser, instead of having the browser render the React Component. This also means when navigating between pages you may notice a small lag, while Next.js renders your page. Check the console or refresh your page if you have issues
 
 ## Semantic UI React
 
