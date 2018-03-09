@@ -939,7 +939,7 @@ We need to create a **form** with:
 _ an **input** for our bid amount
 _ a **button** to submit our bid
 
-Thankfully Semantic UI already has these as components:
+Thankfully Semantic UI already has these as components. Add this to your other import statements at the top of the file:
 
 ```javascript
 import { Form, Input, Button } from "semantic-ui-react";
@@ -953,7 +953,7 @@ state = {
 };
 ```
 
-We will now add the Form component to our render function and configure the Input component. We will set the `onChange` property, which accepts a function that it will call whenever there is a change in the input's value. We are creating an inline function that will update our `this.state.bidAmount` we initialized previously:
+We will now add the Form component to our `render()` function and configure the Input component. We will set the `onChange` property, which accepts a function that it will call whenever there is a change in the input's value. We are creating an inline function that will update our `this.state.bidAmount` we initialized previously:
 
 ```javascript
 <Form>
@@ -972,7 +972,7 @@ We will now add the Form component to our render function and configure the Inpu
 </Form>
 ```
 
-When a user clicks on the `Place Bid` function we want the form to submit, it already has the property `type` equal to `submit`, so when we click the form will automatically submit. We can attach a function to our Form that will be called when we submit it:
+When a user clicks on the `Place Bid` function we want the form to submit, the Button component already has the property `type` equal to `submit`, so when we click the form it will automatically submit. We can attach a function to our Form that will be called when we submit it:
 
 ```javascript
 <Form onSubmit={this.handleOnSubmit}>
@@ -986,9 +986,9 @@ handleOnSubmit = async event => {
 };
 ```
 
-Make sure that whenever you are calling a function that takes an event, or any function that is called in response to a browser event ( like a user pushing a button or typing in an input text box ) that you call `event.preventDefault();` to prevent the browser's default response to the event, since instead we will be handling this event in our `handleOnSubmit` function
+Make sure that whenever you are calling a function that takes an event, or any function that is called in response to a browser event ( like a user pushing a button or typing in an input text box ) that you call `event.preventDefault();` to prevent the browser's default response to the event, since instead we will be handling this event in our `handleOnSubmit` function.
 
-Let's now add the code to execute our contract's `bid()` function:
+Let's now add the code to execute our contract's `bid()` function inside the `handleOnSubmit()` function after `event.preventDefault();`:
 
 ```javascript
 try {
@@ -1003,7 +1003,7 @@ try {
         bidAmount: 0
     });
 } catch (err) {
-    console.log("An Error occured: " + err);
+    console.log("An Error occurred: " + err);
 }
 ```
 
@@ -1024,6 +1024,12 @@ Let's now go back the browser and test our `Place Bid` button.
 Make sure you have `npm start` running then navigate to http://localhost:3000/bid
 
 Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Notice that the value in MetaMask option should match the bid amount you entered.
+* If you this error below in your browser's console, make sure your MetaMask account is unlocked:
+
+```
+An Error occurred: Error: No "from" address specified in neither the given options, nor the default options.
+```
+
 
 ![MetaMask Value](https://i.imgur.com/ItwCfUA.png)
 
