@@ -1166,9 +1166,10 @@ Let's now go back the browser and test our `Place Bid` button.
 Make sure you have `npm start` running then navigate to http://localhost:3000/bid. Next.js should auto rebuild your project, so you do **not** need to stop and restart the server
 
 Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Notice that the value in MetaMask option should match the bid amount you entered.
-* **Try not to bid too much ether, maybe 1 or 2 ether at most, else you could run out of ether in your account.** If your ether balance gets too low you can always go back to the [Rinkeby Faucet](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#rinkeby-ethereum-faucet) and get more with a different social media account then what you previously used
 
 ![MetaMask Value](https://i.imgur.com/ItwCfUA.png)
+
+* **Try not to bid too much ether, maybe 1 or 2 ether at most, else you could run out of ether in your account.** If your ether balance gets too low you can always go back to the [Rinkeby Faucet](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#rinkeby-ethereum-faucet) and get more with a different social media account then what you previously used
 
 Click `Submit` to sign the transaction, which will be broadcasted to the network and eventually mined into a block to be added to the blockchain.
 
