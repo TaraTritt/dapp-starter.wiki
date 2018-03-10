@@ -365,15 +365,17 @@ npm install
 The structure of your project should now be:
 
 ```diff
-pages/
-README.md
-+ package.json -> lists our project's dependencies & any scripts to run our project
+components/ 
 ethereum/
-components/
+contracts/
 + node_modules/  -> our dependencies were installed here
-next.config.js
-.babelrc
+pages/ 
+.babelrc 
+ADDRESS
 package-lock.json
++ package.json -> lists our project's dependencies & any scripts to run our project
+next.config.js 
+README.md
 ```
 
 We will address each one of these items over the course of this tutorial.
@@ -385,16 +387,17 @@ We will address each one of these items over the course of this tutorial.
 Under the ethereum/contracts folder open [SampleContract.sol](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol)
 
 ```diff
-pages/
-README.md
-package.json -> lists our project's dependencies & any scripts to run our project
+components/ 
 ethereum/
 +   contracts/ -> where we will put our Solidity contract (.sol) files
-components/
-node_modules/  -> our dependencies were installed here
-next.config.js
-.babelrc
+node_modules/  -> our dependencies were installed here    
+pages/ 
+.babelrc 
+ADDRESS
 package-lock.json
+package.json -> lists our project's dependencies & any scripts to run our project
+next.config.js 
+README.md
 ```
 
 At the top you will notice the Solidity compiler version, this is required for any Solidity smart contract. Solidity is currently undergoing rapid development, so there are constant updates happening to the Solidity syntax and features. This goes for all the technologies we will be using today.
@@ -491,7 +494,7 @@ Similar to the constructor in an object oriented language. This is called when y
 
 Let's now interact with our smart contract:
 
-Copy the [auction smart contract solidity code](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol) and navigate to [Remix](https://remix.ethereum.org/) and paste the contract's code into the browser/ballot.sol tab.
+Copy the [auction smart contract solidity code](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contracts/SampleContract.sol), navigate to [Remix](https://remix.ethereum.org/) and paste the contract's code into the browser/ballot.sol tab.
 
 Remix is Solidity browser IDE that you can use to view, develop, and interact with your deployed smart contracts.
 
@@ -517,6 +520,7 @@ The image below shows you for each step where in Remix you need to go:
 5.  Let's have an hour long auction, so a `_biddingTime` of `3600` (`_biddingTime` is in seconds so 60 \* 1 hour = 3600 seconds) and our `_beneficiary` can be our account's address, so we will be recieving the funds from this auction. Copy the **second address** from the `Account` dropdown that Remix provides by selecting it then clicking on the copy icon to the left. Then switch back to the first account. These accounts are already funded with test ether as well, which we will need to pay for any transactions.
 
 * Sample SimpleAuction constructor parameters: `3600, "0x9f89f7a1463e1516FA1bADe2e29831e3C874AD41"`
+* **In Remix you also have to pass in any addresses as strings**
 
 6.  Click the `Create` button. This will deploy an instance of our contract via a contract creation transaction.
 
@@ -533,7 +537,7 @@ creation of SimpleAuction pending...
 highestBidder
 highestBid
 beneficiary
-auctionEnd
+auctionEndTime
 bid
 endAuction
 withdraw
@@ -560,7 +564,7 @@ Up until this point Remix was automatically compiling our contract for us. We ar
 
 Modify [ethereum/compile.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/compile.js). This file just reads in our contract (.sol) then compiles it using the solc compiler
 
-* Replace the `<Your Contract>` with your SampleContract.sol, like so:
+* Replace the `<Your Contract>` with your `SampleContract.sol`, like so:
 
 ```javascript
 const contractPath = path.resolve(__dirname, "contracts", "SampleContract.sol");
@@ -578,18 +582,19 @@ This generates several outputs into a [SimpleAuction.json](https://github.com/Ta
 * Bytecode - the actual bytecode of the contract that will be deployed to the blockchain and run on the EVM (Ethereum Virtual Machine)
 
 ```diff
-pages/
-README.md
-package.json -> lists our project's dependencies & any scripts to run our project
+components/ 
 ethereum/
 +   build/ -> where JSON files, with the bytecode & ABI, created by our compile.js script are placed
-    contracts/ -> where we will put our Solidity contract (.sol) files
 +   compile.js -> our contract compile script
-components/
-node_modules/  -> our dependencies were installed here
-next.config.js
-.babelrc
+    contracts/ -> where we will put our Solidity contract (.sol) files
+node_modules/  -> our dependencies were installed here    
+pages/ 
+.babelrc 
+ADDRESS
 package-lock.json
+package.json -> lists our project's dependencies & any scripts to run our project
+next.config.js 
+README.md
 ```
 
 # Deploying Our Contract
@@ -677,19 +682,20 @@ Replace in ethereum/deploy.js `<Your MetaMask Account Address>` with the address
 ```
 
 ```diff
-pages/
-README.md
-package.json -> lists our project's dependencies & any scripts to run our project
+components/ 
 ethereum/
     build/ -> where JSON files, with the bytecode & ABI, created by our compile.js script are placed
-    contracts/ -> where we will put our Solidity contract (.sol) files
     compile.js -> our contract compile script
+    contracts/ -> where we will put our Solidity contract (.sol) files
 +   deploy.js -> our contract deploy script
-components/
-node_modules/  -> our dependencies were installed here
-next.config.js
-.babelrc
+node_modules/  -> our dependencies were installed here    
+pages/ 
+.babelrc 
++ ADDRESS -> where our latest deployed contract's address will be written to
 package-lock.json
+package.json -> lists our project's dependencies & any scripts to run our project
+next.config.js 
+README.md
 ```
 
 Deploy the contract to the Rinkeby Network by running deploy.js. **Make sure to execute this command inside the ethereum directory.** This may take a 15-30 seconds to finish executing, since the transaction needs to be mined. If you have issues executing this script [see here](https://github.com/TaraTritt/dapp-starter/wiki/Error-Index#ethereumdeployjs)
@@ -732,6 +738,24 @@ if (typeof window !== "undefined" && window.web3 !== "undefined") {
 }
 ```
 
+```diff
+components/ 
+ethereum/
+    build/ -> where JSON files, with the bytecode & ABI, created by our compile.js script are placed
+    compile.js -> our contract compile script
+    contracts/ -> where we will put our Solidity contract (.sol) files
+    deploy.js -> our contract deploy script
++   web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
+node_modules/  -> our dependencies were installed here    
+pages/ 
+.babelrc 
+ADDRESS -> where our latest deployed contract's address will be written to
+package-lock.json
+package.json -> lists our project's dependencies & any scripts to run our project
+next.config.js 
+README.md
+```
+
 Now that we have a web3.js instance, we will have web3.js create an object of our contract instance, which we can use to interact with our actual contract instance deployed to the blockchain in our JavaScript frontend code.
 
 Modify [ethereum/contract.js](https://github.com/TaraTritt/dapp-starter/blob/master/ethereum/contract.js) to interact with our contract instance for our JavaScript code
@@ -751,6 +775,25 @@ const instance = new web3.eth.Contract(
   JSON.parse(Contract.interface), // ABI
   "<Address of Contract>" // Deployed contract instance address
 );
+```
+
+```diff
+components/ 
+ethereum/
+    build/ -> where JSON files, with the bytecode & ABI, created by our compile.js script are placed
+    compile.js -> our contract compile script
++   contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
+    contracts/ -> where we will put our Solidity contract (.sol) files
+    deploy.js -> our contract deploy script
+    web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
+node_modules/  -> our dependencies were installed here    
+pages/ 
+.babelrc 
+ADDRESS -> where our latest deployed contract's address will be written to
+package-lock.json
+package.json -> lists our project's dependencies & any scripts to run our project
+next.config.js 
+README.md
 ```
 
 Now that we have our web3.js instance and our web3.js Contract instance completely configured, we can begin writing our frontend code.
@@ -839,21 +882,24 @@ We will store any React components that we reuse across our pages under the comp
 
 Any React component placed in the pages/ folder will automatically have a page and a route created for it. For example, if we put a React component Bid called `bid.js` under pages/, we would be able to navigate to it through the url route `localhost:3000/bid`. We will go over this when we setup our Bid component.
 
+
 ```diff
-+ pages/ -> our Next.js pages folder, where our React Components for each page are placed here. Any component placed here will automatically have it's own route and page in our app created upon startup
-README.md
-package.json -> lists our project's dependencies & any scripts to run our project
+components/
 ethereum/
     build/ -> where JSON files, with the bytecode & ABI, created by our compile.js script are placed
-    contracts/ -> where we will put our Solidity contract (.sol) files
     compile.js -> our contract compile script
-    contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
+    contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain    
+    contracts/ -> where we will put our Solidity contract (.sol) files
     deploy.js -> our contract deploy script
     web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
-components/
-+ next.config.js -> our configuration for Next.js
+node_modules/  -> our dependencies were installed here    
++ pages/ -> our Next.js pages folder, where our React Components for each page are placed here. Any component placed here will automatically have it's own route and page in our app created upon startup
 + .babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
+ADDRESS -> where our latest deployed contract's address will be written to
 package-lock.json
+package.json -> lists our project's dependencies & any scripts to run our project
++ next.config.js -> our configuration for Next.js
+README.md
 ```
 
 Under the pages/ folder we already have an [index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js) file, this is the component that will be loaded by default when we start up our app.
@@ -877,6 +923,8 @@ static async getInitialProps() {
     return { auctionEndTime };
 }
 ```
+
+`getInitialProps()` is a function used by Next.js. It is executed when Next.js is rendering your component on the server. We can put any contract calls that return contract state data we want to display on our page to the user, like when our contract ends.
 
 We can start up our app now to see what our index.js page currently looks like.
 
@@ -943,20 +991,22 @@ import "semantic-ui-css/semantic.min.css";
 It also contains our `Header` component, which we also want displayed on each page. Layout.js, is a good place to put any UI elements or imports that you want on all your pages, for example, like a footer.
 
 ```diff
-pages/ -> our Next.js pages folder, where our React Components for each page are placed here. Any component placed here will automatically have it's own route and page in our app created upon startup
-README.md
-package.json -> lists our project's dependencies & any scripts to run our project
++ components/ -> where we put our React components that we reuse across pages, like the Layout component
 ethereum/
     build/ -> where JSON files, with the bytecode & ABI, created by our compile.js script are placed
-    contracts/ -> where we will put our Solidity contract (.sol) files
     compile.js -> our contract compile script
-    contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain
+    contract.js -> will create a web3.js object of our contract instance that we can use to interact with our actual contract instance on the blockchain    
+    contracts/ -> where we will put our Solidity contract (.sol) files
     deploy.js -> our contract deploy script
     web3.js -> defines our web3 instance. It will use the injected MetaMask provider for web3.js if it's available, otherwise it will use our Infura provider
-+ components/ -> where we put our React components that we reuse across pages, like the Layout component
-next.config.js -> our configuration for Next.js
+node_modules/  -> our dependencies were installed here    
+pages/ -> our Next.js pages folder, where our React Components for each page are placed here. Any component placed here will automatically have it's own route and page in our app created upon startup
 .babelrc -> our babel configuration file, so we can use absolute paths instead of relative paths
+ADDRESS -> where our latest deployed contract's address will be written to
 package-lock.json
+package.json -> lists our project's dependencies & any scripts to run our project
+next.config.js -> our configuration for Next.js
+README.md
 ```
 
 We also don't need any initial props data from the state of our contract, so we did not include the `getInitialProps` function that was present in our [index.js](https://github.com/TaraTritt/dapp-starter/blob/master/pages/index.js)
@@ -1116,6 +1166,7 @@ Let's now go back the browser and test our `Place Bid` button.
 Make sure you have `npm start` running then navigate to http://localhost:3000/bid. Next.js should auto rebuild your project, so you do **not** need to stop and restart the server
 
 Try to place a bid through the form we created. When you click the `Place Bid` button you should have to confirm the transaction with MetaMask. Notice that the value in MetaMask option should match the bid amount you entered.
+* **Try not to bid too much ether, maybe 1 or 2 ether at most, else you could run out of ether in your account.** If your ether balance gets too low you can always go back to the [Rinkeby Faucet](https://github.com/TaraTritt/dapp-starter/wiki/DApp-Tutorial#rinkeby-ethereum-faucet) and get more with a different social media account then what you previously used
 
 ![MetaMask Value](https://i.imgur.com/ItwCfUA.png)
 
@@ -1129,7 +1180,7 @@ Click `Submit` to sign the transaction, which will be broadcasted to the network
 
 `Gas limit is set dangerously high. Approving this transaction is likely to fail`
 
-* While developing your DApp you may see this error again while trying to submit a transaction through MetaMask. MetaMask displays this message, because it has the ability to simulate the execution of the function you are trying to call and if it simulates that the function execution fails, due to any number of reasons (i.e. maybe you do not meet the conditions to fulfill a require statement), then it will display this error. Check your code if you think that it should succeed to make sure you are meeting all the conditions to call that function.
+* While developing your DApp you may see this error again while trying to submit a transaction through MetaMask. MetaMask displays this message, because it has the ability to simulate the execution of the function you are trying to call and if it simulates that the function execution fails, due to any number of reasons (i.e. maybe you do not meet the conditions to fulfill a require statement, like in our auction contract: `require(msg.value > highestBid)`), then it will display this error. Check your code if you think that it should succeed to make sure you are meeting all the conditions to call that function.
 
 Try to submite another bid, except this time try to `Reject` the transaction, you should see an error in the console that we caught with our try catch block. Similar to the error below:
 
