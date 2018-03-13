@@ -352,7 +352,7 @@ git clone https://github.com/TaraTritt/dapp-starter.git
 npm install --global --production windows-build-tools
 ```
 
-This installs a few build tools that are required to install web3 successfully on a **Windows** machine, you do not need to do anything if you are on a **Mac**. You should only have to run this one time since we are installing this module globally by running install with the `--global` flag.
+This installs a few build tools that are required to install web3 successfully on a **Windows** machine. You do not need to do run the above command if you are on a **Mac**. You should only have to run this one time since we are installing this module globally by running install with the `--global` flag.
 
 If you have issues with this install see [here](https://github.com/TaraTritt/dapp-starter/wiki/Error-Index#web3)
 
