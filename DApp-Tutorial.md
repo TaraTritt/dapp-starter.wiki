@@ -24,6 +24,7 @@ This tutorial is broken down into the following sections:
 
 #### Further Reading
 
+[How Does Ethereum Work](https://medium.com/@preethikasireddy/how-does-ethereum-work-anyway-22d1df506369)
 [Ethereum Overview](http://truffleframework.com/tutorials/ethereum-overview)
 
 ## Core technologies
