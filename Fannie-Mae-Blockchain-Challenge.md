@@ -51,4 +51,5 @@ MetaMask – Browser extension to interact with Ethereum DApps
 
 ## Prizes
 
-100$ Amazon Gift Card, per team member
+1st place: 125$ Amazon Gift Card and Fannie Mae Swag Bag, per team member
+2nd place: 50$ Amazon Gift Card and Fannie Mae Swag Bag, per team member
