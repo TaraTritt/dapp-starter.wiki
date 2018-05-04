@@ -322,8 +322,9 @@ There's also an [error index](https://github.com/TaraTritt/dapp-starter/wiki/Err
 
 Install to your computer:
 
-* [Node.js (LTS is fine)](https://nodejs.org/en/) provides a runtime environment to execute JavaScript on your computer, instead of just a browser. Newer versions of Node also come with npm, the package manager for Node.
+* [Node.js (LTS is recommended)](https://nodejs.org/en/) provides a runtime environment to execute JavaScript on your computer, instead of just a browser. Newer versions of Node also come with npm, the package manager for Node.
   * If you already have node installed, make sure you have at least version 8.0.0 >= of Node.js. You can check your node version by running this command:
+  * I recommend installing directly from the [node website](https://nodejs.org/en/) the **LTS** (Long term support) version  **not** the Current version as it is more stable
 
 ```shell
 node -v
