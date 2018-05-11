@@ -620,7 +620,7 @@ To fund our accounts with ether, navigate to and follow the directions below:
 
 ![MetaMask Copy Account Address](https://i.imgur.com/fBWGzfA.png)
 
-2.  Follow the instructions on the Faucet webpage to get your ether and choose the 18.75 ethers option
+2.  Follow the instructions on the Faucet webpage to get your ether and choose the 18.75 ethers option. You will need to create a social media post with your MetaMask account address in the post. The site gives instructions at the bottom of the page. **You cannot directly paste your account address into the input.**
 3.  You can verify the ether has been transferred by opening MetaMask and looking to the left under your account to see your ether balance
 
 ### Web3.js
