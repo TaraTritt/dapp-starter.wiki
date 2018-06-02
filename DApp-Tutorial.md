@@ -364,6 +364,7 @@ Using npm, we will install all the dependencies listed in [package.json](https:/
 ```shell
 npm install
 ```
+* If you have issues running npm install follow the instructions [here](https://github.com/TaraTritt/dapp-starter/wiki/Error-Index#node)
 
 The structure of your project should now be:
 
