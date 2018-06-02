@@ -1,3 +1,9 @@
+## Node
+If you have issues while running `npm install` with errors relating to node.gyp: 
+1. Try removing the ~./node-gyp folder 
+2. Run `npm update`
+3. Run `npm rebuild`
+
 ## MetaMask
 
 Make sure that whenever you need to use MetaMask, that it's unlocked. MetaMask will lock your account after a certain period of disuse and ask for your password before you can use it again.
